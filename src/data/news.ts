@@ -37,7 +37,7 @@ export const news: NewsItem[] = [
     highlight: true,
   },
   {
-    date: '2026-09',
+    date: '2026-11',
     text: {
       en: ' has been accepted to NeurIPS 2026.',
       zh: ' 已被 NeurIPS 2026 接收。',

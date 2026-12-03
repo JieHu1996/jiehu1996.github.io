@@ -1,8 +1,13 @@
 import type { Lang } from '../i18n/ui';
 
-/** 一条时间线条目。学校/机构名加粗，其余为普通文本。 */
+/**
+ * 一条时间线条目。
+ * 第一行：机构名（加粗）+ 右侧时间
+ * 第二行：角色 / 学位
+ * 第三行：补充说明（可选）
+ */
 export interface TimelineEntry {
-  /** 起止时间，如 'Since 2026'、'2020 – 2022' */
+  /** 起止时间，如 'Since 2026'、'2021 – 2024' */
   period: string;
   /** 机构名（加粗显示） */
   org: string;
@@ -10,7 +15,7 @@ export interface TimelineEntry {
   role: Record<Lang, string>;
   /** 专业、方向等补充信息，可省略 */
   field?: Record<Lang, string>;
-  /** 高亮当前阶段（显示圆点） */
+  /** 高亮当前阶段 */
   current?: boolean;
 }
 
@@ -48,46 +53,51 @@ export const education: TimelineEntry[] = [
   },
 ];
 
+/**
+ * 工作 / 研究经历。
+ * 顺序按时间倒序（最近的在前）。
+ * TODO: 三段 RA 的起止时间待补充。
+ */
 export const experience: TimelineEntry[] = [
   {
     period: '2024 – 2026',
-    org: 'KIT · CV:HCI',
+    org: 'Hunan University',
     role: {
-      en: 'Research Assistant',
-      zh: '研究助理',
-      de: 'Wissenschaftliche Hilfskraft',
+      en: 'Research Assistant · InSAI Lab',
+      zh: '研究助理 · InSAI Lab',
+      de: 'Wissenschaftliche Hilfskraft · InSAI Lab',
     },
   },
   {
     period: '2024 – 2026',
-    org: 'KIT · MRT',
+    org: 'Karlsruhe Institute of Technology',
     role: {
-      en: 'Research Assistant',
-      zh: '研究助理',
-      de: 'Wissenschaftliche Hilfskraft',
+      en: 'Research Assistant · MRT',
+      zh: '研究助理 · MRT',
+      de: 'Wissenschaftliche Hilfskraft · MRT',
     },
   },
   {
     period: '2024 – 2026',
-    org: 'Hunan University · InSAI Lab',
+    org: 'Karlsruhe Institute of Technology',
     role: {
-      en: 'Research Assistant',
-      zh: '研究助理',
-      de: 'Wissenschaftliche Hilfskraft',
+      en: 'Research Assistant · cv:hci',
+      zh: '研究助理 · cv:hci',
+      de: 'Wissenschaftliche Hilfskraft · cv:hci',
     },
   },
   {
     period: '2016 – 2018',
-    org: 'HIT Racing Team (HRT)',
+    org: 'Harbin Institute of Technology',
     role: {
+      en: 'HIT Racing Team (HRT)',
+      zh: 'HIT Racing Team (HRT)',
+      de: 'HIT Racing Team (HRT)',
+    },
+    field: {
       en: 'Formula Student China',
       zh: '中国大学生方程式大赛',
       de: 'Formula Student China',
-    },
-    field: {
-      en: 'Harbin Institute of Technology',
-      zh: '哈尔滨工业大学',
-      de: 'Harbin Institute of Technology',
     },
   },
 ];
