@@ -58,6 +58,7 @@ export const papers: Paper[] = [
     status: 'published',
     isFirstAuthor: true,
     arxiv: 'https://arxiv.org/abs/2605.13579',
+    note: 'Spotlight',
   },
   {
     id: 'deformable-mamba',

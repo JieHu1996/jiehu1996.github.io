@@ -26,6 +26,7 @@ const selfNames = new Set(['Jie Hu', '胡杰']);
     <h3 class="pc-title">{paper.title}</h3>
 
     <div class="pc-tags">
+      {paper.note && <span class="tag-note">{paper.note}</span>}
       <span class:list={['venue', { preprint: paper.status === 'preprint' }]}>
         {paper.venue}
       </span>
@@ -128,6 +129,18 @@ const selfNames = new Set(['Jie Hu', '胡杰']);
     color: var(--fg-muted);
     background: var(--bg-subtle);
     border-color: var(--border);
+  }
+
+  /* Spotlight / Oral 之类的荣誉标记 */
+  .tag-note {
+    font-size: 0.68rem;
+    font-weight: 560;
+    color: #b45309;
+    border: 1px solid color-mix(in srgb, #b45309 35%, transparent);
+    background: color-mix(in srgb, #b45309 9%, transparent);
+    border-radius: 999px;
+    padding: 0.05rem 0.45rem;
+    white-space: nowrap;
   }
 
   .pc-authors {
