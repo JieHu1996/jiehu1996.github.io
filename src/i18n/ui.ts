@@ -32,7 +32,6 @@ export const ui = {
     'nav.home': 'Home',
     'nav.research': 'Publications',
     'nav.blog': 'Blog',
-    'nav.about': 'About',
 
     'site.skip': 'Skip to content',
     'site.theme': 'Toggle theme',
@@ -95,23 +94,6 @@ export const ui = {
     'blog.prev': 'Previous',
     'blog.next': 'Next',
 
-    'about.eyebrow': 'About',
-    'about.title': 'About',
-    'about.intro':
-      'PhD student at Hunan University, advised by Prof. Jiaming Zhang. My research interests include semantic segmentation, vision-language navigation, and multimodal large language models.',
-    'about.now': 'Now',
-    'about.now.p1':
-      'PhD student at InSAI Lab, Hunan University, advised by Prof. Jiaming Zhang.',
-    'about.now.p2':
-      'I believe reproducibility matters more than a good number, that a baseline has to run before we talk about novelty, and that a simple method you can explain beats a complicated one you cannot.',
-    'about.interests': 'Research interests',
-    'about.education': 'Education & Experience',
-    'about.selected': 'Selected publications',
-    'about.skills.languages': 'Languages',
-    'about.skills.tools': 'Tools',
-    'about.contact': 'Contact',
-    'about.contact.p1': 'Email is the most direct way.',
-
     'project.back': 'Back to projects',
 
     '404.title': 'Page not found',
@@ -124,7 +106,6 @@ export const ui = {
     'nav.home': '首页',
     'nav.research': '论文发表',
     'nav.blog': '博客',
-    'nav.about': '关于',
 
     'site.skip': '跳到主要内容',
     'site.theme': '切换深浅色',
@@ -186,22 +167,6 @@ export const ui = {
     'blog.prev': '上一篇',
     'blog.next': '下一篇',
 
-    'about.eyebrow': 'About',
-    'about.title': '关于我',
-    'about.intro':
-      '湖南大学博士在读，导师为张嘉明教授。研究兴趣包括语义分割、视觉-语言导航与多模态大语言模型。',
-    'about.now': '现在',
-    'about.now.p1': '在湖南大学 InSAI Lab 读博，导师是张嘉明教授。',
-    'about.now.p2':
-      '我相信「可复现」比「效果好」更重要，相信 baseline 跑通了才配谈创新，也相信一个能讲清楚的简单方法胜过一个讲不清楚的复杂模型。',
-    'about.interests': '研究兴趣',
-    'about.education': '教育与经历',
-    'about.selected': '代表性论文',
-    'about.skills.languages': '语言',
-    'about.skills.tools': '工具',
-    'about.contact': '联系',
-    'about.contact.p1': '最直接的方式是邮件。',
-
     'project.back': '返回项目',
 
     '404.title': '页面不存在',
@@ -214,7 +179,6 @@ export const ui = {
     'nav.home': 'Start',
     'nav.research': 'Publikationen',
     'nav.blog': 'Blog',
-    'nav.about': 'Über mich',
 
     'site.skip': 'Zum Inhalt springen',
     'site.theme': 'Design umschalten',
@@ -276,23 +240,6 @@ export const ui = {
     'blog.minutes': 'Min. Lesezeit',
     'blog.prev': 'Zurück',
     'blog.next': 'Weiter',
-
-    'about.eyebrow': 'About',
-    'about.title': 'Über mich',
-    'about.intro':
-      'Doktorand an der Hunan University, betreut von Prof. Jiaming Zhang. Meine Schwerpunkte sind semantische Segmentierung, Vision-Language Navigation und multimodale große Sprachmodelle.',
-    'about.now': 'Aktuell',
-    'about.now.p1':
-      'Doktorand am InSAI Lab der Hunan University, betreut von Prof. Jiaming Zhang.',
-    'about.now.p2':
-      'Reproduzierbarkeit ist mir wichtiger als eine gute Zahl: Erst muss die Baseline laufen, dann lässt sich über Neuheit sprechen.',
-    'about.interests': 'Interessen',
-    'about.education': 'Ausbildung & Werdegang',
-    'about.selected': 'Ausgewählte Publikationen',
-    'about.skills.languages': 'Sprachen',
-    'about.skills.tools': 'Werkzeuge',
-    'about.contact': 'Kontakt',
-    'about.contact.p1': 'E-Mail ist der direkteste Weg.',
 
     'project.back': 'Zurück zu den Projekten',
 
