@@ -71,14 +71,21 @@ const featured = papers.filter((p) => p.isFirstAuthor && p.status === 'published
             <ol class="timeline">
               {education.map((e) => (
                 <li class:list={['tl-item', { current: e.current }]}>
-                  <span class="tl-period">{e.period}</span>
                   <div class="tl-body">
-                    <h3>
-                      {pickLang(e.title, lang)}
+                    <div class="tl-head">
+                      <span class="tl-title">{pickLang(e.title, lang)}</span>
                       <span class="tl-org">{e.org}</span>
-                    </h3>
-                    {e.orgDetail && <p class="tl-org-detail">{e.orgDetail}</p>}
-                    {pickLang(e.detail, lang) && <p class="tl-desc">{pickLang(e.detail, lang)}</p>}
+                      <span class="tl-period">{e.period}</span>
+                    </div>
+                    {e.places ? (
+                      <ul class="tl-places">
+                        {e.places.map((pl) => (
+                          <li>{pl.org}</li>
+                        ))}
+                      </ul>
+                    ) : (
+                      pickLang(e.detail, lang) && <p class="tl-desc">{pickLang(e.detail, lang)}</p>
+                    )}
                   </div>
                 </li>
               ))}

@@ -1,6 +1,7 @@
 ---
 /**
- * 近况列表。左侧时间轴样式，按时间倒序。
+ * 近况列表。标题只做论文名为超链接，其余文字保持普通文本。
+ * linkBefore 控制链接是放在句首（"VLAN got accepted…"）还是句中。
  */
 import { news } from '../data/news';
 import { pickLang } from '../i18n/utils';
@@ -8,7 +9,6 @@ import type { Lang } from '../i18n/ui';
 
 interface Props {
   lang: Lang;
-  /** 最多显示几条，不传则全部 */
   limit?: number;
 }
 
@@ -18,7 +18,6 @@ const items = [...news]
   .sort((a, b) => b.date.localeCompare(a.date))
   .slice(0, limit ?? news.length);
 
-// 把 2026-11 格式化成按语言习惯的显示
 const fmtMonth = (ym: string) => {
   const [y, m] = ym.split('-').map(Number);
   const d = new Date(Date.UTC(y, m - 1, 1));
@@ -32,23 +31,19 @@ const fmtMonth = (ym: string) => {
 
 <ul class="news">
   {
-    items.map((item) => {
-      const text = pickLang(item.text, lang);
-      return (
-        <li class:list={['news-item', { highlight: item.highlight }]}>
-          <span class="news-date">{fmtMonth(item.date)}</span>
-          <span class="news-body">
-            {item.href ? (
-              <a href={item.href} target="_blank" rel="noopener">
-                {text}
-              </a>
-            ) : (
-              text
-            )}
-          </span>
-        </li>
-      );
-    })
+    items.map((item) => (
+      <li class:list={['news-item', { highlight: item.highlight }]}>
+        <span class="news-date">{fmtMonth(item.date)}</span>
+        <span class="news-body">
+          {item.primaryLink && (
+            <a class="news-link" href={item.primaryLink.href} target="_blank" rel="noopener">
+              {item.primaryLink.label}
+            </a>
+          )}
+          {pickLang(item.text, lang)}
+        </span>
+      </li>
+    ))
   }
 </ul>
 
@@ -61,11 +56,11 @@ const fmtMonth = (ym: string) => {
 
   .news-item {
     display: grid;
-    grid-template-columns: 5.5rem 1fr;
-    gap: 1rem;
-    padding-block: 0.7rem;
+    grid-template-columns: 4.75rem 1fr;
+    gap: 0.9rem;
+    padding-block: 0.62rem;
     border-top: 1px solid var(--border);
-    font-size: 0.9rem;
+    font-size: 0.875rem;
     align-items: baseline;
   }
 
@@ -76,7 +71,7 @@ const fmtMonth = (ym: string) => {
   .news-date {
     color: var(--fg-faint);
     font-family: var(--font-mono);
-    font-size: 0.76rem;
+    font-size: 0.73rem;
     font-variant-numeric: tabular-nums;
     white-space: nowrap;
   }
@@ -84,15 +79,6 @@ const fmtMonth = (ym: string) => {
   .news-body {
     color: var(--fg-muted);
     line-height: 1.6;
-  }
-
-  .news-body a {
-    color: var(--fg-muted);
-    text-decoration-color: color-mix(in srgb, var(--accent) 40%, transparent);
-  }
-
-  .news-body a:hover {
-    color: var(--accent);
   }
 
   .news-item.highlight .news-body {
@@ -104,16 +90,28 @@ const fmtMonth = (ym: string) => {
     display: inline-block;
     width: 5px;
     height: 5px;
-    margin-right: 0.4rem;
+    margin-right: 0.35rem;
     border-radius: 50%;
     background: var(--accent);
     vertical-align: middle;
   }
 
+  .news-link {
+    color: var(--fg);
+    font-weight: 580;
+    text-decoration: none;
+    border-bottom: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
+  }
+
+  .news-link:hover {
+    color: var(--accent);
+    border-bottom-color: currentColor;
+  }
+
   @media (max-width: 560px) {
     .news-item {
       grid-template-columns: 1fr;
-      gap: 0.2rem;
+      gap: 0.15rem;
     }
   }
 </style>

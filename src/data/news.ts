@@ -1,17 +1,14 @@
-/**
- * 近况 / News。按 date 倒序显示，最新的在最上面。
- *
- * text 支持多语言：{ zh: '...', de: '...' }，缺省回落英文。
- */
-export type LocalizedText = string | Partial<Record<'en' | 'zh' | 'de', string>>;
+import type { Lang } from '../i18n/ui';
+
+export type LocalizedText = string | Partial<Record<Lang, string>>;
 
 export interface NewsItem {
   /** YYYY-MM */
   date: string;
   text: LocalizedText;
-  /** 可选：点进去的链接 */
-  href?: string;
-  /** 高亮成强调色，用于庆祝性消息 */
+  /** 只把论文名做成链接，不是整段可点 */
+  primaryLink?: { label: string; href: string };
+  /** 位于标题之后、可用于补充的次要链接 */
   highlight?: boolean;
 }
 
@@ -19,29 +16,46 @@ export const news: NewsItem[] = [
   {
     date: '2026-11',
     text: {
-      en: 'VLAN got accepted to NeurIPS 2026 (Datasets & Benchmarks Track). Dataset and code are released.',
-      zh: 'VLAN 被 NeurIPS 2026（Datasets & Benchmarks Track）接收，数据集与代码已公开。',
-      de: 'VLAN wurde bei NeurIPS 2026 (Datasets & Benchmarks Track) angenommen. Datensatz und Code sind veröffentlicht.',
+      en: ' got accepted to NeurIPS 2026.',
+      zh: ' 被 NeurIPS 2026 接收。',
+      de: ' wurde bei NeurIPS 2026 angenommen.',
     },
-    href: 'https://arxiv.org/abs/2611.18346',
+    primaryLink: { label: 'VLAN', href: 'https://arxiv.org/abs/2611.18346' },
+    highlight: true,
+  },
+  {
+    date: '2026-10',
+    text: {
+      en: ' got accepted to IEEE TPAMI.',
+      zh: ' 被 IEEE TPAMI 接收。',
+      de: ' wurde bei IEEE TPAMI angenommen.',
+    },
+    primaryLink: {
+      label: 'OneBEV++',
+      href: 'https://doi.org/10.1109/TPAMI.2026.3719109',
+    },
     highlight: true,
   },
   {
     date: '2026-05',
     text: {
-      en: '“Assistive Agents Need Accessibility Alignment” accepted as a position paper at ICML 2026.',
-      zh: '《Assistive Agents Need Accessibility Alignment》作为 position paper 被 ICML 2026 接收。',
-      de: '„Assistive Agents Need Accessibility Alignment“ wurde als Position Paper bei der ICML 2026 angenommen.',
+      en: ' got accepted to ICML 2026.',
+      zh: ' 被 ICML 2026 接收。',
+      de: ' wurde bei ICML 2026 angenommen.',
     },
-    href: 'https://arxiv.org/abs/2605.13579',
+    primaryLink: {
+      label: 'Position: Assistive Agents Need Accessibility Alignment',
+      href: 'https://arxiv.org/abs/2605.13579',
+    },
     highlight: true,
   },
   {
-    date: '2026-01',
+    date: '2026-09',
     text: {
-      en: 'Started my PhD at InSAI Lab, Hunan University, advised by Prof. Jiaming Zhang.',
-      zh: '开始在湖南大学 InSAI Lab 攻读博士，导师为张嘉明教授。',
-      de: 'Promotion am InSAI Lab der Hunan University begonnen, betreut von Prof. Jiaming Zhang.',
+      en: ' got accepted to NeurIPS 2026.',
+      zh: ' 被 NeurIPS 2026 接收。',
+      de: ' wurde bei NeurIPS 2026 angenommen.',
     },
+    primaryLink: { label: 'OccStress', href: 'https://arxiv.org/abs/2512.15621' },
   },
 ];

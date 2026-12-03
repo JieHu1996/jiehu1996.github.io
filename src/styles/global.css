@@ -29,9 +29,9 @@
   --radius: 10px;
   --radius-lg: 16px;
 
-  --measure: 68ch;
+  --measure: 100%;
   --gutter: clamp(1.25rem, 5vw, 2.5rem);
-  --page: 62rem;
+  --page: 52rem;
 
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
 }

@@ -47,7 +47,7 @@ export const socials = [
   {
     icon: 'linkedin' as const,
     label: 'LinkedIn',
-    href: 'https://www.linkedin.com/in/TODO',
+    href: 'https://www.linkedin.com/in/jiehu1996',
     iconOnly: true,
   },
   {

@@ -2,13 +2,10 @@
  * 论文列表。
  *
  * status 决定归到哪个区域：
- *   'published' → Accepted / Published（会议或期刊已接收）
- *   'preprint'  → Preprints（仅 arXiv，尚未接收）
+ *   'published' → 已接收 / 已发表（会议或期刊）
+ *   'preprint'  → 仅 arXiv，尚未接收
  *
  * isFirstAuthor 决定归到 "First-author" 还是 "Co-authored"。
- *
- * 有译文需求时可在对应字段加 { zh: '...', de: '...' }，
- * 缺省则回落到英文。
  */
 export type PaperStatus = 'published' | 'preprint';
 
@@ -16,9 +13,8 @@ export interface Paper {
   id: string;
   title: string;
   authors: string[];
-  /** 会议/期刊简称，如 'ICML 2026'；preprint 填 'arXiv' */
+  /** 会议/期刊简称，如 'NeurIPS 2026'、'IEEE TPAMI'；preprint 填 'arXiv' */
   venue: string;
-  venueFull?: string;
   year: number;
   status: PaperStatus;
   isFirstAuthor: boolean;
@@ -26,11 +22,14 @@ export interface Paper {
   code?: string;
   dataset?: string;
   project?: string;
-  /** 附加说明，如 "Oral"、"Spotlight"、track 名称 */
+  /** 附加说明，如 'Oral'、'Spotlight' */
   note?: string;
+  /** DOI 或出版社链接 */
+  doi?: string;
 }
 
 export const papers: Paper[] = [
+  // ---------- 第一作者 ----------
   {
     id: 'vlan',
     title: 'VLAN: Vision-Language Accessible Navigation',
@@ -43,7 +42,6 @@ export const papers: Paper[] = [
       'Jiaming Zhang',
     ],
     venue: 'NeurIPS 2026',
-    venueFull: 'NeurIPS 2026 — Datasets & Benchmarks Track',
     year: 2026,
     status: 'published',
     isFirstAuthor: true,
@@ -56,7 +54,6 @@ export const papers: Paper[] = [
     title: 'Position: Assistive Agents Need Accessibility Alignment',
     authors: ['Jie Hu', 'Changyuan Yan', 'Yu Zheng', 'Ziqian Wang', 'Jiaming Zhang'],
     venue: 'ICML 2026',
-    venueFull: 'ICML 2026 — Position Paper',
     year: 2026,
     status: 'published',
     isFirstAuthor: true,
@@ -79,6 +76,30 @@ export const papers: Paper[] = [
     arxiv: 'https://arxiv.org/abs/2411.16481',
     code: 'https://github.com/JieHu1996/DeformableMamba',
   },
+
+  // ---------- 合作论文 ----------
+  {
+    id: 'onebev-plus-plus',
+    title:
+      "OneBEV++: Towards Unifying Bird's-Eye-View Semantic Mapping with Panoramas",
+    authors: [
+      'Jiale Wei',
+      'Zhifeng Teng',
+      'Fei Teng',
+      'Junwei Zheng',
+      'Ruiping Liu',
+      'Yufan Chen',
+      'Jie Hu',
+      'Kailun Yang',
+      'Jiaming Zhang',
+      'Rainer Stiefelhagen',
+    ],
+    venue: 'IEEE TPAMI',
+    year: 2026,
+    status: 'published',
+    isFirstAuthor: false,
+    doi: 'https://doi.org/10.1109/TPAMI.2026.3719109',
+  },
   {
     id: 'occstress',
     title: 'OccStress: Stress-Testing the 4D Occupancy Forecasting Chain',
@@ -96,5 +117,32 @@ export const papers: Paper[] = [
     status: 'published',
     isFirstAuthor: false,
     arxiv: 'https://arxiv.org/abs/2512.15621',
+  },
+  {
+    id: 'onebev',
+    title: "OneBEV: Using One Panoramic Image for Bird's-Eye-View Semantic Mapping",
+    authors: [
+      'Jiale Wei',
+      'Junwei Zheng',
+      'Ruiping Liu',
+      'Jie Hu',
+      'Jiaming Zhang',
+      'Rainer Stiefelhagen',
+    ],
+    venue: 'ACCV 2024',
+    year: 2024,
+    status: 'published',
+    isFirstAuthor: false,
+    arxiv: 'https://arxiv.org/abs/2409.13912',
+  },
+  {
+    id: 'biharmonic',
+    title: 'Learning-Based Biharmonic Augmentation for Point Cloud Classification',
+    authors: ['Jiacheng Wei', 'Guosheng Lin', 'Henghui Ding', 'Jie Hu', 'Kim-Hui Yap'],
+    venue: 'arXiv',
+    year: 2023,
+    status: 'preprint',
+    isFirstAuthor: false,
+    arxiv: 'https://arxiv.org/abs/2311.06070',
   },
 ];
