@@ -29,36 +29,51 @@ npm run check      # TypeScript 类型检查
 ```
 src/
 ├── config.ts              # 站点与个人信息，改这里
+├── i18n/
+│   ├── ui.ts              # 界面文案（中英两套）
+│   └── utils.ts           # 语言判断与路径生成
 ├── content.config.ts      # 内容集合的 schema 定义
 ├── content/
-│   ├── blog/*.md          # 笔记，一个文件一篇
-│   ├── projects/*.md      # 项目，一个文件一个
-│   └── papers/*.md        # 论文条目
+│   ├── blog/{en,zh}/*.md  # 笔记，一个文件一篇
+│   ├── projects/{en,zh}/  # 项目，一个文件一个
+│   └── papers/{en,zh}/    # 论文条目
 ├── layouts/Layout.astro   # 全站外壳：head / 页头 / 页脚 / 主题
 ├── components/Icon.astro  # 内联 SVG 图标
 ├── styles/
 │   ├── global.css         # 设计令牌 + 全局样式
 │   └── article.css        # Markdown 正文样式
 └── pages/
-    ├── index.astro        # 首页
-    ├── about.astro        # 关于（含联系方式）
-    ├── research.astro     # 论文列表
-    ├── projects/          # 项目列表 + 详情
-    ├── blog/              # 文章列表 + 详情
-    ├── rss.xml.ts         # RSS 订阅
-    └── 404.astro          # 404 页
+    └── [...lang]/         # 语言可选段：英文无前缀，中文 /zh
+        ├── index.astro    # 首页
+        ├── about.astro    # 关于（含联系方式）
+        ├── research.astro # 论文列表
+        ├── projects/      # 项目列表 + 详情
+        ├── blog/          # 文章列表 + 详情
+        ├── rss.xml.ts     # 每种语言一份 RSS
+        └── 404.astro      # 404 页
 ```
+
+## 多语言
+
+- **英文是默认语言**，部署在根路径：`/`、`/about`
+- **中文在 `/zh` 下**：`/zh/`、`/zh/about`
+- 页头右上角的按钮会在**当前页面**的中英文版本间切换（不是跳回首页）
+- 每个页面都输出 `hreflang` 交替链接，便于搜索引擎理解
+
+要改界面文案，编辑 `src/i18n/ui.ts`（两个语言的 key 必须对齐，TypeScript 会检查）。
+内容文件的 `lang` 字段决定它属于哪个语言版本。
 
 ## 加一篇新文章
 
-在 `src/content/blog/` 下新建 Markdown 文件，文件名就是 URL：
+在 `src/content/blog/en/` 或 `src/content/blog/zh/` 下新建 Markdown 文件，文件名就是 URL：
 
 ```md
 ---
 title: 文章标题
 description: 一句话摘要，会显示在列表和搜索结果里
 date: 2026-12-01
-tags: ['标签一', '标签二']
+tags: ['tag-one']
+lang: en          # en 或 zh，决定归属哪个语言版本
 ---
 
 正文……

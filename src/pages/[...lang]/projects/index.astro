@@ -1,27 +1,42 @@
 ---
-import Layout from '../../layouts/Layout.astro';
-import Icon from '../../components/Icon.astro';
+import Layout from '../../../layouts/Layout.astro';
+import Icon from '../../../components/Icon.astro';
 import { getCollection } from 'astro:content';
+import { type Lang } from '../../../i18n/ui';
+import { localizePath, useTranslations } from '../../../i18n/utils';
 
-const projects = (await getCollection('projects', ({ data }) => !data.draft)).sort(
-  (a, b) => b.data.order - a.data.order,
-);
+// 英文是默认语言，部署在根路径；中文在 /zh 下
+export function getStaticPaths() {
+  return [{ params: { lang: undefined } }, { params: { lang: 'zh' } }];
+}
+
+const lang: Lang = (Astro.params.lang as Lang) ?? 'en';
+const t = useTranslations(lang);
+
+const projects = (
+  await getCollection('projects', ({ data }) => !data.draft && data.lang === lang)
+).sort((a, b) => b.data.order - a.data.order);
 ---
 
-<Layout title="项目" description="我做过的项目：解决了什么问题、怎么做的、结果如何。">
+<Layout title={t('projects.title')} description={t('projects.desc')} lang={lang}>
   <div class="wrap">
     <header class="page-head">
-      <span class="eyebrow">Projects</span>
-      <h1>项目</h1>
-      <p>选了一些能讲清楚「问题—做法—结果」的项目。代码大多在 GitHub 上。</p>
+      <span class="eyebrow">{t('projects.eyebrow')}</span>
+      <h1>{t('projects.title')}</h1>
+      <p>{t('projects.desc')}</p>
     </header>
 
-    {projects.length === 0 && (
-      <p class="empty-hint">
-        项目还在整理中。代码可以先看
-        <a href="https://github.com/JieHu1996" target="_blank" rel="noopener">GitHub</a>。
-      </p>
-    )}
+    {
+      projects.length === 0 && (
+        <p class="empty-hint">
+          {t('projects.empty')}{' '}
+          <a href="https://github.com/JieHu1996" target="_blank" rel="noopener">
+            GitHub
+          </a>
+          .
+        </p>
+      )
+    }
 
     <div class="list">
       {
@@ -34,7 +49,7 @@ const projects = (await getCollection('projects', ({ data }) => !data.draft)).so
 
             <div class="item-main">
               <h2>
-                <a href={`/projects/${p.id}`}>{p.data.title}</a>
+                <a href={localizePath(`/projects/${p.id}`, lang)}>{p.data.title}</a>
               </h2>
               <p class="item-summary">{p.data.summary}</p>
 
@@ -48,17 +63,17 @@ const projects = (await getCollection('projects', ({ data }) => !data.draft)).so
                 {p.data.link && (
                   <a href={p.data.link} target="_blank" rel="noopener">
                     <Icon name="link" size={14} />
-                    线上地址
+                    {t('projects.live')}
                   </a>
                 )}
                 {p.data.repo && (
                   <a href={p.data.repo} target="_blank" rel="noopener">
                     <Icon name="github" size={14} />
-                    源码
+                    {t('projects.code')}
                   </a>
                 )}
-                <a href={`/projects/${p.id}`}>
-                  详情
+                <a href={localizePath(`/projects/${p.id}`, lang)}>
+                  {t('projects.detail')}
                   <Icon name="arrow" size={13} />
                 </a>
               </div>

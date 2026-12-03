@@ -1,8 +1,17 @@
 ---
-import Layout from '../layouts/Layout.astro';
-import { site } from '../config';
+import Layout from '../../layouts/Layout.astro';
+import { content, site } from '../../config';
+import { type Lang } from '../../i18n/ui';
+import { useTranslations } from '../../i18n/utils';
 
-// TODO: 换成你的真实经历。字段留空会被自动隐藏。
+// 英文是默认语言，部署在根路径；中文在 /zh 下
+export function getStaticPaths() {
+  return [{ params: { lang: undefined } }, { params: { lang: 'zh' } }];
+}
+
+const lang: Lang = (Astro.params.lang as Lang) ?? 'en';
+const t = useTranslations(lang);
+
 // 教育经历：填了才渲染，留空则整块隐藏
 const education: {
   period: string;
@@ -16,34 +25,26 @@ const education: {
 const interests: string[] = [];
 
 const skills = [
-  { group: '语言', items: ['Python', 'C++', 'TypeScript'] },
-  { group: '工具', items: ['PyTorch', 'Git', 'Linux'] },
+  { group: 'about.skills.languages' as const, items: ['Python', 'C++', 'TypeScript'] },
+  { group: 'about.skills.tools' as const, items: ['PyTorch', 'Git', 'Linux'] },
 ];
 ---
 
-<Layout title="关于" description={`关于 ${site.name}：教育背景、研究方向与联系方式。`}>
+<Layout title={t('about.title')} description={content[lang].description} lang={lang}>
   <div class="wrap">
     <header class="page-head">
-      <span class="eyebrow">About</span>
-      <h1>关于我</h1>
-      <p>
-        博士在读。喜欢把问题拆到能验证的最小单位，也喜欢把实验过程写下来
-        —— 写不清楚，多半是还没想清楚。
-      </p>
+      <span class="eyebrow">{t('about.eyebrow')}</span>
+      <h1>{t('about.title')}</h1>
+      <p>{t('about.intro')}</p>
     </header>
 
     <section class="block">
       <div class="block-aside">
-        <h2>现在</h2>
+        <h2>{t('about.now')}</h2>
       </div>
       <div class="block-main prose">
-        <p>
-          日常是读论文、写实验代码，以及大量地推翻自己前一天的想法。
-        </p>
-        <p>
-          我相信「可复现」比「效果好」更重要，相信 baseline 跑通了才配谈创新，
-          也相信一个能讲清楚的简单方法胜过一个讲不清楚的复杂模型。
-        </p>
+        <p>{t('about.now.p1')}</p>
+        <p>{t('about.now.p2')}</p>
       </div>
     </section>
 
@@ -51,7 +52,7 @@ const skills = [
       interests.length > 0 && (
         <section class="block">
           <div class="block-aside">
-            <h2>研究兴趣</h2>
+            <h2>{t('about.interests')}</h2>
           </div>
           <div class="block-main">
             <ul class="interests">
@@ -68,25 +69,23 @@ const skills = [
       education.length > 0 && (
         <section class="block">
           <div class="block-aside">
-            <h2>教育</h2>
+            <h2>{t('about.education')}</h2>
           </div>
-      <div class="block-main">
-        <ol class="timeline">
-          {
-            education.map((e) => (
-              <li class="tl-item">
-                <span class="tl-period">{e.period}</span>
-                <div class="tl-body">
-                  <h3>
-                    {e.degree}
-                    {e.field && <span class="tl-field"> · {e.field}</span>}
-                  </h3>
-                  <p class="tl-org">{e.org}</p>
-                  {e.desc && <p class="tl-desc">{e.desc}</p>}
-                </div>
-              </li>
-            ))
-          }
+          <div class="block-main">
+            <ol class="timeline">
+              {education.map((e) => (
+                <li class="tl-item">
+                  <span class="tl-period">{e.period}</span>
+                  <div class="tl-body">
+                    <h3>
+                      {e.degree}
+                      {e.field && <span class="tl-field"> · {e.field}</span>}
+                    </h3>
+                    <p class="tl-org">{e.org}</p>
+                    {e.desc && <p class="tl-desc">{e.desc}</p>}
+                  </div>
+                </li>
+              ))}
             </ol>
           </div>
         </section>
@@ -95,14 +94,14 @@ const skills = [
 
     <section class="block">
       <div class="block-aside">
-        <h2>技能</h2>
+        <h2>{t('about.skills')}</h2>
       </div>
       <div class="block-main">
         <dl class="skills">
           {
             skills.map((s) => (
               <div class="skill-row">
-                <dt>{s.group}</dt>
+                <dt>{t(s.group)}</dt>
                 <dd>
                   <ul>
                     {s.items.map((i) => (
@@ -119,13 +118,16 @@ const skills = [
 
     <section class="block">
       <div class="block-aside">
-        <h2>联系</h2>
+        <h2>{t('about.contact')}</h2>
       </div>
       <div class="block-main prose">
         <p>
-          最直接的方式是邮件：
-          <a href={`mailto:${site.email}`}>{site.email}</a>。代码在
-          <a href="https://github.com/JieHu1996" target="_blank" rel="noopener">GitHub</a>。
+          {t('about.contact.p1')}
+          <a href={`mailto:${site.email}`}>{site.email}</a>. <a
+            href="https://github.com/JieHu1996"
+            target="_blank"
+            rel="noopener">GitHub</a
+          >.
         </p>
       </div>
     </section>

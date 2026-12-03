@@ -1,26 +1,32 @@
 ---
-import Layout from '../../layouts/Layout.astro';
-import Icon from '../../components/Icon.astro';
+import Layout from '../../../layouts/Layout.astro';
+import Icon from '../../../components/Icon.astro';
 import { getCollection, render } from 'astro:content';
-import '../../styles/article.css';
+import { type Lang } from '../../../i18n/ui';
+import { localizePath, useTranslations } from '../../../i18n/utils';
+import '../../../styles/article.css';
 
 export async function getStaticPaths() {
-  const projects = await getCollection('projects', ({ data }) => !data.draft);
-  return projects.map((project) => ({
-    params: { id: project.id },
+  const all = await getCollection('projects', ({ data }) => !data.draft);
+  return all.map((project) => ({
+    // 英文不带前缀，中文在 /zh 下
+    params: { lang: project.data.lang === 'en' ? undefined : project.data.lang, id: project.id },
     props: { project },
   }));
 }
+
+const lang: Lang = (Astro.params.lang as Lang) ?? 'en';
+const t = useTranslations(lang);
 
 const { project } = Astro.props;
 const { Content } = await render(project);
 ---
 
-<Layout title={project.data.title} description={project.data.summary} type="article">
+<Layout title={project.data.title} description={project.data.summary} lang={lang} type="article">
   <div class="wrap">
     <article>
       <header class="proj-head">
-        <a class="back" href="/projects">← 返回项目</a>
+        <a class="back" href={localizePath('/projects', lang)}>← {t('project.back')}</a>
         <h1>{project.data.title}</h1>
         <p class="proj-summary">{project.data.summary}</p>
 
@@ -28,14 +34,14 @@ const { Content } = await render(project);
           {
             project.data.year && (
               <span>
-                <span class="faint">年份</span> {project.data.year}
+                <span class="faint">{t('projects.year')}</span> {project.data.year}
               </span>
             )
           }
           {
             project.data.stack.length > 0 && (
               <span class="stack">
-                <span class="faint">技术栈</span>
+                <span class="faint">{t('projects.stack')}</span>
                 {project.data.stack.join(' · ')}
               </span>
             )
@@ -48,13 +54,13 @@ const { Content } = await render(project);
               {project.data.link && (
                 <a class="btn btn-primary" href={project.data.link} target="_blank" rel="noopener">
                   <Icon name="link" size={14} />
-                  线上地址
+                  {t('projects.live')}
                 </a>
               )}
               {project.data.repo && (
                 <a class="btn" href={project.data.repo} target="_blank" rel="noopener">
                   <Icon name="github" size={14} />
-                  查看源码
+                  {t('projects.code')}
                 </a>
               )}
             </div>

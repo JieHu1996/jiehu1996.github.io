@@ -8,7 +8,12 @@ export const SITE_URL = 'https://jiehu1996.github.io';
 
 export default defineConfig({
   site: SITE_URL,
-  integrations: [sitemap()],
+  integrations: [
+    sitemap({
+      // 404 页和 RSS 不需要被搜索引擎收录
+      filter: (page) => !page.includes('/404'),
+    }),
+  ],
   markdown: {
     shikiConfig: {
       themes: { light: 'github-light', dark: 'github-dark' },

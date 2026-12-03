@@ -1,15 +1,20 @@
 ---
 /**
  * 全部页面共用的 HTML 外壳：head、页头、页脚。
- * 页面里写 <Layout title="..."> 即可。
+ * 页面里写 <Layout title="..." lang={lang}> 即可。
  */
 import '../styles/global.css';
 import Icon from '../components/Icon.astro';
-import { site, nav, socials } from '../config';
+import { content, site, socials } from '../config';
+import type { Lang } from '../i18n/ui';
+import { htmlLang, ogLocale } from '../i18n/ui';
+import { localizePath, otherLang, switchLangPath, useTranslations } from '../i18n/utils';
 
 interface Props {
   title: string;
   description?: string;
+  /** 页面语言 */
+  lang: Lang;
   /** 文章页可传入，生成 article 类型的 OG 标签 */
   type?: 'website' | 'article';
   /** 分享封面图，默认用 /og.png */
@@ -20,20 +25,46 @@ interface Props {
 
 const {
   title,
-  description = site.description,
+  lang,
+  description = content[lang].description,
   type = 'website',
   image = '/og.png',
   appendName = true,
 } = Astro.props;
 
+const t = useTranslations(lang);
 const fullTitle = appendName ? `${title} — ${site.name}` : title;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const ogImage = new URL(image, Astro.site);
 const current = Astro.url.pathname;
+
+// 语言切换目标：同一页面在另一种语言下的地址
+const nextLang = otherLang(lang);
+const langHref = switchLangPath(Astro.url.pathname, nextLang);
+
+// 导航项：路径 + 文案 key
+const navItems = [
+  { path: '/', key: 'nav.home' as const },
+  { path: '/research', key: 'nav.research' as const },
+  { path: '/projects', key: 'nav.projects' as const },
+  { path: '/blog', key: 'nav.blog' as const },
+  { path: '/about', key: 'nav.about' as const },
+];
+
+const isActive = (href: string) => {
+  if (href === localizePath('/', lang)) return current === href;
+  return current === href || current.startsWith(href.replace(/\/$/, '') + '/');
+};
+
+// hreflang：告诉搜索引擎两个语言版本互为替代
+const altLangUrl = new URL(switchLangPath(Astro.url.pathname, nextLang), Astro.site);
+const selfUrl = new URL(localizePath(Astro.url.pathname.replace(/^\/(en|zh)(?=\/|$)/, ''), lang), Astro.site);
+
+const rssHref = localizePath('/rss.xml', lang);
 ---
 
 <!doctype html>
-<html lang={site.lang}>
+<html lang={htmlLang[lang]}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -42,9 +73,12 @@ const current = Astro.url.pathname;
     <link rel="canonical" href={canonical} />
     <meta name="generator" content={Astro.generator} />
 
+    <link rel="alternate" hreflang={htmlLang[lang]} href={selfUrl} />
+    <link rel="alternate" hreflang={htmlLang[nextLang]} href={altLangUrl} />
+
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <link rel="alternate" type="application/rss+xml" title={`${site.name} — 笔记`} href="/rss.xml" />
+    <link rel="alternate" type="application/rss+xml" title={`${site.name} — ${t('nav.blog')}`} href={rssHref} />
 
     <!-- Open Graph -->
     <meta property="og:type" content={type} />
@@ -53,7 +87,8 @@ const current = Astro.url.pathname;
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={ogImage} />
     <meta property="og:site_name" content={site.name} />
-    <meta property="og:locale" content={site.lang.replace('-', '_')} />
+    <meta property="og:locale" content={ogLocale[lang]} />
+    <meta property="og:locale:alternate" content={ogLocale[nextLang]} />
 
     <!-- Twitter / X -->
     <meta name="twitter:card" content="summary_large_image" />
@@ -75,22 +110,20 @@ const current = Astro.url.pathname;
   </head>
 
   <body>
-    <a class="skip-link" href="#main">跳到主要内容</a>
+    <a class="skip-link" href="#main">{t('site.skip')}</a>
 
     <header class="site-header" id="site-header">
       <div class="wrap">
-        <a class="brand" href="/">{site.name}</a>
+        <a class="brand" href={localizePath('/', lang)}>{site.name}</a>
 
-        <nav class="site-nav" aria-label="主导航">
+        <nav class="site-nav" aria-label="Primary">
           {
-            nav.map((item) => {
-              const active =
-                item.href === '/'
-                  ? current === '/'
-                  : current === item.href || current.startsWith(item.href + '/');
+            navItems.map((item) => {
+              const href = localizePath(item.path, lang);
+              const active = isActive(href);
               return (
-                <a href={item.href} aria-current={active ? 'page' : undefined}>
-                  {item.label}
+                <a href={href} aria-current={active ? 'page' : undefined}>
+                  {t(item.key)}
                 </a>
               );
             })
@@ -98,12 +131,22 @@ const current = Astro.url.pathname;
         </nav>
 
         <div class="header-actions">
+          <a
+            class="lang-btn"
+            href={langHref}
+            hreflang={htmlLang[nextLang]}
+            aria-label={t('site.lang')}
+            title={t('site.lang')}
+          >
+            {nextLang === 'zh' ? '中文' : 'EN'}
+          </a>
+
           <button
             class="icon-btn"
             id="theme-toggle"
             type="button"
-            aria-label="切换深色/浅色主题"
-            title="切换主题"
+            aria-label={t('site.theme')}
+            title={t('site.theme')}
           >
             <span class="theme-icon-light"><Icon name="sun" /></span>
             <span class="theme-icon-dark"><Icon name="moon" /></span>
@@ -118,12 +161,7 @@ const current = Astro.url.pathname;
 
     <footer class="site-footer">
       <div class="wrap">
-        <p>
-          © {new Date().getFullYear()}{' '}
-          {site.name}{' '}
-          <span aria-hidden="true">·</span>{' '}
-          <span class="faint">用 Astro 构建，托管于 GitHub Pages</span>
-        </p>
+        <p>© {new Date().getFullYear()}{' '}{site.name}</p>
         <div class="footer-links">
           {
             socials.map((s) => (
@@ -132,7 +170,7 @@ const current = Astro.url.pathname;
               </a>
             ))
           }
-          <a href="/rss.xml">RSS</a>
+          <a href={rssHref}>{t('site.rss')}</a>
         </div>
       </div>
     </footer>

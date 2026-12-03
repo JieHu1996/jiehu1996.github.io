@@ -2,6 +2,11 @@ import { defineCollection } from 'astro:content';
 import { z } from 'astro/zod';
 import { glob } from 'astro/loaders';
 
+/**
+ * 所有内容集合都带 lang 字段：
+ * 英文内容放 en/ 子目录，中文放 zh/，页面按 lang 过滤。
+ */
+
 const blog = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/blog' }),
   schema: z.object({
@@ -11,7 +16,9 @@ const blog = defineCollection({
     date: z.coerce.date(),
     tags: z.array(z.string()).default([]),
     draft: z.boolean().default(false),
-    lang: z.enum(['zh', 'en']).default('zh'),
+    lang: z.enum(['en', 'zh']).default('en'),
+    /** 同一篇文章的中英文版本用同一个值关联，用于切换链接 */
+    translationOf: z.string().optional(),
   }),
 });
 
@@ -28,12 +35,15 @@ const projects = defineCollection({
     link: z.url().optional(),
     highlight: z.boolean().default(false),
     draft: z.boolean().default(false),
+    lang: z.enum(['en', 'zh']).default('en'),
+    translationOf: z.string().optional(),
   }),
 });
 
 /**
  * 论文 / 研究成果。
- * 新增一篇就加一个 md 文件，slug 用有意义的英文短名。
+ * 新增一篇就加一个 md 文件。论文标题本身通常不翻译，
+ * 所以中英文页可以共用同一条记录 —— 但它只归到 lang 指定的语言下。
  */
 const papers = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/papers' }),
@@ -52,6 +62,8 @@ const papers = defineCollection({
     /** 高亮标记：代表作设为 true，会排在前面并加大显示 */
     featured: z.boolean().default(false),
     draft: z.boolean().default(false),
+    lang: z.enum(['en', 'zh']).default('en'),
+    translationOf: z.string().optional(),
   }),
 });
 

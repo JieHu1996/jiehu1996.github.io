@@ -1,32 +1,40 @@
 ---
-import Layout from '../layouts/Layout.astro';
-import Icon from '../components/Icon.astro';
+import Layout from '../../layouts/Layout.astro';
+import Icon from '../../components/Icon.astro';
 import { getCollection } from 'astro:content';
+import { type Lang } from '../../i18n/ui';
+import { useTranslations } from '../../i18n/utils';
 
-const papers = (await getCollection('papers', ({ data }) => !data.draft)).sort((a, b) => {
-  // 代表作优先，其次年份倒序
-  if (a.data.featured !== b.data.featured) return a.data.featured ? -1 : 1;
-  return b.data.year - a.data.year;
-});
+// 英文是默认语言，部署在根路径；中文在 /zh 下
+export function getStaticPaths() {
+  return [{ params: { lang: undefined } }, { params: { lang: 'zh' } }];
+}
+
+const lang: Lang = (Astro.params.lang as Lang) ?? 'en';
+const t = useTranslations(lang);
+
+const papers = (await getCollection('papers', ({ data }) => !data.draft && data.lang === lang)).sort(
+  (a, b) => {
+    if (a.data.featured !== b.data.featured) return a.data.featured ? -1 : 1;
+    return b.data.year - a.data.year;
+  },
+);
 ---
 
-<Layout title="研究" description="研究方向、论文与预印本。">
+<Layout title={t('research.title')} description={t('research.desc')} lang={lang}>
   <div class="wrap">
     <header class="page-head">
-      <span class="eyebrow">Research</span>
-      <h1>研究</h1>
-      <p>
-        已发表和进行中的工作都会列在这里。
-      </p>
+      <span class="eyebrow">{t('research.eyebrow')}</span>
+      <h1>{t('research.title')}</h1>
+      <p>{t('research.desc')}</p>
     </header>
 
     {
       papers.length === 0 ? (
         <div class="empty">
-          <p>论文正在整理中，稍后会发布在这里。</p>
+          <p>{t('research.empty')}</p>
           <p class="small muted">
-            想了解我的研究背景，可以看看
-            <a href="/about">关于</a>页。
+            {t('research.empty.hint')} <a href={`/${lang === 'en' ? '' : lang + '/'}about`}>{t('research.about')}</a>.
           </p>
         </div>
       ) : (
@@ -37,7 +45,7 @@ const papers = (await getCollection('papers', ({ data }) => !data.draft)).sort((
                 <span class="venue">
                   {p.data.venue} · {p.data.year}
                 </span>
-                {p.data.featured && <span class="badge">代表作</span>}
+                {p.data.featured && <span class="badge">{t('research.featured')}</span>}
               </div>
 
               <h2 class="paper-title">{p.data.title}</h2>
@@ -52,13 +60,13 @@ const papers = (await getCollection('papers', ({ data }) => !data.draft)).sort((
                 {p.data.paperUrl && (
                   <a href={p.data.paperUrl} target="_blank" rel="noopener">
                     <Icon name="link" size={14} />
-                    论文
+                    {t('research.page')}
                   </a>
                 )}
                 {p.data.codeUrl && (
                   <a href={p.data.codeUrl} target="_blank" rel="noopener">
                     <Icon name="github" size={14} />
-                    代码
+                    {t('research.code')}
                   </a>
                 )}
               </div>

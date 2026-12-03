@@ -1,0 +1,56 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { type Lang } from '../../i18n/ui';
+import { localizePath, useTranslations } from '../../i18n/utils';
+
+// 英文是默认语言，部署在根路径；中文在 /zh 下
+export function getStaticPaths() {
+  return [{ params: { lang: undefined } }, { params: { lang: 'zh' } }];
+}
+
+const lang: Lang = (Astro.params.lang as Lang) ?? 'en';
+const t = useTranslations(lang);
+---
+
+<Layout title={t('404.title')} description={t('404.desc')} lang={lang}>
+  <div class="wrap">
+    <div class="nf">
+      <p class="code">404</p>
+      <h1>{t('404.title')}</h1>
+      <p class="muted">{t('404.desc')}</p>
+      <div class="links">
+        <a class="btn btn-primary" href={localizePath('/', lang)}>{t('404.home')}</a>
+        <a class="btn" href={localizePath('/blog', lang)}>{t('404.blog')}</a>
+      </div>
+    </div>
+  </div>
+</Layout>
+
+<style>
+  .nf {
+    max-width: 34rem;
+    padding-block: clamp(2rem, 10vw, 6rem);
+  }
+
+  .code {
+    font-family: var(--font-mono);
+    font-size: clamp(3rem, 14vw, 6rem);
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -0.04em;
+    color: var(--border-strong);
+    margin-bottom: 1.25rem;
+  }
+
+  .nf h1 {
+    font-size: 1.6rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin-top: 2rem;
+  }
+</style>
