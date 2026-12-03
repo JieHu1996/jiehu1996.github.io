@@ -40,7 +40,7 @@ export const news: NewsItem[] = [
     date: '2026-01',
     text: {
       en: 'Started my PhD at InSAI Lab, Hunan University, advised by Prof. Jiaming Zhang.',
-      zh: '开始在湖南大学 InSAI Lab 攻读博士，导师为张佳明教授。',
+      zh: '开始在湖南大学 InSAI Lab 攻读博士，导师为张嘉明教授。',
       de: 'Promotion am InSAI Lab der Hunan University begonnen, betreut von Prof. Jiaming Zhang.',
     },
   },

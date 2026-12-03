@@ -7,7 +7,7 @@ import { content, site, socials } from '../../config';
 import { papers } from '../../data/papers';
 import { education } from '../../data/education';
 import { type Lang } from '../../i18n/ui';
-import { pickLang, useTranslations } from '../../i18n/utils';
+import { localizePath, pickLang, useTranslations } from '../../i18n/utils';
 
 // 英文是默认语言，部署在根路径；其余语言在 /<lang> 下
 export function getStaticPaths() {
@@ -18,13 +18,11 @@ const lang: Lang = (Astro.params.lang as Lang) ?? 'en';
 const t = useTranslations(lang);
 const c = content[lang];
 
-// 论文分组：一作/合作 × 已接收/预印本
+// 论文分组
 const firstAccepted = papers.filter((p) => p.isFirstAuthor && p.status === 'published');
 const firstPreprint = papers.filter((p) => p.isFirstAuthor && p.status === 'preprint');
 const coAccepted = papers.filter((p) => !p.isFirstAuthor && p.status === 'published');
 const coPreprint = papers.filter((p) => !p.isFirstAuthor && p.status === 'preprint');
-
-const scholarUrl = 'https://scholar.google.com/citations?user=pczxi2QAAAAJ';
 ---
 
 <Layout title={site.name} description={c.description} lang={lang} appendName={false}>
@@ -67,7 +65,7 @@ const scholarUrl = 'https://scholar.google.com/citations?user=pczxi2QAAAAJ';
         <img
           src="/portrait.jpg"
           srcset="/portrait.jpg 640w, /portrait@2x.jpg 1280w"
-          sizes="(max-width: 720px) 40vw, 220px"
+          sizes="(max-width: 720px) 40vw, 210px"
           width="640"
           height="640"
           alt={`Portrait of ${site.name}`}
@@ -77,80 +75,7 @@ const scholarUrl = 'https://scholar.google.com/citations?user=pczxi2QAAAAJ';
       </div>
     </section>
 
-    <!-- ============ News ============ -->
-    <section class="section" id="news">
-      <div class="section-head">
-        <h2>{t('news.title')}</h2>
-        <span class="section-note">{t('news.subtitle')}</span>
-      </div>
-      <News lang={lang} limit={4} />
-    </section>
-
-    <!-- ============ Publications ============ -->
-    <section class="section" id="papers">
-      <div class="section-head">
-        <h2>{t('papers.title')}</h2>
-        <a href={scholarUrl} target="_blank" rel="noopener">{t('papers.all')} →</a>
-      </div>
-
-      <div class="paper-groups">
-        <!-- 第一作者 -->
-        <div class="group">
-          <div class="group-head">
-            <h3>{t('papers.first')}</h3>
-            <span class="group-desc">{t('papers.first.desc')}</span>
-          </div>
-
-          <h4 class="sub-head">{t('papers.accepted')}</h4>
-          {firstAccepted.map((p) => <PaperCard paper={p} lang={lang} />)}
-          {firstAccepted.length === 0 && <p class="empty">{t('papers.empty')}</p>}
-
-          {
-            firstPreprint.length > 0 && (
-              <>
-                <h4 class="sub-head preprint-head">{t('papers.preprint')}</h4>
-                <p class="sub-desc">{t('papers.preprint.desc')}</p>
-                {firstPreprint.map((p) => (
-                  <PaperCard paper={p} lang={lang} />
-                ))}
-              </>
-            )
-          }
-        </div>
-
-        <!-- 合作论文 -->
-        {
-          coAccepted.length + coPreprint.length > 0 && (
-            <div class="group">
-              <div class="group-head">
-                <h3>{t('papers.coauthor')}</h3>
-                <span class="group-desc">{t('papers.coauthor.desc')}</span>
-              </div>
-
-              {coAccepted.length > 0 && (
-                <>
-                  <h4 class="sub-head">{t('papers.accepted')}</h4>
-                  {coAccepted.map((p) => (
-                    <PaperCard paper={p} lang={lang} />
-                  ))}
-                </>
-              )}
-
-              {coPreprint.length > 0 && (
-                <>
-                  <h4 class="sub-head preprint-head">{t('papers.preprint')}</h4>
-                  {coPreprint.map((p) => (
-                    <PaperCard paper={p} lang={lang} />
-                  ))}
-                </>
-              )}
-            </div>
-          )
-        }
-      </div>
-    </section>
-
-    <!-- ============ Education & Experience ============ -->
+    <!-- ============ 教育经历 ============ -->
     <section class="section" id="education">
       <div class="section-head">
         <h2>{t('edu.title')}</h2>
@@ -174,6 +99,58 @@ const scholarUrl = 'https://scholar.google.com/citations?user=pczxi2QAAAAJ';
         }
       </ol>
     </section>
+
+    <!-- ============ 左右两栏：News | Publications ============ -->
+    <div class="two-col">
+      <!-- News -->
+      <section class="col col-news" id="news">
+        <div class="section-head">
+          <h2>{t('news.title')}</h2>
+        </div>
+        <News lang={lang} />
+      </section>
+
+      <!-- Publications -->
+      <section class="col col-pubs" id="papers">
+        <div class="section-head">
+          <h2>{t('papers.title')}</h2>
+          <a href={localizePath('/publications', lang)}>{t('papers.all')} →</a>
+        </div>
+
+        <!-- 第一作者 -->
+        <div class="group">
+          <h3 class="group-head">{t('papers.first')}</h3>
+
+          {firstAccepted.map((p) => <PaperCard paper={p} lang={lang} />)}
+
+          {
+            firstPreprint.length > 0 && (
+              <>
+                <p class="sub-label">{t('papers.preprint')}</p>
+                {firstPreprint.map((p) => (
+                  <PaperCard paper={p} lang={lang} />
+                ))}
+              </>
+            )
+          }
+        </div>
+
+        <!-- 合作论文 -->
+        {
+          coAccepted.length + coPreprint.length > 0 && (
+            <div class="group">
+              <h3 class="group-head">{t('papers.coauthor')}</h3>
+              {coAccepted.map((p) => (
+                <PaperCard paper={p} lang={lang} />
+              ))}
+              {coPreprint.map((p) => (
+                <PaperCard paper={p} lang={lang} />
+              ))}
+            </div>
+          )
+        }
+      </section>
+    </div>
 
     <!-- ============ Contact ============ -->
     <section class="section" id="contact">
@@ -235,10 +212,10 @@ const scholarUrl = 'https://scholar.google.com/citations?user=pczxi2QAAAAJ';
 
   .bio {
     margin-top: 1.1rem;
-    max-width: 58ch;
+    max-width: 66ch;
     color: var(--fg-muted);
-    font-size: 0.97rem;
-    line-height: 1.75;
+    font-size: 0.95rem;
+    line-height: 1.8;
   }
 
   .affil {
@@ -254,7 +231,7 @@ const scholarUrl = 'https://scholar.google.com/citations?user=pczxi2QAAAAJ';
   /* 圆形头像 */
   .hero-photo {
     position: relative;
-    width: clamp(7.5rem, 22vw, 13rem);
+    width: clamp(7.5rem, 22vw, 12.5rem);
     aspect-ratio: 1;
     border-radius: 50%;
     overflow: hidden;
@@ -268,7 +245,7 @@ const scholarUrl = 'https://scholar.google.com/citations?user=pczxi2QAAAAJ';
     width: 100%;
     height: 100%;
     object-fit: cover;
-    object-position: 50% 42%;
+    object-position: 50% 45%;
     display: block;
   }
 
@@ -304,65 +281,40 @@ const scholarUrl = 'https://scholar.google.com/citations?user=pczxi2QAAAAJ';
     translate: 0 -1px;
   }
 
-  /* ---------- 分组 ---------- */
-  .section-note {
-    color: var(--fg-faint);
-    font-size: 0.82rem;
+  /* ---------- 左右两栏 ---------- */
+  .two-col {
+    display: grid;
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+    gap: clamp(2rem, 5vw, 3.5rem);
+    align-items: start;
+    margin-top: clamp(3rem, 7vw, 4.5rem);
   }
 
-  .paper-groups {
-    display: flex;
-    flex-direction: column;
-    gap: 2.25rem;
+  .col-pubs .group + .group {
+    margin-top: 1.75rem;
   }
 
   .group-head {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    gap: 0.6rem;
-    padding-bottom: 0.6rem;
-  }
-
-  .group-head h3 {
-    font-size: 0.95rem;
+    margin-top: 1.1rem;
+    margin-bottom: 0.4rem;
+    font-size: 0.92rem;
     font-weight: 620;
     letter-spacing: -0.01em;
+    color: var(--fg);
   }
 
-  .group-desc {
-    color: var(--fg-faint);
-    font-size: 0.8rem;
+  .col-pubs .group:first-of-type .group-head {
+    margin-top: 0.2rem;
   }
 
-  .sub-head {
-    margin-top: 0.9rem;
-    margin-bottom: 0.1rem;
-    color: var(--fg-faint);
-    font-family: var(--font-mono);
-    font-size: 0.7rem;
-    font-weight: 500;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-  }
-
-  .sub-head.preprint-head {
-    color: var(--fg-faint);
-    opacity: 0.9;
-  }
-
-  .sub-desc {
-    margin-top: 0.25rem;
+  .sub-label {
+    margin-top: 1rem;
     margin-bottom: 0.2rem;
     color: var(--fg-faint);
-    font-size: 0.78rem;
-  }
-
-  .empty {
-    padding-block: 1rem;
-    border-top: 1px solid var(--border);
-    color: var(--fg-faint);
-    font-size: 0.86rem;
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
   }
 
   /* ---------- 时间线 ---------- */
@@ -431,7 +383,7 @@ const scholarUrl = 'https://scholar.google.com/citations?user=pczxi2QAAAAJ';
     color: var(--fg-muted);
     font-size: 0.87rem;
     line-height: 1.65;
-    max-width: 62ch;
+    max-width: 68ch;
   }
 
   .contact-lead {
@@ -442,6 +394,13 @@ const scholarUrl = 'https://scholar.google.com/citations?user=pczxi2QAAAAJ';
   }
 
   /* ---------- 响应式 ---------- */
+  @media (max-width: 900px) {
+    .two-col {
+      grid-template-columns: 1fr;
+      gap: 2.5rem;
+    }
+  }
+
   @media (max-width: 720px) {
     .hero {
       grid-template-columns: 1fr;

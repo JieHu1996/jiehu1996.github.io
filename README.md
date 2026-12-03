@@ -19,6 +19,7 @@ npm run check      # TypeScript 类型检查
 ## 上线前必须改的三处
 
 1. **`src/config.ts`** — 名字、邮箱、社交链接（首页图标按钮按数组顺序渲染，加一条就多一个图标）。
+**`src/data/education.ts`** — 教育经历时间线。
 2. **`astro.config.mjs`** — 把 `SITE_URL` 改成你的真实域名（影响 canonical / OG / sitemap / RSS）。
 3. **`public/robots.txt`** — 把 `Sitemap:` 那一行的域名换掉。
 
@@ -38,9 +39,7 @@ src/
 │   └── education.ts       # 教育与经历时间线
 ├── content.config.ts      # 内容集合的 schema 定义
 ├── content/
-│   ├── blog/{en,zh}/*.md  # 笔记，一个文件一篇
-│   ├── projects/{en,zh}/  # 项目，一个文件一个
-│   └── papers/{en,zh}/    # 论文条目
+│   └── blog/{en,zh,de}/   # 博客文章
 ├── layouts/Layout.astro   # 全站外壳：head / 页头 / 页脚 / 主题
 ├── components/Icon.astro  # 内联 SVG 图标
 ├── styles/
@@ -50,9 +49,8 @@ src/
     └── [...lang]/         # 语言可选段：英文无前缀，中文 /zh
         ├── index.astro    # 首页
         ├── about.astro    # 关于（含联系方式）
-        ├── research.astro # 论文列表
-        ├── projects/      # 项目列表 + 详情
-        ├── blog/          # 文章列表 + 详情
+        ├── publications.astro # 论文列表
+            ├── blog/          # 文章列表 + 详情
         ├── rss.xml.ts     # 每种语言一份 RSS
         └── 404.astro      # 404 页
 ```
@@ -94,8 +92,7 @@ lang: en          # en 或 zh，决定归属哪个语言版本
 | 集合 | 目录 | 用途 |
 |---|---|---|
 | `blog` | `blog/` | 笔记 / 博客 |
-| `projects` | `projects/` | 代码项目 |
-| `papers` | `papers/` | 论文、预印本 |
+
 
 ## 维护首页内容
 

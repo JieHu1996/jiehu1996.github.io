@@ -22,22 +22,4 @@ const blog = defineCollection({
   }),
 });
 
-const projects = defineCollection({
-  loader: glob({ pattern: '**/*.md', base: './src/content/projects' }),
-  schema: z.object({
-    title: z.string(),
-    summary: z.string(),
-    // 想排序就手动指定，越大越靠前
-    order: z.number().default(0),
-    stack: z.array(z.string()).default([]),
-    year: z.number().optional(),
-    repo: z.url().optional(),
-    link: z.url().optional(),
-    highlight: z.boolean().default(false),
-    draft: z.boolean().default(false),
-    lang: z.enum(['en', 'zh', 'de']).default('en'),
-    translationOf: z.string().optional(),
-  }),
-});
-
-export const collections = { blog, projects };
+export const collections = { blog };

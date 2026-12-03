@@ -1,0 +1,100 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import PaperCard from '../../components/PaperCard.astro';
+import { papers } from '../../data/papers';
+import { type Lang } from '../../i18n/ui';
+import { useTranslations } from '../../i18n/utils';
+
+// 英文是默认语言，部署在根路径；其余语言在 /<lang> 下
+export function getStaticPaths() {
+  return [
+    { params: { lang: undefined } },
+    { params: { lang: 'zh' } },
+    { params: { lang: 'de' } },
+  ];
+}
+
+const lang: Lang = (Astro.params.lang as Lang) ?? 'en';
+const t = useTranslations(lang);
+
+const firstAccepted = papers.filter((p) => p.isFirstAuthor && p.status === 'published');
+const firstPreprint = papers.filter((p) => p.isFirstAuthor && p.status === 'preprint');
+const coAccepted = papers.filter((p) => !p.isFirstAuthor && p.status === 'published');
+const coPreprint = papers.filter((p) => !p.isFirstAuthor && p.status === 'preprint');
+
+const groups = [
+  { key: 'first' as const, accepted: firstAccepted, preprint: firstPreprint },
+  { key: 'co' as const, accepted: coAccepted, preprint: coPreprint },
+].filter((g) => g.accepted.length + g.preprint.length > 0);
+---
+
+<Layout title={t('research.title')} description={t('research.desc')} lang={lang}>
+  <div class="wrap">
+    <div class="page">
+      <header class="page-head">
+        <span class="eyebrow">{t('research.eyebrow')}</span>
+        <h1>{t('research.title')}</h1>
+        <p>{t('papers.subtitle')}</p>
+      </header>
+
+      <div class="groups">
+        {
+          groups.map((g) => (
+            <section class="group">
+              <div class="group-head">
+                <h2>{g.key === 'first' ? t('papers.first') : t('papers.coauthor')}</h2>
+                <span class="count">{g.accepted.length + g.preprint.length}</span>
+              </div>
+
+              <div class="paper-list">
+                {g.accepted.map((p) => (
+                  <PaperCard paper={p} lang={lang} />
+                ))}
+                {g.preprint.map((p) => (
+                  <PaperCard paper={p} lang={lang} />
+                ))}
+              </div>
+            </section>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+</Layout>
+
+<style>
+  /* 内容收窄并居中，避免长行全部贴左 */
+  .page {
+    max-width: 46rem;
+    margin-inline: auto;
+  }
+
+  .groups {
+    display: flex;
+    flex-direction: column;
+    gap: 2.75rem;
+  }
+
+  .group-head {
+    display: flex;
+    align-items: baseline;
+    gap: 0.6rem;
+    padding-bottom: 0.7rem;
+    border-bottom: 1px solid var(--border-strong);
+  }
+
+  .group-head h2 {
+    font-size: 1.02rem;
+    letter-spacing: -0.01em;
+  }
+
+  .count {
+    color: var(--fg-faint);
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+  }
+
+  .paper-list {
+    max-width: 100%;
+  }
+</style>

@@ -23,7 +23,7 @@ export const education: EducationEntry[] = [
     org: 'InSAI Lab, Hunan University',
     detail: {
       en: 'Advised by Prof. Jiaming Zhang. Embodied AI and accessibility.',
-      zh: '导师：张佳明教授。研究方向为具身智能与无障碍技术。',
+      zh: '导师：张嘉明教授。研究方向为具身智能与无障碍技术。',
       de: 'Betreut von Prof. Jiaming Zhang. Embodied AI und Barrierefreiheit.',
     },
     current: true,
@@ -53,7 +53,7 @@ export const education: EducationEntry[] = [
     org: 'Karlsruhe Institute of Technology (KIT)',
     detail: {
       en: 'Supervised by Prof. Rainer Stiefelhagen and Prof. Jiaming Zhang.',
-      zh: '导师：Rainer Stiefelhagen 教授与张佳明教授。',
+      zh: '导师：Rainer Stiefelhagen 教授与张嘉明教授。',
       de: 'Betreut von Prof. Rainer Stiefelhagen und Prof. Jiaming Zhang.',
     },
   },

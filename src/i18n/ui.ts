@@ -30,9 +30,8 @@ export const ogLocale: Record<Lang, string> = {
 export const ui = {
   en: {
     'nav.home': 'Home',
-    'nav.research': 'Research',
-    'nav.projects': 'Projects',
-    'nav.blog': 'Writing',
+    'nav.research': 'Publications',
+    'nav.blog': 'Blog',
     'nav.about': 'About',
 
     'site.skip': 'Skip to content',
@@ -43,15 +42,15 @@ export const ui = {
     'hero.greeting': 'Hi, I am',
     'hero.role': 'PhD student at Hunan University',
     'hero.bio':
-      'I work on embodied AI and accessibility — making visual assistants actually usable for Blind and Low-Vision users. Currently a PhD student at InSAI Lab, Hunan University, advised by Prof. Jiaming Zhang.',
+      'I am a PhD student at the InSAI Lab, Hunan University, advised by Prof. Jiaming Zhang. I received my B.Eng. degree in Mechatronics Engineering from the Harbin Institute of Technology (HIT), China, in 2019, and my M.Sc. degree in Mechatronics and Information Technology from the Karlsruhe Institute of Technology (KIT), Germany, in 2024. Before starting my PhD, I worked as a research assistant at the Computer Vision for Human-Computer Interaction (CV:HCI) Lab and the Institute of Measurement and Control Systems (MRT) at KIT, and at the InSAI Lab, Hunan University. My research interests include semantic segmentation, vision-language navigation, and multimodal large language models.',
     'hero.links': 'Links',
 
     'papers.title': 'Publications',
     'papers.subtitle': 'Peer-reviewed work, preprints, and datasets.',
     'papers.first': 'First author',
     'papers.coauthor': 'Co-authored',
-    'papers.first.desc': 'Work I led.',
-    'papers.coauthor.desc': 'Work I contributed to.',
+    'papers.first.desc': '',
+    'papers.coauthor.desc': '',
     'papers.accepted': 'Accepted & published',
     'papers.preprint': 'Preprints',
     'papers.preprint.desc': 'Not yet accepted — comments welcome.',
@@ -60,7 +59,7 @@ export const ui = {
     'papers.dataset': 'Dataset',
     'papers.project': 'Project',
     'papers.empty': 'Nothing here yet.',
-    'papers.all': 'Full list on Google Scholar',
+    'papers.all': 'All publications',
     'papers.firstTag': '1st author',
 
     'news.title': 'News',
@@ -72,8 +71,8 @@ export const ui = {
     'home.contact.lead':
       'Happy to hear about research, collaborations, or anything accessibility-related.',
 
-    'research.eyebrow': 'Research',
-    'research.title': 'Research',
+    'research.eyebrow': 'Publications',
+    'research.title': 'Publications',
     'research.desc': 'Published and ongoing work.',
     'research.empty': 'Papers are being organized and will appear here soon.',
     'research.empty.hint': 'For background, see the',
@@ -82,19 +81,8 @@ export const ui = {
     'research.code': 'Code',
     'research.featured': 'Featured',
 
-    'projects.eyebrow': 'Projects',
-    'projects.title': 'Projects',
-    'projects.desc':
-      'A selection of work where I can explain the problem, the approach, and the outcome.',
-    'projects.empty': 'Projects are being organized. Code lives on',
-    'projects.live': 'Live site',
-    'projects.code': 'Source',
-    'projects.detail': 'Details',
-    'projects.year': 'Year',
-    'projects.stack': 'Stack',
-
-    'blog.eyebrow': 'Writing',
-    'blog.title': 'Writing',
+    'blog.eyebrow': 'Blog',
+    'blog.title': 'Blog',
     'blog.desc': 'Not frequent, but each piece tries to explain one thing well.',
     'blog.count': 'posts',
     'blog.empty': 'Nothing published yet — the first piece is on its way.',
@@ -108,15 +96,15 @@ export const ui = {
     'about.eyebrow': 'About',
     'about.title': 'About',
     'about.intro':
-      'PhD student working on embodied AI and accessibility. I like cutting a problem down to the smallest thing that can be verified, and writing the process down.',
+      'PhD student at Hunan University, advised by Prof. Jiaming Zhang. My research interests include semantic segmentation, vision-language navigation, and multimodal large language models.',
     'about.now': 'Now',
     'about.now.p1':
       'PhD student at InSAI Lab, Hunan University, advised by Prof. Jiaming Zhang.',
     'about.now.p2':
       'I believe reproducibility matters more than a good number, that a baseline has to run before we talk about novelty, and that a simple method you can explain beats a complicated one you cannot.',
-    'about.interests': 'Interests',
+    'about.interests': 'Research interests',
     'about.education': 'Education & Experience',
-    'about.skills': 'Skills',
+    'about.selected': 'Selected publications',
     'about.skills.languages': 'Languages',
     'about.skills.tools': 'Tools',
     'about.contact': 'Contact',
@@ -132,9 +120,8 @@ export const ui = {
 
   zh: {
     'nav.home': '首页',
-    'nav.research': '研究',
-    'nav.projects': '项目',
-    'nav.blog': '笔记',
+    'nav.research': '论文发表',
+    'nav.blog': '博客',
     'nav.about': '关于',
 
     'site.skip': '跳到主要内容',
@@ -145,15 +132,15 @@ export const ui = {
     'hero.greeting': '你好，我是',
     'hero.role': '湖南大学博士在读',
     'hero.bio':
-      '研究方向是具身智能与无障碍技术 —— 让视觉辅助系统真正能被视障用户使用。目前在湖南大学 InSAI Lab 读博，导师是张佳明教授。',
+      '目前在湖南大学 InSAI Lab 攻读博士，导师为张嘉明教授。2019 年于哈尔滨工业大学（HIT）获得机械电子工程学士学位，2024 年于德国卡尔斯鲁厄理工学院（KIT）获得机电与信息技术硕士学位。读博之前，曾在 KIT 的计算机视觉与人机交互实验室（CV:HCI）和测量与控制研究所（MRT），以及湖南大学 InSAI Lab 担任研究助理。研究兴趣包括语义分割、视觉-语言导航与多模态大语言模型。',
     'hero.links': '联系方式',
 
     'papers.title': '论文发表',
     'papers.subtitle': '同行评审论文、预印本与数据集。',
     'papers.first': '第一作者',
     'papers.coauthor': '合作论文',
-    'papers.first.desc': '我主导的工作。',
-    'papers.coauthor.desc': '我参与的工作。',
+    'papers.first.desc': '',
+    'papers.coauthor.desc': '',
     'papers.accepted': '已接收 / 已发表',
     'papers.preprint': '预印本',
     'papers.preprint.desc': '尚未接收，欢迎交流。',
@@ -162,7 +149,7 @@ export const ui = {
     'papers.dataset': '数据集',
     'papers.project': '项目页',
     'papers.empty': '暂无。',
-    'papers.all': '完整列表见 Google Scholar',
+    'papers.all': '全部论文',
     'papers.firstTag': '一作',
 
     'news.title': '近况',
@@ -173,8 +160,8 @@ export const ui = {
     'home.contact': '联系',
     'home.contact.lead': '关于研究、合作或任何无障碍相关的话题，都欢迎联系我。',
 
-    'research.eyebrow': 'Research',
-    'research.title': '研究',
+    'research.eyebrow': 'Publications',
+    'research.title': '论文发表',
     'research.desc': '已发表和进行中的工作。',
     'research.empty': '论文正在整理中，稍后会发布在这里。',
     'research.empty.hint': '想了解我的研究背景，可以看看',
@@ -183,18 +170,8 @@ export const ui = {
     'research.code': '代码',
     'research.featured': '代表作',
 
-    'projects.eyebrow': 'Projects',
-    'projects.title': '项目',
-    'projects.desc': '选了一些能讲清楚「问题—做法—结果」的项目。代码大多在 GitHub 上。',
-    'projects.empty': '项目还在整理中。代码可以先看',
-    'projects.live': '线上地址',
-    'projects.code': '源码',
-    'projects.detail': '详情',
-    'projects.year': '年份',
-    'projects.stack': '技术栈',
-
-    'blog.eyebrow': 'Writing',
-    'blog.title': '笔记',
+    'blog.eyebrow': 'Blog',
+    'blog.title': '博客',
     'blog.desc': '写得不频繁，但每篇都尽量讲清楚一件事。',
     'blog.count': '篇',
     'blog.empty': '还没有发布笔记，第一篇文章正在路上。',
@@ -208,14 +185,14 @@ export const ui = {
     'about.eyebrow': 'About',
     'about.title': '关于我',
     'about.intro':
-      '博士在读，研究具身智能与无障碍技术。喜欢把问题拆到能验证的最小单位，也喜欢把实验过程写下来。',
+      '湖南大学博士在读，导师为张嘉明教授。研究兴趣包括语义分割、视觉-语言导航与多模态大语言模型。',
     'about.now': '现在',
-    'about.now.p1': '在湖南大学 InSAI Lab 读博，导师是张佳明教授。',
+    'about.now.p1': '在湖南大学 InSAI Lab 读博，导师是张嘉明教授。',
     'about.now.p2':
       '我相信「可复现」比「效果好」更重要，相信 baseline 跑通了才配谈创新，也相信一个能讲清楚的简单方法胜过一个讲不清楚的复杂模型。',
     'about.interests': '研究兴趣',
     'about.education': '教育与经历',
-    'about.skills': '技能',
+    'about.selected': '代表性论文',
     'about.skills.languages': '语言',
     'about.skills.tools': '工具',
     'about.contact': '联系',
@@ -231,9 +208,8 @@ export const ui = {
 
   de: {
     'nav.home': 'Start',
-    'nav.research': 'Forschung',
-    'nav.projects': 'Projekte',
-    'nav.blog': 'Notizen',
+    'nav.research': 'Publikationen',
+    'nav.blog': 'Blog',
     'nav.about': 'Über mich',
 
     'site.skip': 'Zum Inhalt springen',
@@ -244,15 +220,15 @@ export const ui = {
     'hero.greeting': 'Hallo, ich bin',
     'hero.role': 'Doktorand an der Hunan University',
     'hero.bio':
-      'Ich forsche zu Embodied AI und Barrierefreiheit — damit visuelle Assistenzsysteme für blinde und sehbehinderte Menschen tatsächlich nutzbar werden. Derzeit Doktorand am InSAI Lab der Hunan University, betreut von Prof. Jiaming Zhang.',
+      'Ich bin Doktorand am InSAI Lab der Hunan University, betreut von Prof. Jiaming Zhang. Meinen B.Eng. in Mechatronik erwarb ich 2019 am Harbin Institute of Technology (HIT), China, meinen M.Sc. in Mechatronik und Informationstechnik 2024 am Karlsruhe Institute of Technology (KIT). Zuvor war ich als wissenschaftliche Hilfskraft am Computer Vision for Human-Computer Interaction (CV:HCI) Lab und am Institut für Mess- und Regelungstechnik (MRT) am KIT sowie am InSAI Lab der Hunan University tätig. Meine Forschungsschwerpunkte sind semantische Segmentierung, Vision-Language Navigation und multimodale große Sprachmodelle.',
     'hero.links': 'Links',
 
     'papers.title': 'Publikationen',
     'papers.subtitle': 'Begutachtete Arbeiten, Preprints und Datensätze.',
     'papers.first': 'Erstautor',
     'papers.coauthor': 'Koautor',
-    'papers.first.desc': 'Arbeiten, die ich geleitet habe.',
-    'papers.coauthor.desc': 'Arbeiten, zu denen ich beigetragen habe.',
+    'papers.first.desc': '',
+    'papers.coauthor.desc': '',
     'papers.accepted': 'Angenommen & veröffentlicht',
     'papers.preprint': 'Preprints',
     'papers.preprint.desc': 'Noch nicht angenommen — Feedback willkommen.',
@@ -261,7 +237,7 @@ export const ui = {
     'papers.dataset': 'Datensatz',
     'papers.project': 'Projektseite',
     'papers.empty': 'Noch nichts vorhanden.',
-    'papers.all': 'Vollständige Liste auf Google Scholar',
+    'papers.all': 'Alle Publikationen',
     'papers.firstTag': 'Erstautor',
 
     'news.title': 'Neuigkeiten',
@@ -273,8 +249,8 @@ export const ui = {
     'home.contact.lead':
       'Ich freue mich über Austausch zu Forschung, Kooperationen oder Barrierefreiheit.',
 
-    'research.eyebrow': 'Research',
-    'research.title': 'Forschung',
+    'research.eyebrow': 'Publications',
+    'research.title': 'Publikationen',
     'research.desc': 'Veröffentlichte und laufende Arbeiten.',
     'research.empty': 'Die Arbeiten werden derzeit zusammengestellt.',
     'research.empty.hint': 'Hintergrundinformationen stehen auf der',
@@ -283,19 +259,8 @@ export const ui = {
     'research.code': 'Code',
     'research.featured': 'Ausgewählt',
 
-    'projects.eyebrow': 'Projects',
-    'projects.title': 'Projekte',
-    'projects.desc':
-      'Eine Auswahl an Arbeiten, bei denen ich Problem, Vorgehen und Ergebnis erklären kann.',
-    'projects.empty': 'Die Projekte werden zusammengestellt. Code auf',
-    'projects.live': 'Live-Seite',
-    'projects.code': 'Quellcode',
-    'projects.detail': 'Details',
-    'projects.year': 'Jahr',
-    'projects.stack': 'Technik',
-
-    'blog.eyebrow': 'Writing',
-    'blog.title': 'Notizen',
+    'blog.eyebrow': 'Blog',
+    'blog.title': 'Blog',
     'blog.desc': 'Nicht häufig, aber jeder Beitrag erklärt eine Sache.',
     'blog.count': 'Beiträge',
     'blog.empty': 'Noch nichts veröffentlicht.',
@@ -309,7 +274,7 @@ export const ui = {
     'about.eyebrow': 'About',
     'about.title': 'Über mich',
     'about.intro':
-      'Doktorand in Embodied AI und Barrierefreiheit. Ich zerlege Probleme gern auf den kleinsten überprüfbaren Kern und schreibe den Prozess mit.',
+      'Doktorand an der Hunan University, betreut von Prof. Jiaming Zhang. Meine Schwerpunkte sind semantische Segmentierung, Vision-Language Navigation und multimodale große Sprachmodelle.',
     'about.now': 'Aktuell',
     'about.now.p1':
       'Doktorand am InSAI Lab der Hunan University, betreut von Prof. Jiaming Zhang.',
@@ -317,7 +282,7 @@ export const ui = {
       'Reproduzierbarkeit ist mir wichtiger als eine gute Zahl: Erst muss die Baseline laufen, dann lässt sich über Neuheit sprechen.',
     'about.interests': 'Interessen',
     'about.education': 'Ausbildung & Werdegang',
-    'about.skills': 'Kenntnisse',
+    'about.selected': 'Ausgewählte Publikationen',
     'about.skills.languages': 'Sprachen',
     'about.skills.tools': 'Werkzeuge',
     'about.contact': 'Kontakt',
