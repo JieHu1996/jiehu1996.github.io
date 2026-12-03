@@ -26,7 +26,6 @@ const selfNames = new Set(['Jie Hu', '胡杰']);
     <h3 class="pc-title">{paper.title}</h3>
 
     <div class="pc-tags">
-      {paper.isFirstAuthor && <span class="tag-first">{t('papers.firstTag')}</span>}
       <span class:list={['venue', { preprint: paper.status === 'preprint' }]}>
         {paper.venue}
       </span>
@@ -129,15 +128,6 @@ const selfNames = new Set(['Jie Hu', '胡杰']);
     color: var(--fg-muted);
     background: var(--bg-subtle);
     border-color: var(--border);
-  }
-
-  .tag-first {
-    font-size: 0.68rem;
-    color: #16a34a;
-    border: 1px solid color-mix(in srgb, #16a34a 35%, transparent);
-    background: color-mix(in srgb, #16a34a 9%, transparent);
-    border-radius: 999px;
-    padding: 0.05rem 0.42rem;
   }
 
   .pc-authors {

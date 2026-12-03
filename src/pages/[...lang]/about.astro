@@ -2,7 +2,7 @@
 import Layout from '../../layouts/Layout.astro';
 import PaperCard from '../../components/PaperCard.astro';
 import { content, site } from '../../config';
-import { education } from '../../data/education';
+import { education, experience } from '../../data/education';
 import { papers } from '../../data/papers';
 import { type Lang } from '../../i18n/ui';
 import { pickLang, useTranslations } from '../../i18n/utils';
@@ -68,28 +68,41 @@ const featured = papers.filter((p) => p.isFirstAuthor && p.status === 'published
             <h2>{t('about.education')}</h2>
           </div>
           <div class="block-main">
-            <ol class="timeline">
+            <ul class="tl">
               {education.map((e) => (
                 <li class:list={['tl-item', { current: e.current }]}>
-                  <div class="tl-body">
-                    <div class="tl-head">
-                      <span class="tl-title">{pickLang(e.title, lang)}</span>
-                      <span class="tl-org">{e.org}</span>
-                      <span class="tl-period">{e.period}</span>
-                    </div>
-                    {e.places ? (
-                      <ul class="tl-places">
-                        {e.places.map((pl) => (
-                          <li>{pl.org}</li>
-                        ))}
-                      </ul>
-                    ) : (
-                      pickLang(e.detail, lang) && <p class="tl-desc">{pickLang(e.detail, lang)}</p>
-                    )}
-                  </div>
+                  <span class="tl-dot" aria-hidden="true" />
+                  <span class="tl-org">{e.org}</span>
+                  <span class="tl-role">{pickLang(e.role, lang)}</span>
+                  {pickLang(e.field, lang) && (
+                    <span class="tl-field">{pickLang(e.field, lang)}</span>
+                  )}
+                  <span class="tl-period">{e.period}</span>
                 </li>
               ))}
-            </ol>
+            </ul>
+          </div>
+        </section>
+      )
+    }
+
+    {
+      experience.length > 0 && (
+        <section class="block">
+          <div class="block-aside">
+            <h2>{t('edu.experience')}</h2>
+          </div>
+          <div class="block-main">
+            <ul class="tl">
+              {experience.map((e) => (
+                <li class:list={['tl-item', { current: e.current }]}>
+                  <span class="tl-dot" aria-hidden="true" />
+                  <span class="tl-org">{e.org}</span>
+                  <span class="tl-role">{pickLang(e.role, lang)}</span>
+                  <span class="tl-period">{e.period}</span>
+                </li>
+              ))}
+            </ul>
           </div>
         </section>
       )
@@ -129,6 +142,71 @@ const featured = papers.filter((p) => p.isFirstAuthor && p.status === 'published
 </Layout>
 
 <style>
+  /* 时间线（与首页一致） */
+  .tl {
+    position: relative;
+    margin: 0;
+    padding: 0 0 0 1.1rem;
+    list-style: none;
+  }
+
+  .tl::before {
+    content: '';
+    position: absolute;
+    left: -0.52rem;
+    top: 0.6rem;
+    bottom: 0.5rem;
+    width: 1px;
+    background: var(--border-strong);
+  }
+
+  .tl-item {
+    position: relative;
+    padding-bottom: 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.12rem;
+  }
+
+  .tl-item:last-child {
+    padding-bottom: 0;
+  }
+
+  /* 所有条目统一使用实心主色圆点 */
+  .tl-dot {
+    position: absolute;
+    left: -0.9rem;
+    top: 0.47rem;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--accent);
+  }
+
+  .tl-org {
+    font-size: 0.95rem;
+    font-weight: 650;
+    letter-spacing: -0.01em;
+    color: var(--fg);
+  }
+
+  .tl-role {
+    color: var(--fg-muted);
+    font-size: 0.87rem;
+  }
+
+  .tl-field {
+    color: var(--fg-faint);
+    font-size: 0.83rem;
+  }
+
+  .tl-period {
+    margin-top: 0.1rem;
+    color: var(--accent);
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+  }
+
   .block {
     display: grid;
     grid-template-columns: 9rem 1fr;

@@ -42,7 +42,7 @@ export const ui = {
     'hero.greeting': 'Hi, I am',
     'hero.role': 'PhD student at Hunan University',
     'hero.bio':
-      'I am a PhD student at the InSAI Lab, Hunan University, advised by Prof. Jiaming Zhang. I received my B.Eng. degree in Mechatronics Engineering from the Harbin Institute of Technology (HIT), China, in 2019, and my M.Sc. degree in Mechatronics and Information Technology from the Karlsruhe Institute of Technology (KIT), Germany, in 2024. Before starting my PhD, I worked as a research assistant at the Computer Vision for Human-Computer Interaction (CV:HCI) Lab and the Institute of Measurement and Control Systems (MRT) at KIT, and at the InSAI Lab, Hunan University. My research interests include semantic segmentation, vision-language navigation, and multimodal large language models.',
+      'I am a PhD student at InSAI Lab, Hunan University. I received my B.Eng. from the Harbin Institute of Technology in 2019 and my M.Sc. from the Karlsruhe Institute of Technology in 2024. Before my PhD, I was a research assistant at KIT\'s CV:HCI and MRT labs and at InSAI Lab. My research interests include semantic segmentation, vision-language navigation, and multimodal large language models.',
     'hero.links': 'Links',
 
     'papers.title': 'Publications',
@@ -66,6 +66,8 @@ export const ui = {
     'news.subtitle': 'Recent updates.',
 
     'edu.title': 'Education & Experience',
+    'edu.education': 'Education',
+    'edu.experience': 'Experience',
 
     'home.contact': 'Get in touch',
     'home.contact.lead':
@@ -132,7 +134,7 @@ export const ui = {
     'hero.greeting': '你好，我是',
     'hero.role': '湖南大学博士在读',
     'hero.bio':
-      '目前在湖南大学 InSAI Lab 攻读博士，导师为张嘉明教授。2019 年于哈尔滨工业大学（HIT）获得机械电子工程学士学位，2024 年于德国卡尔斯鲁厄理工学院（KIT）获得机电与信息技术硕士学位。读博之前，曾在 KIT 的计算机视觉与人机交互实验室（CV:HCI）和测量与控制研究所（MRT），以及湖南大学 InSAI Lab 担任研究助理。研究兴趣包括语义分割、视觉-语言导航与多模态大语言模型。',
+      '湖南大学 InSAI Lab 博士在读。2019 年于哈尔滨工业大学获学士学位，2024 年于卡尔斯鲁厄理工学院获硕士学位。读博前曾在 KIT 的 CV:HCI、MRT 实验室及 InSAI Lab 担任研究助理。研究兴趣包括语义分割、视觉-语言导航与多模态大语言模型。',
     'hero.links': '联系方式',
 
     'papers.title': '论文发表',
@@ -156,6 +158,8 @@ export const ui = {
     'news.subtitle': '最近更新。',
 
     'edu.title': '教育与经历',
+    'edu.education': '教育',
+    'edu.experience': '经历',
 
     'home.contact': '联系',
     'home.contact.lead': '关于研究、合作或任何无障碍相关的话题，都欢迎联系我。',
@@ -220,7 +224,7 @@ export const ui = {
     'hero.greeting': 'Hallo, ich bin',
     'hero.role': 'Doktorand an der Hunan University',
     'hero.bio':
-      'Ich bin Doktorand am InSAI Lab der Hunan University, betreut von Prof. Jiaming Zhang. Meinen B.Eng. in Mechatronik erwarb ich 2019 am Harbin Institute of Technology (HIT), China, meinen M.Sc. in Mechatronik und Informationstechnik 2024 am Karlsruhe Institute of Technology (KIT). Zuvor war ich als wissenschaftliche Hilfskraft am Computer Vision for Human-Computer Interaction (CV:HCI) Lab und am Institut für Mess- und Regelungstechnik (MRT) am KIT sowie am InSAI Lab der Hunan University tätig. Meine Forschungsschwerpunkte sind semantische Segmentierung, Vision-Language Navigation und multimodale große Sprachmodelle.',
+      'Promovend am InSAI Lab der Hunan University. 2019 schloss ich mein B.Eng. am Harbin Institute of Technology ab, 2024 mein M.Sc. am Karlsruhe Institute of Technology. Zuvor war ich wissenschaftliche Hilfskraft am CV:HCI und MRT des KIT sowie am InSAI Lab. Meine Schwerpunkte sind semantische Segmentierung, Vision-Language Navigation und multimodale große Sprachmodelle.',
     'hero.links': 'Links',
 
     'papers.title': 'Publikationen',
@@ -244,6 +248,8 @@ export const ui = {
     'news.subtitle': 'Aktuelle Meldungen.',
 
     'edu.title': 'Ausbildung & Werdegang',
+    'edu.education': 'Ausbildung',
+    'edu.experience': 'Werdegang',
 
     'home.contact': 'Kontakt',
     'home.contact.lead':

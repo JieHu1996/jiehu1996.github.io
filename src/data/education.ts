@@ -1,69 +1,93 @@
 import type { Lang } from '../i18n/ui';
 
-export interface EducationEntry {
+/** 一条时间线条目。学校/机构名加粗，其余为普通文本。 */
+export interface TimelineEntry {
+  /** 起止时间，如 'Since 2026'、'2020 – 2022' */
   period: string;
-  /** 学位 / 职位，按语言 */
-  title: Record<Lang, string>;
-  /** 机构名（首都大写加粗显示） */
+  /** 机构名（加粗显示） */
   org: string;
-  /** 补充说明，如导师、细分方向 */
-  detail?: Record<Lang, string>;
-  /** 同一段经历下的多个地点，每个渲染成一行 */
-  places?: { org: string; detail?: Record<Lang, string> }[];
-  /** 高亮当前阶段 */
+  /** 学位 / 职位 / 角色 */
+  role: Record<Lang, string>;
+  /** 专业、方向等补充信息，可省略 */
+  field?: Record<Lang, string>;
+  /** 高亮当前阶段（显示圆点） */
   current?: boolean;
 }
 
-export const education: EducationEntry[] = [
+export const education: TimelineEntry[] = [
   {
-    period: '2026 — present',
-    title: { en: 'PhD', zh: '博士在读', de: 'Promotion' },
-    org: 'InSAI Lab, Hunan University',
-    detail: {
-      en: 'Advised by Prof. Jiaming Zhang.',
-      zh: '导师：张嘉明教授。',
-      de: 'Betreut von Prof. Jiaming Zhang.',
+    period: 'Since 2026',
+    org: 'Hunan University',
+    role: { en: 'Ph.D. Student', zh: '博士在读', de: 'Doktorand' },
+    field: {
+      en: 'InSAI Lab · Embodied AI and Accessibility',
+      zh: 'InSAI Lab · 具身智能与无障碍技术',
+      de: 'InSAI Lab · Embodied AI und Barrierefreiheit',
     },
     current: true,
   },
   {
-    period: '2024 — 2026',
-    title: {
+    period: '2021 – 2024',
+    org: 'Karlsruhe Institute of Technology',
+    role: { en: 'M.Sc.', zh: '硕士', de: 'M.Sc.' },
+    field: {
+      en: 'Mechatronics and Information Technology',
+      zh: '机电与信息技术',
+      de: 'Mechatronik und Informationstechnik',
+    },
+  },
+  {
+    period: '2015 – 2019',
+    org: 'Harbin Institute of Technology',
+    role: { en: 'B.Eng.', zh: '本科', de: 'B.Eng.' },
+    field: {
+      en: 'Mechatronics Engineering',
+      zh: '机械电子工程',
+      de: 'Mechatronik',
+    },
+  },
+];
+
+export const experience: TimelineEntry[] = [
+  {
+    period: '2024 – 2026',
+    org: 'KIT · CV:HCI',
+    role: {
       en: 'Research Assistant',
       zh: '研究助理',
       de: 'Wissenschaftliche Hilfskraft',
     },
-    org: 'KIT · Hunan University',
-    places: [
-      {
-        org: 'Computer Vision for Human-Computer Interaction Lab (CV:HCI), KIT',
-      },
-      {
-        org: 'Institute of Measurement and Control Systems (MRT), KIT',
-      },
-      {
-        org: 'InSAI Lab, Hunan University',
-      },
-    ],
   },
   {
-    period: '2021 — 2024',
-    title: { en: 'MSc', zh: '硕士', de: 'Master' },
-    org: 'Karlsruhe Institute of Technology (KIT)',
-    detail: {
-      en: 'Mechatronics and Information Technology. Supervised by Prof. Rainer Stiefelhagen and Prof. Jiaming Zhang.',
-      zh: '机电与信息技术专业。导师：Rainer Stiefelhagen 教授与张嘉明教授。',
-      de: 'Mechatronik und Informationstechnik. Betreut von Prof. Rainer Stiefelhagen und Prof. Jiaming Zhang.',
+    period: '2024 – 2026',
+    org: 'KIT · MRT',
+    role: {
+      en: 'Research Assistant',
+      zh: '研究助理',
+      de: 'Wissenschaftliche Hilfskraft',
     },
   },
   {
-    period: '2015 — 2019',
-    title: { en: 'BEng', zh: '本科', de: 'Bachelor' },
-    org: 'Harbin Institute of Technology (HIT)',
-    detail: {
-      en: 'Mechatronics Engineering.',
-      zh: '机械电子工程专业。',
-      de: 'Mechatronik.',
+    period: '2024 – 2026',
+    org: 'Hunan University · InSAI Lab',
+    role: {
+      en: 'Research Assistant',
+      zh: '研究助理',
+      de: 'Wissenschaftliche Hilfskraft',
+    },
+  },
+  {
+    period: '2016 – 2018',
+    org: 'HIT Racing Team (HRT)',
+    role: {
+      en: 'Formula Student China',
+      zh: '中国大学生方程式大赛',
+      de: 'Formula Student China',
+    },
+    field: {
+      en: 'Harbin Institute of Technology',
+      zh: '哈尔滨工业大学',
+      de: 'Harbin Institute of Technology',
     },
   },
 ];
