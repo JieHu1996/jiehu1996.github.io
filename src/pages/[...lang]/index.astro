@@ -212,8 +212,8 @@ const firstPapers = papers.filter((p) => p.isFirstAuthor);
   /* ---------- Education | Experience 两栏 ---------- */
   .cv-cols {
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: clamp(1.75rem, 4vw, 3rem);
+    grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+    gap: clamp(1.5rem, 3.5vw, 2.5rem);
     margin-top: clamp(2rem, 4.5vw, 3rem);
   }
 
@@ -275,20 +275,22 @@ const firstPapers = papers.filter((p) => p.isFirstAuthor);
   }
 
   .tl-org {
-    font-size: 0.93rem;
+    min-width: 0;
+    font-size: 0.9rem;
     font-weight: 650;
-    letter-spacing: -0.01em;
+    letter-spacing: -0.015em;
     color: var(--fg);
     line-height: 1.35;
   }
 
   .tl-period {
-    flex: none;
+    flex: 0 1 auto;
     color: var(--accent);
     font-family: var(--font-mono);
-    font-size: 0.72rem;
+    font-size: 0.7rem;
     font-variant-numeric: tabular-nums;
     white-space: nowrap;
+    letter-spacing: -0.02em;
   }
 
   .tl-role {

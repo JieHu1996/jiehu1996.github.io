@@ -60,34 +60,39 @@ export const education: TimelineEntry[] = [
  */
 export const experience: TimelineEntry[] = [
   {
-    period: '2024 – 2026',
+    period: '2025.09 – 2026.09',
     org: 'Hunan University',
     role: {
       en: 'Research Assistant · InSAI Lab',
       zh: '研究助理 · InSAI Lab',
       de: 'Wissenschaftliche Hilfskraft · InSAI Lab',
     },
+    field: {
+      en: 'Full-time · Changsha, China',
+      zh: '全职 · 中国长沙',
+      de: 'Vollzeit · Changsha, China',
+    },
   },
   {
-    period: '2024 – 2026',
+    period: '2025.06 – 2025.08',
     org: 'Karlsruhe Institute of Technology',
     role: {
-      en: 'Research Assistant · MRT',
-      zh: '研究助理 · MRT',
+      en: 'Research Assistant · MRT Lab',
+      zh: '研究助理 · MRT 实验室',
       de: 'Wissenschaftliche Hilfskraft · MRT',
     },
   },
   {
-    period: '2024 – 2026',
+    period: '2025.01 – 2025.08',
     org: 'Karlsruhe Institute of Technology',
     role: {
-      en: 'Research Assistant · cv:hci',
-      zh: '研究助理 · cv:hci',
+      en: 'Research Assistant · cv:hci Lab',
+      zh: '研究助理 · cv:hci 实验室',
       de: 'Wissenschaftliche Hilfskraft · cv:hci',
     },
   },
   {
-    period: '2016 – 2018',
+    period: '2016.03 – 2018.10',
     org: 'Harbin Institute of Technology',
     role: {
       en: 'HIT Racing Team (HRT)',
@@ -95,9 +100,9 @@ export const experience: TimelineEntry[] = [
       de: 'HIT Racing Team (HRT)',
     },
     field: {
-      en: 'Formula Student China',
-      zh: '中国大学生方程式大赛',
-      de: 'Formula Student China',
+      en: 'Formula Student China (FSC)',
+      zh: '中国大学生方程式大赛（FSC）',
+      de: 'Formula Student China (FSC)',
     },
   },
 ];
