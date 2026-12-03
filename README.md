@@ -18,7 +18,7 @@ npm run check      # TypeScript 类型检查
 
 ## 上线前必须改的三处
 
-1. **`src/config.ts`** — 你的名字、一句话介绍、邮箱、社交链接。
+1. **`src/config.ts`** — 名字、邮箱、社交链接（首页图标按钮按数组顺序渲染，加一条就多一个图标）。
 2. **`astro.config.mjs`** — 把 `SITE_URL` 改成你的真实域名（影响 canonical / OG / sitemap / RSS）。
 3. **`public/robots.txt`** — 把 `Sitemap:` 那一行的域名换掉。
 
@@ -30,8 +30,12 @@ npm run check      # TypeScript 类型检查
 src/
 ├── config.ts              # 站点与个人信息，改这里
 ├── i18n/
-│   ├── ui.ts              # 界面文案（中英两套）
+│   ├── ui.ts              # 界面文案（中 / 英 / 德三套）
 │   └── utils.ts           # 语言判断与路径生成
+├── data/
+│   ├── papers.ts          # 论文列表（首页按一作/合作、已接收/预印本分组）
+│   ├── news.ts            # 近况
+│   └── education.ts       # 教育与经历时间线
 ├── content.config.ts      # 内容集合的 schema 定义
 ├── content/
 │   ├── blog/{en,zh}/*.md  # 笔记，一个文件一篇
@@ -56,8 +60,8 @@ src/
 ## 多语言
 
 - **英文是默认语言**，部署在根路径：`/`、`/about`
-- **中文在 `/zh` 下**：`/zh/`、`/zh/about`
-- 页头右上角的按钮会在**当前页面**的中英文版本间切换（不是跳回首页）
+- **中文在 `/zh` 下**，**德语在 `/de` 下**
+- 页头右上角是语言下拉菜单，切换后停留在**当前页面**（不是跳回首页）
 - 每个页面都输出 `hreflang` 交替链接，便于搜索引擎理解
 
 要改界面文案，编辑 `src/i18n/ui.ts`（两个语言的 key 必须对齐，TypeScript 会检查）。
@@ -92,6 +96,32 @@ lang: en          # en 或 zh，决定归属哪个语言版本
 | `blog` | `blog/` | 笔记 / 博客 |
 | `projects` | `projects/` | 代码项目 |
 | `papers` | `papers/` | 论文、预印本 |
+
+## 维护首页内容
+
+首页的论文、近况、教育经历都在 `src/data/` 下，改数据即可，不需要碰页面结构。
+
+**加一篇论文** —— 编辑 `src/data/papers.ts`：
+
+```ts
+{
+  id: 'my-paper',
+  title: 'Paper Title',
+  authors: ['Jie Hu', 'Co-author'],   // 会自动把你加粗
+  venue: 'CVPR 2027',
+  venueFull: 'CVPR 2027 — Oral',
+  year: 2027,
+  status: 'published',   // 'published' = 已接收；'preprint' = 仅 arXiv
+  isFirstAuthor: true,   // 决定进「一作」还是「合作」分组
+  arxiv: 'https://arxiv.org/abs/...',
+  code: 'https://github.com/...',      // 可选
+  dataset: 'https://huggingface.co/datasets/...',  // 可选
+}
+```
+
+首页自动分成四个区域：**一作 × 已接收**、**一作 × 预印本**、**合作 × 已接收**、**合作 × 预印本**。
+
+**加一条近况** —— 编辑 `src/data/news.ts`，`date` 用 `YYYY-MM`，`text` 支持三种语言。
 
 ## 换主题色
 

@@ -1,24 +1,28 @@
 ---
 import Layout from '../../layouts/Layout.astro';
-import Icon from '../../components/Icon.astro';
-import { getCollection } from 'astro:content';
+import PaperCard from '../../components/PaperCard.astro';
+import { papers } from '../../data/papers';
 import { type Lang } from '../../i18n/ui';
 import { useTranslations } from '../../i18n/utils';
 
-// 英文是默认语言，部署在根路径；中文在 /zh 下
+// 英文是默认语言，部署在根路径；其余语言在 /<lang> 下
 export function getStaticPaths() {
-  return [{ params: { lang: undefined } }, { params: { lang: 'zh' } }];
+  return [
+    { params: { lang: undefined } },
+    { params: { lang: 'zh' } },
+    { params: { lang: 'de' } },
+  ];
 }
 
 const lang: Lang = (Astro.params.lang as Lang) ?? 'en';
 const t = useTranslations(lang);
 
-const papers = (await getCollection('papers', ({ data }) => !data.draft && data.lang === lang)).sort(
-  (a, b) => {
-    if (a.data.featured !== b.data.featured) return a.data.featured ? -1 : 1;
-    return b.data.year - a.data.year;
-  },
-);
+const firstAccepted = papers.filter((p) => p.isFirstAuthor && p.status === 'published');
+const firstPreprint = papers.filter((p) => p.isFirstAuthor && p.status === 'preprint');
+const coAccepted = papers.filter((p) => !p.isFirstAuthor && p.status === 'published');
+const coPreprint = papers.filter((p) => !p.isFirstAuthor && p.status === 'preprint');
+
+const scholarUrl = 'https://scholar.google.com/citations?user=pczxi2QAAAAJ';
 ---
 
 <Layout title={t('research.title')} description={t('research.desc')} lang={lang}>
@@ -26,142 +30,120 @@ const papers = (await getCollection('papers', ({ data }) => !data.draft && data.
     <header class="page-head">
       <span class="eyebrow">{t('research.eyebrow')}</span>
       <h1>{t('research.title')}</h1>
-      <p>{t('research.desc')}</p>
+      <p>{t('papers.subtitle')}</p>
     </header>
 
-    {
-      papers.length === 0 ? (
-        <div class="empty">
-          <p>{t('research.empty')}</p>
-          <p class="small muted">
-            {t('research.empty.hint')} <a href={`/${lang === 'en' ? '' : lang + '/'}about`}>{t('research.about')}</a>.
-          </p>
+    <div class="groups">
+      <section class="group">
+        <div class="group-head">
+          <h2>{t('papers.first')}</h2>
+          <span class="group-desc">{t('papers.first.desc')}</span>
         </div>
-      ) : (
-        <div class="papers">
-          {papers.map((p) => (
-            <article class:list={['paper', { featured: p.data.featured }]}>
-              <div class="paper-head">
-                <span class="venue">
-                  {p.data.venue} · {p.data.year}
-                </span>
-                {p.data.featured && <span class="badge">{t('research.featured')}</span>}
-              </div>
 
-              <h2 class="paper-title">{p.data.title}</h2>
+        <h3 class="sub-head">{t('papers.accepted')}</h3>
+        {firstAccepted.map((p) => <PaperCard paper={p} lang={lang} />)}
+        {firstAccepted.length === 0 && <p class="empty">{t('papers.empty')}</p>}
 
-              {p.data.authors.length > 0 && (
-                <p class="authors">{p.data.authors.join(', ')}</p>
-              )}
+        {
+          firstPreprint.length > 0 && (
+            <>
+              <h3 class="sub-head">{t('papers.preprint')}</h3>
+              <p class="sub-desc">{t('papers.preprint.desc')}</p>
+              {firstPreprint.map((p) => (
+                <PaperCard paper={p} lang={lang} />
+              ))}
+            </>
+          )
+        }
+      </section>
 
-              <p class="summary">{p.data.summary}</p>
+      {
+        coAccepted.length + coPreprint.length > 0 && (
+          <section class="group">
+            <div class="group-head">
+              <h2>{t('papers.coauthor')}</h2>
+              <span class="group-desc">{t('papers.coauthor.desc')}</span>
+            </div>
 
-              <div class="links">
-                {p.data.paperUrl && (
-                  <a href={p.data.paperUrl} target="_blank" rel="noopener">
-                    <Icon name="link" size={14} />
-                    {t('research.page')}
-                  </a>
-                )}
-                {p.data.codeUrl && (
-                  <a href={p.data.codeUrl} target="_blank" rel="noopener">
-                    <Icon name="github" size={14} />
-                    {t('research.code')}
-                  </a>
-                )}
-              </div>
-            </article>
-          ))}
-        </div>
-      )
-    }
+            {coAccepted.length > 0 && (
+              <>
+                <h3 class="sub-head">{t('papers.accepted')}</h3>
+                {coAccepted.map((p) => (
+                  <PaperCard paper={p} lang={lang} />
+                ))}
+              </>
+            )}
+
+            {coPreprint.length > 0 && (
+              <>
+                <h3 class="sub-head">{t('papers.preprint')}</h3>
+                {coPreprint.map((p) => (
+                  <PaperCard paper={p} lang={lang} />
+                ))}
+              </>
+            )}
+          </section>
+        )
+      }
+    </div>
+
+    <p class="scholar">
+      <a href={scholarUrl} target="_blank" rel="noopener">{t('papers.all')} →</a>
+    </p>
   </div>
 </Layout>
 
 <style>
-  .papers {
+  .groups {
     display: flex;
     flex-direction: column;
+    gap: 2.5rem;
   }
 
-  .paper {
-    padding-block: 1.75rem;
-    border-top: 1px solid var(--border);
-  }
-
-  .paper:last-child {
-    border-bottom: 1px solid var(--border);
-  }
-
-  .paper-head {
-    display: flex;
-    align-items: center;
-    gap: 0.65rem;
-    margin-bottom: 0.55rem;
-  }
-
-  .venue {
-    color: var(--fg-faint);
-    font-family: var(--font-mono);
-    font-size: 0.76rem;
-    letter-spacing: 0.02em;
-  }
-
-  .badge {
-    padding: 0.05rem 0.45rem;
-    border-radius: 999px;
-    background: var(--accent-soft);
-    border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent);
-    color: var(--accent);
-    font-size: 0.7rem;
-  }
-
-  .paper-title {
-    font-size: 1.1rem;
-    line-height: 1.45;
-    max-width: 60ch;
-  }
-
-  .paper.featured .paper-title {
-    font-size: 1.22rem;
-  }
-
-  .authors {
-    margin-top: 0.4rem;
-    color: var(--fg-muted);
-    font-size: 0.88rem;
-  }
-
-  .summary {
-    margin-top: 0.55rem;
-    color: var(--fg-muted);
-    font-size: 0.92rem;
-    max-width: 62ch;
-  }
-
-  .links {
+  .group-head {
     display: flex;
     flex-wrap: wrap;
-    gap: 1.15rem;
-    margin-top: 0.9rem;
-    font-size: 0.85rem;
+    align-items: baseline;
+    gap: 0.6rem;
+    padding-bottom: 0.6rem;
   }
 
-  .links a {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.35rem;
-    color: var(--fg-muted);
-    text-decoration: none;
+  .group-head h2 {
+    font-size: 1.05rem;
+    letter-spacing: -0.01em;
   }
 
-  .links a:hover {
-    color: var(--accent);
+  .group-desc {
+    color: var(--fg-faint);
+    font-size: 0.82rem;
+  }
+
+  .sub-head {
+    margin-top: 1rem;
+    margin-bottom: 0.1rem;
+    color: var(--fg-faint);
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .sub-desc {
+    margin-top: 0.25rem;
+    color: var(--fg-faint);
+    font-size: 0.78rem;
   }
 
   .empty {
-    padding: 3rem 0;
+    padding-block: 1rem;
     border-top: 1px solid var(--border);
-    border-bottom: 1px solid var(--border);
+    color: var(--fg-faint);
+    font-size: 0.86rem;
+  }
+
+  .scholar {
+    margin-top: 2.5rem;
+    font-size: 0.88rem;
   }
 </style>

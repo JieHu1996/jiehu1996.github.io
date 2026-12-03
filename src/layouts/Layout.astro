@@ -7,8 +7,8 @@ import '../styles/global.css';
 import Icon from '../components/Icon.astro';
 import { content, site, socials } from '../config';
 import type { Lang } from '../i18n/ui';
-import { htmlLang, ogLocale } from '../i18n/ui';
-import { localizePath, otherLang, switchLangPath, useTranslations } from '../i18n/utils';
+import { htmlLang, languages, ogLocale } from '../i18n/ui';
+import { localizePath, switchLangPath, useTranslations } from '../i18n/utils';
 
 interface Props {
   title: string;
@@ -38,9 +38,13 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
 const ogImage = new URL(image, Astro.site);
 const current = Astro.url.pathname;
 
-// 语言切换目标：同一页面在另一种语言下的地址
-const nextLang = otherLang(lang);
-const langHref = switchLangPath(Astro.url.pathname, nextLang);
+// 语言切换：每个语言指向当前页面的对应版本
+const langOptions = (Object.keys(languages) as Lang[]).map((code) => ({
+  code,
+  label: languages[code],
+  href: switchLangPath(Astro.url.pathname, code),
+  current: code === lang,
+}));
 
 // 导航项：路径 + 文案 key
 const navItems = [
@@ -56,9 +60,8 @@ const isActive = (href: string) => {
   return current === href || current.startsWith(href.replace(/\/$/, '') + '/');
 };
 
-// hreflang：告诉搜索引擎两个语言版本互为替代
-const altLangUrl = new URL(switchLangPath(Astro.url.pathname, nextLang), Astro.site);
-const selfUrl = new URL(localizePath(Astro.url.pathname.replace(/^\/(en|zh)(?=\/|$)/, ''), lang), Astro.site);
+// hreflang：告诉搜索引擎各语言版本互为替代
+const selfUrl = new URL(Astro.url.pathname, Astro.site);
 
 const rssHref = localizePath('/rss.xml', lang);
 ---
@@ -74,7 +77,13 @@ const rssHref = localizePath('/rss.xml', lang);
     <meta name="generator" content={Astro.generator} />
 
     <link rel="alternate" hreflang={htmlLang[lang]} href={selfUrl} />
-    <link rel="alternate" hreflang={htmlLang[nextLang]} href={altLangUrl} />
+    {
+      langOptions
+        .filter((o) => !o.current)
+        .map((o) => (
+          <link rel="alternate" hreflang={htmlLang[o.code]} href={new URL(o.href, Astro.site)} />
+        ))
+    }
 
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
@@ -88,7 +97,11 @@ const rssHref = localizePath('/rss.xml', lang);
     <meta property="og:image" content={ogImage} />
     <meta property="og:site_name" content={site.name} />
     <meta property="og:locale" content={ogLocale[lang]} />
-    <meta property="og:locale:alternate" content={ogLocale[nextLang]} />
+    {
+      langOptions
+        .filter((o) => !o.current)
+        .map((o) => <meta property="og:locale:alternate" content={ogLocale[o.code]} />)
+    }
 
     <!-- Twitter / X -->
     <meta name="twitter:card" content="summary_large_image" />
@@ -131,15 +144,35 @@ const rssHref = localizePath('/rss.xml', lang);
         </nav>
 
         <div class="header-actions">
-          <a
-            class="lang-btn"
-            href={langHref}
-            hreflang={htmlLang[nextLang]}
-            aria-label={t('site.lang')}
-            title={t('site.lang')}
-          >
-            {nextLang === 'zh' ? '中文' : 'EN'}
-          </a>
+          <details class="lang-menu">
+            <summary
+              class="lang-btn"
+              aria-label={t('site.lang')}
+              title={t('site.lang')}
+            >
+              <span class="lang-code">{lang.toUpperCase()}</span>
+              <svg class="chev" viewBox="0 0 24 24" width="10" height="10" aria-hidden="true"
+                ><path
+                  d="M5.3 8.3a1 1 0 0 1 1.4 0L12 13.6l5.3-5.3a1 1 0 1 1 1.4 1.4l-6 6a1 1 0 0 1-1.4 0l-6-6a1 1 0 0 1 0-1.4Z"
+                  fill="currentColor"></path></svg
+              >
+            </summary>
+            <ul class="lang-list">
+              {
+                langOptions.map((o) => (
+                  <li>
+                    <a
+                      href={o.href}
+                      hreflang={htmlLang[o.code]}
+                      aria-current={o.current ? 'true' : undefined}
+                    >
+                      {o.label}
+                    </a>
+                  </li>
+                ))
+              }
+            </ul>
+          </details>
 
           <button
             class="icon-btn"
@@ -210,6 +243,68 @@ const rssHref = localizePath('/rss.xml', lang);
       .icon-btn {
         display: grid;
         place-items: center;
+      }
+
+      /* 语言下拉 */
+      .lang-menu {
+        position: relative;
+      }
+
+      .lang-menu > summary {
+        list-style: none;
+        cursor: pointer;
+        gap: 0.25rem;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .lang-menu > summary::-webkit-details-marker {
+        display: none;
+      }
+
+      .lang-code {
+        font-size: 0.72rem;
+        letter-spacing: 0.04em;
+      }
+
+      .chev {
+        opacity: 0.55;
+      }
+
+      .lang-list {
+        position: absolute;
+        right: 0;
+        top: calc(100% + 0.35rem);
+        min-width: 8rem;
+        margin: 0;
+        padding: 0.3rem;
+        list-style: none;
+        background: var(--bg-raised);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        box-shadow: var(--shadow-md);
+        z-index: 60;
+      }
+
+      .lang-list a {
+        display: block;
+        padding: 0.4rem 0.6rem;
+        border-radius: 7px;
+        color: var(--fg-muted);
+        font-size: 0.85rem;
+        text-decoration: none;
+      }
+
+      .lang-list a:hover {
+        background: var(--bg-subtle);
+        color: var(--fg);
+      }
+
+      .lang-list a[aria-current] {
+        color: var(--accent);
+        font-weight: 560;
+        background: var(--accent-soft);
       }
       .icon-btn > span {
         grid-area: 1 / 1;

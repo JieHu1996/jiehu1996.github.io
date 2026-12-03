@@ -4,8 +4,13 @@ import type { APIContext } from 'astro';
 import { site } from '../../config';
 import { type Lang } from '../../i18n/ui';
 
+// 英文是默认语言，部署在根路径；其余语言在 /<lang> 下
 export function getStaticPaths() {
-  return [{ params: { lang: undefined } }, { params: { lang: 'zh' } }];
+  return [
+    { params: { lang: undefined } },
+    { params: { lang: 'zh' } },
+    { params: { lang: 'de' } },
+  ];
 }
 
 export async function GET(context: APIContext) {

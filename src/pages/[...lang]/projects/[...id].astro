@@ -9,7 +9,7 @@ import '../../../styles/article.css';
 export async function getStaticPaths() {
   const all = await getCollection('projects', ({ data }) => !data.draft);
   return all.map((project) => ({
-    // 英文不带前缀，中文在 /zh 下
+    // 英文不带前缀，其余语言在 /<lang> 下
     params: { lang: project.data.lang === 'en' ? undefined : project.data.lang, id: project.id },
     props: { project },
   }));

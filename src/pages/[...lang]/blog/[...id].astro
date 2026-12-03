@@ -8,7 +8,7 @@ import '../../../styles/article.css';
 export async function getStaticPaths() {
   const all = await getCollection('blog', ({ data }) => !data.draft);
   return all.map((post) => ({
-    // 英文不带前缀，中文在 /zh 下
+    // 英文不带前缀，其余语言在 /<lang> 下
     params: { lang: post.data.lang === 'en' ? undefined : post.data.lang, id: post.id },
     props: { post },
   }));

@@ -5,9 +5,13 @@ import { getCollection } from 'astro:content';
 import { type Lang } from '../../../i18n/ui';
 import { localizePath, useTranslations } from '../../../i18n/utils';
 
-// 英文是默认语言，部署在根路径；中文在 /zh 下
+// 英文是默认语言，部署在根路径；其余语言在 /<lang> 下
 export function getStaticPaths() {
-  return [{ params: { lang: undefined } }, { params: { lang: 'zh' } }];
+  return [
+    { params: { lang: undefined } },
+    { params: { lang: 'zh' } },
+    { params: { lang: 'de' } },
+  ];
 }
 
 const lang: Lang = (Astro.params.lang as Lang) ?? 'en';

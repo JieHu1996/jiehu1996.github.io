@@ -1,0 +1,119 @@
+---
+/**
+ * 近况列表。左侧时间轴样式，按时间倒序。
+ */
+import { news } from '../data/news';
+import { pickLang } from '../i18n/utils';
+import type { Lang } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+  /** 最多显示几条，不传则全部 */
+  limit?: number;
+}
+
+const { lang, limit } = Astro.props;
+
+const items = [...news]
+  .sort((a, b) => b.date.localeCompare(a.date))
+  .slice(0, limit ?? news.length);
+
+// 把 2026-11 格式化成按语言习惯的显示
+const fmtMonth = (ym: string) => {
+  const [y, m] = ym.split('-').map(Number);
+  const d = new Date(Date.UTC(y, m - 1, 1));
+  return new Intl.DateTimeFormat(lang === 'zh' ? 'zh-CN' : lang === 'de' ? 'de-DE' : 'en-GB', {
+    year: 'numeric',
+    month: 'short',
+    timeZone: 'UTC',
+  }).format(d);
+};
+---
+
+<ul class="news">
+  {
+    items.map((item) => {
+      const text = pickLang(item.text, lang);
+      return (
+        <li class:list={['news-item', { highlight: item.highlight }]}>
+          <span class="news-date">{fmtMonth(item.date)}</span>
+          <span class="news-body">
+            {item.href ? (
+              <a href={item.href} target="_blank" rel="noopener">
+                {text}
+              </a>
+            ) : (
+              text
+            )}
+          </span>
+        </li>
+      );
+    })
+  }
+</ul>
+
+<style>
+  .news {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .news-item {
+    display: grid;
+    grid-template-columns: 5.5rem 1fr;
+    gap: 1rem;
+    padding-block: 0.7rem;
+    border-top: 1px solid var(--border);
+    font-size: 0.9rem;
+    align-items: baseline;
+  }
+
+  .news-item:last-child {
+    border-bottom: 1px solid var(--border);
+  }
+
+  .news-date {
+    color: var(--fg-faint);
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  .news-body {
+    color: var(--fg-muted);
+    line-height: 1.6;
+  }
+
+  .news-body a {
+    color: var(--fg-muted);
+    text-decoration-color: color-mix(in srgb, var(--accent) 40%, transparent);
+  }
+
+  .news-body a:hover {
+    color: var(--accent);
+  }
+
+  .news-item.highlight .news-body {
+    color: var(--fg);
+  }
+
+  .news-item.highlight .news-date::before {
+    content: '';
+    display: inline-block;
+    width: 5px;
+    height: 5px;
+    margin-right: 0.4rem;
+    border-radius: 50%;
+    background: var(--accent);
+    vertical-align: middle;
+  }
+
+  @media (max-width: 560px) {
+    .news-item {
+      grid-template-columns: 1fr;
+      gap: 0.2rem;
+    }
+  }
+</style>

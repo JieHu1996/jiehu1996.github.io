@@ -1,170 +1,200 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import Icon from '../../components/Icon.astro';
-import { getCollection } from 'astro:content';
+import PaperCard from '../../components/PaperCard.astro';
+import News from '../../components/News.astro';
 import { content, site, socials } from '../../config';
+import { papers } from '../../data/papers';
+import { education } from '../../data/education';
 import { type Lang } from '../../i18n/ui';
-import { localizePath, useTranslations } from '../../i18n/utils';
+import { pickLang, useTranslations } from '../../i18n/utils';
 
-// 英文是默认语言，部署在根路径；中文在 /zh 下
+// 英文是默认语言，部署在根路径；其余语言在 /<lang> 下
 export function getStaticPaths() {
-  return [{ params: { lang: undefined } }, { params: { lang: 'zh' } }];
+  return [{ params: { lang: undefined } }, { params: { lang: 'zh' } }, { params: { lang: 'de' } }];
 }
 
 const lang: Lang = (Astro.params.lang as Lang) ?? 'en';
 const t = useTranslations(lang);
 const c = content[lang];
 
-const papers = (await getCollection('papers', ({ data }) => !data.draft && data.lang === lang))
-  .sort((a, b) => {
-    if (a.data.featured !== b.data.featured) return a.data.featured ? -1 : 1;
-    return b.data.year - a.data.year;
-  })
-  .slice(0, 3);
+// 论文分组：一作/合作 × 已接收/预印本
+const firstAccepted = papers.filter((p) => p.isFirstAuthor && p.status === 'published');
+const firstPreprint = papers.filter((p) => p.isFirstAuthor && p.status === 'preprint');
+const coAccepted = papers.filter((p) => !p.isFirstAuthor && p.status === 'published');
+const coPreprint = papers.filter((p) => !p.isFirstAuthor && p.status === 'preprint');
 
-const posts = (await getCollection('blog', ({ data }) => !data.draft && data.lang === lang))
-  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
-  .slice(0, 3);
-
-const projects = (await getCollection('projects', ({ data }) => !data.draft && data.lang === lang))
-  .sort((a, b) => b.data.order - a.data.order)
-  .slice(0, 3);
-
-const fmt = (d: Date) =>
-  `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+const scholarUrl = 'https://scholar.google.com/citations?user=pczxi2QAAAAJ';
 ---
 
-<Layout title={`${site.name}`} description={c.description} lang={lang} appendName={false}>
+<Layout title={site.name} description={c.description} lang={lang} appendName={false}>
   <div class="wrap">
-    <!-- Hero -->
+    <!-- ============ Hero：照片 + 自我介绍 ============ -->
     <section class="hero">
-      {
-        site.openToWork && (
-          <p class="status">
-            <span class="dot" aria-hidden="true" />
-            {t('home.open')}
-          </p>
-        )
-      }
+      <div class="hero-text">
+        <h1>
+          <span class="greeting">{t('hero.greeting')}</span>
+          {site.name}
+        </h1>
+        <p class="role">{t('hero.role')}</p>
+        <p class="bio">{t('hero.bio')}</p>
 
-      <h1>{site.name}</h1>
-      <p class="tagline">{c.tagline}</p>
-      <p class="intro prose">{c.intro}</p>
+        <p class="affil">
+          <span>InSAI Lab</span>
+          <span class="sep" aria-hidden="true">·</span>
+          <span>Hunan University</span>
+        </p>
 
-      <div class="cta">
-        <a class="btn btn-primary" href={localizePath('/research', lang)}>
-          {t('home.cta.research')}
-          <Icon name="arrow" size={15} />
-        </a>
-        <a class="btn" href={`mailto:${site.email}`}>
-          <Icon name="mail" size={15} />
-          {site.email}
-        </a>
-      </div>
-    </section>
-
-    <!-- Research -->
-    <section class="section">
-      <div class="section-head">
-        <h2>{t('home.research')}</h2>
-        <a href={localizePath('/research', lang)}>{t('home.research.all')} →</a>
-      </div>
-
-      {
-        papers.length === 0 ? (
-          <p class="empty-hint">{t('home.research.empty')}</p>
-        ) : (
-          <div class="paper-list">
-            {papers.map((p) => (
-              <article class="paper">
-                <span class="venue">
-                  {p.data.venue} · {p.data.year}
-                </span>
-                <h3 class="paper-title">{p.data.title}</h3>
-                <p class="paper-summary">{p.data.summary}</p>
-              </article>
-            ))}
-          </div>
-        )
-      }
-    </section>
-
-    <!-- Projects -->
-    {
-      projects.length > 0 && (
-        <section class="section">
-          <div class="section-head">
-            <h2>{t('home.projects')}</h2>
-            <a href={localizePath('/projects', lang)}>{t('home.projects.all')} →</a>
-          </div>
-          <div class="grid">
-            {projects.map((p) => (
-              <a class="card" href={localizePath(`/projects/${p.id}`, lang)}>
-                <div class="card-top">
-                  <h3 class="card-title">{p.data.title}</h3>
-                  {p.data.year && <span class="entry-meta">{p.data.year}</span>}
-                </div>
-                <p class="card-desc">{p.data.summary}</p>
-                <ul class="stack-list">
-                  {p.data.stack.map((s) => (
-                    <li class="tag">{s}</li>
-                  ))}
-                </ul>
+        <nav class="contact-row" aria-label={t('hero.links')}>
+          {
+            socials.map((s) => (
+              <a
+                href={s.href}
+                class="social-btn"
+                title={s.label}
+                aria-label={s.label}
+                target={s.icon === 'mail' ? undefined : '_blank'}
+                rel="me noopener"
+              >
+                <Icon name={s.icon} size={16} />
               </a>
-            ))}
-          </div>
-        </section>
-      )
-    }
-
-    <!-- Writing -->
-    <section class="section">
-      <div class="section-head">
-        <h2>{t('home.writing')}</h2>
-        <a href={localizePath('/blog', lang)}>{t('home.writing.all')} →</a>
+            ))
+          }
+        </nav>
       </div>
 
-      {
-        posts.length === 0 ? (
-          <p class="empty-hint">{t('home.writing.empty')}</p>
-        ) : (
-          <div class="entry-list">
-            {posts.map((post) => (
-              <div class="entry">
-                <time class="entry-meta" datetime={post.data.date.toISOString()}>
-                  {fmt(post.data.date)}
-                </time>
-                <div>
-                  <a href={localizePath(`/blog/${post.id}`, lang)}>{post.data.title}</a>
-                  <p>{post.data.description}</p>
-                </div>
-              </div>
-            ))}
-          </div>
-        )
-      }
+      <div class="hero-photo">
+        <img
+          src="/portrait.jpg"
+          srcset="/portrait.jpg 640w, /portrait@2x.jpg 1280w"
+          sizes="(max-width: 720px) 40vw, 220px"
+          width="640"
+          height="640"
+          alt={`Portrait of ${site.name}`}
+          loading="eager"
+          decoding="async"
+        />
+      </div>
     </section>
 
-    <!-- Contact -->
-    <section class="section">
+    <!-- ============ News ============ -->
+    <section class="section" id="news">
+      <div class="section-head">
+        <h2>{t('news.title')}</h2>
+        <span class="section-note">{t('news.subtitle')}</span>
+      </div>
+      <News lang={lang} limit={4} />
+    </section>
+
+    <!-- ============ Publications ============ -->
+    <section class="section" id="papers">
+      <div class="section-head">
+        <h2>{t('papers.title')}</h2>
+        <a href={scholarUrl} target="_blank" rel="noopener">{t('papers.all')} →</a>
+      </div>
+
+      <div class="paper-groups">
+        <!-- 第一作者 -->
+        <div class="group">
+          <div class="group-head">
+            <h3>{t('papers.first')}</h3>
+            <span class="group-desc">{t('papers.first.desc')}</span>
+          </div>
+
+          <h4 class="sub-head">{t('papers.accepted')}</h4>
+          {firstAccepted.map((p) => <PaperCard paper={p} lang={lang} />)}
+          {firstAccepted.length === 0 && <p class="empty">{t('papers.empty')}</p>}
+
+          {
+            firstPreprint.length > 0 && (
+              <>
+                <h4 class="sub-head preprint-head">{t('papers.preprint')}</h4>
+                <p class="sub-desc">{t('papers.preprint.desc')}</p>
+                {firstPreprint.map((p) => (
+                  <PaperCard paper={p} lang={lang} />
+                ))}
+              </>
+            )
+          }
+        </div>
+
+        <!-- 合作论文 -->
+        {
+          coAccepted.length + coPreprint.length > 0 && (
+            <div class="group">
+              <div class="group-head">
+                <h3>{t('papers.coauthor')}</h3>
+                <span class="group-desc">{t('papers.coauthor.desc')}</span>
+              </div>
+
+              {coAccepted.length > 0 && (
+                <>
+                  <h4 class="sub-head">{t('papers.accepted')}</h4>
+                  {coAccepted.map((p) => (
+                    <PaperCard paper={p} lang={lang} />
+                  ))}
+                </>
+              )}
+
+              {coPreprint.length > 0 && (
+                <>
+                  <h4 class="sub-head preprint-head">{t('papers.preprint')}</h4>
+                  {coPreprint.map((p) => (
+                    <PaperCard paper={p} lang={lang} />
+                  ))}
+                </>
+              )}
+            </div>
+          )
+        }
+      </div>
+    </section>
+
+    <!-- ============ Education & Experience ============ -->
+    <section class="section" id="education">
+      <div class="section-head">
+        <h2>{t('edu.title')}</h2>
+      </div>
+
+      <ol class="timeline">
+        {
+          education.map((e) => (
+            <li class:list={['tl-item', { current: e.current }]}>
+              <span class="tl-period">{e.period}</span>
+              <div class="tl-body">
+                <h3>
+                  {pickLang(e.title, lang)}
+                  <span class="tl-org">{e.org}</span>
+                </h3>
+                {e.orgDetail && <p class="tl-org-detail">{e.orgDetail}</p>}
+                {pickLang(e.detail, lang) && <p class="tl-detail">{pickLang(e.detail, lang)}</p>}
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+    </section>
+
+    <!-- ============ Contact ============ -->
+    <section class="section" id="contact">
       <div class="section-head">
         <h2>{t('home.contact')}</h2>
       </div>
-      <p class="prose muted" style="margin-bottom:1.25rem">{t('home.contact.lead')}</p>
-      <div class="cta">
-        <a class="btn btn-primary" href={`mailto:${site.email}`}>
-          <Icon name="mail" size={15} />
-          {site.email}
-        </a>
+      <p class="contact-lead">{t('home.contact.lead')}</p>
+      <div class="contact-row">
         {
-          socials
-            .filter((s) => s.icon !== 'mail')
-            .map((s) => (
-              <a class="btn" href={s.href} target="_blank" rel="me noopener">
-                <Icon name={s.icon} size={15} />
-                {s.label}
-              </a>
-            ))
+          socials.map((s) => (
+            <a
+              href={s.href}
+              class="social-btn"
+              title={s.label}
+              aria-label={s.label}
+              target={s.icon === 'mail' ? undefined : '_blank'}
+              rel="me noopener"
+            >
+              <Icon name={s.icon} size={16} />
+            </a>
+          ))
         }
       </div>
     </section>
@@ -172,119 +202,261 @@ const fmt = (d: Date) =>
 </Layout>
 
 <style>
+  /* ---------- Hero ---------- */
   .hero {
-    padding-block: clamp(1rem, 4vw, 2.5rem);
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: clamp(1.5rem, 5vw, 3.5rem);
+    align-items: start;
+    padding-block: clamp(1rem, 4vw, 2.5rem) 0;
   }
 
-  .status {
-    display: inline-flex;
-    align-items: center;
+  .hero-text h1 {
+    font-size: clamp(1.75rem, 4.5vw, 2.4rem);
+    letter-spacing: -0.025em;
+  }
+
+  .greeting {
+    display: block;
+    margin-bottom: 0.35rem;
+    color: var(--fg-faint);
+    font-size: 0.8rem;
+    font-weight: 500;
+    font-family: var(--font-mono);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .role {
+    margin-top: 0.55rem;
+    color: var(--fg-muted);
+    font-size: clamp(1rem, 2.2vw, 1.15rem);
+  }
+
+  .bio {
+    margin-top: 1.1rem;
+    max-width: 58ch;
+    color: var(--fg-muted);
+    font-size: 0.97rem;
+    line-height: 1.75;
+  }
+
+  .affil {
+    margin-top: 1rem;
+    color: var(--fg-faint);
+    font-size: 0.85rem;
+  }
+
+  .affil .sep {
+    margin-inline: 0.45rem;
+  }
+
+  /* 圆形头像 */
+  .hero-photo {
+    position: relative;
+    width: clamp(7.5rem, 22vw, 13rem);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow-md);
+    flex: none;
+    margin-top: 0.25rem;
+  }
+
+  .hero-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 42%;
+    display: block;
+  }
+
+  /* ---------- 联系图标 ---------- */
+  .contact-row {
+    display: flex;
+    flex-wrap: wrap;
     gap: 0.5rem;
-    margin-bottom: 1.25rem;
-    padding: 0.25rem 0.75rem 0.25rem 0.6rem;
+    margin-top: 1.25rem;
+  }
+
+  .social-btn {
+    display: grid;
+    place-items: center;
+    width: 2.15rem;
+    height: 2.15rem;
     border: 1px solid var(--border);
     border-radius: 999px;
-    background: var(--bg-subtle);
+    background: transparent;
     color: var(--fg-muted);
-    font-size: 0.8rem;
+    text-decoration: none;
+    transition:
+      color 0.15s var(--ease),
+      border-color 0.15s var(--ease),
+      background-color 0.15s var(--ease),
+      translate 0.15s var(--ease);
   }
 
-  .dot {
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
-    background: #22c55e;
-    box-shadow: 0 0 0 3px color-mix(in srgb, #22c55e 22%, transparent);
+  .social-btn:hover {
+    color: var(--accent);
+    border-color: color-mix(in srgb, var(--accent) 45%, var(--border));
+    background: var(--accent-soft);
+    translate: 0 -1px;
   }
 
-  .tagline {
-    margin-top: 0.6rem;
-    color: var(--fg-muted);
-    font-size: clamp(1.1rem, 2.5vw, 1.35rem);
+  /* ---------- 分组 ---------- */
+  .section-note {
+    color: var(--fg-faint);
+    font-size: 0.82rem;
+  }
+
+  .paper-groups {
+    display: flex;
+    flex-direction: column;
+    gap: 2.25rem;
+  }
+
+  .group-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.6rem;
+    padding-bottom: 0.6rem;
+  }
+
+  .group-head h3 {
+    font-size: 0.95rem;
+    font-weight: 620;
     letter-spacing: -0.01em;
   }
 
-  .intro {
-    margin-top: 1.25rem;
-    color: var(--fg-muted);
-    font-size: 1.02rem;
+  .group-desc {
+    color: var(--fg-faint);
+    font-size: 0.8rem;
   }
 
-  .cta {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.65rem;
-    margin-top: 1.75rem;
+  .sub-head {
+    margin-top: 0.9rem;
+    margin-bottom: 0.1rem;
+    color: var(--fg-faint);
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
   }
 
-  .paper-list {
-    display: flex;
-    flex-direction: column;
+  .sub-head.preprint-head {
+    color: var(--fg-faint);
+    opacity: 0.9;
   }
 
-  .paper {
+  .sub-desc {
+    margin-top: 0.25rem;
+    margin-bottom: 0.2rem;
+    color: var(--fg-faint);
+    font-size: 0.78rem;
+  }
+
+  .empty {
     padding-block: 1rem;
+    border-top: 1px solid var(--border);
+    color: var(--fg-faint);
+    font-size: 0.86rem;
+  }
+
+  /* ---------- 时间线 ---------- */
+  .timeline {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .tl-item {
+    display: grid;
+    grid-template-columns: 8.5rem 1fr;
+    gap: 1.25rem;
+    padding-block: 0.85rem;
     border-top: 1px solid var(--border);
   }
 
-  .paper:last-child {
+  .tl-item:last-child {
     border-bottom: 1px solid var(--border);
   }
 
-  .venue {
+  .tl-period {
     color: var(--fg-faint);
     font-family: var(--font-mono);
-    font-size: 0.74rem;
+    font-size: 0.76rem;
+    font-variant-numeric: tabular-nums;
+    padding-top: 0.2rem;
+    white-space: nowrap;
   }
 
-  .paper-title {
-    margin-top: 0.3rem;
-    font-size: 1rem;
-    font-weight: 580;
-    line-height: 1.5;
-    max-width: 62ch;
-  }
-
-  .paper-summary {
-    margin-top: 0.35rem;
-    color: var(--fg-muted);
-    font-size: 0.9rem;
-    max-width: 62ch;
-  }
-
-  .empty-hint {
-    padding-block: 1.5rem;
-    border-top: 1px solid var(--border);
-    color: var(--fg-muted);
-    font-size: 0.92rem;
-  }
-
-  .grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
-    gap: 1rem;
-  }
-
-  .card-top {
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 0.75rem;
-  }
-
-  .card-desc {
-    margin-top: 0.5rem;
-    color: var(--fg-muted);
-    font-size: 0.9rem;
-    line-height: 1.65;
-  }
-
-  .stack-list {
+  .tl-body h3 {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.35rem;
-    margin-top: 1rem;
-    padding: 0;
-    list-style: none;
+    align-items: baseline;
+    gap: 0.5rem;
+    font-size: 0.95rem;
+    font-weight: 600;
+  }
+
+  .tl-org {
+    color: var(--fg-muted);
+    font-weight: 450;
+    font-size: 0.88rem;
+  }
+
+  .tl-item.current .tl-period::before {
+    content: '';
+    display: inline-block;
+    width: 5px;
+    height: 5px;
+    margin-right: 0.4rem;
+    border-radius: 50%;
+    background: #22c55e;
+    vertical-align: middle;
+  }
+
+  .tl-org-detail {
+    margin-top: 0.2rem;
+    color: var(--fg-faint);
+    font-size: 0.8rem;
+    font-family: var(--font-mono);
+  }
+
+  .tl-detail {
+    margin-top: 0.4rem;
+    color: var(--fg-muted);
+    font-size: 0.87rem;
+    line-height: 1.65;
+    max-width: 62ch;
+  }
+
+  .contact-lead {
+    max-width: 58ch;
+    color: var(--fg-muted);
+    font-size: 0.95rem;
+    margin-bottom: 0.25rem;
+  }
+
+  /* ---------- 响应式 ---------- */
+  @media (max-width: 720px) {
+    .hero {
+      grid-template-columns: 1fr;
+      gap: 1.25rem;
+    }
+    .hero-photo {
+      order: -1;
+      width: clamp(6.5rem, 28vw, 9rem);
+    }
+    .tl-item {
+      grid-template-columns: 1fr;
+      gap: 0.3rem;
+    }
+    .tl-period {
+      padding-top: 0;
+    }
   }
 </style>
