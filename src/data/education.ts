@@ -67,11 +67,6 @@ export const experience: TimelineEntry[] = [
       zh: '研究助理 · InSAI Lab',
       de: 'Wissenschaftliche Hilfskraft · InSAI Lab',
     },
-    field: {
-      en: 'Full-time · Changsha, China',
-      zh: '全职 · 中国长沙',
-      de: 'Vollzeit · Changsha, China',
-    },
   },
   {
     period: '2025',
@@ -83,7 +78,7 @@ export const experience: TimelineEntry[] = [
     },
   },
   {
-    period: '2025',
+    period: '2024 – 2025',
     org: 'Karlsruhe Institute of Technology',
     role: {
       en: 'Research Assistant · cv:hci Lab',

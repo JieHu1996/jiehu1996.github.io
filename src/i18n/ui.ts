@@ -38,8 +38,6 @@ export const ui = {
     'site.lang': 'Change language',
     'site.rss': 'RSS',
 
-    'hero.greeting': 'Hi, I am',
-    'hero.role': 'PhD Student',
     'hero.bio':
       'I am a PhD student at InSAI Lab, Hunan University. I received my B.Eng. from the Harbin Institute of Technology in 2019 and my M.Sc. from the Karlsruhe Institute of Technology in 2024. Before my PhD, I was a research assistant at KIT\'s CV:HCI and MRT labs and at InSAI Lab. My research interests include semantic segmentation, vision-language navigation, and multimodal large language models.',
     'hero.links': 'Links',
@@ -59,20 +57,13 @@ export const ui = {
     'papers.project': 'Project',
     'papers.empty': 'Nothing here yet.',
     'papers.all': 'All publications',
-    'papers.firstTag': '1st author',
 
     'news.title': 'News',
     'news.subtitle': 'Recent updates.',
 
-    'edu.title': 'Education & Experience',
     'edu.education': 'Education',
     'edu.experience': 'Experience',
 
-    'home.contact': 'Get in touch',
-    'home.contact.lead':
-      'Happy to hear about research, collaborations, or anything accessibility-related.',
-
-    'research.eyebrow': 'Publications',
     'research.title': 'Publications',
     'research.desc': 'Published and ongoing work.',
     'research.empty': 'Papers are being organized and will appear here soon.',
@@ -82,7 +73,6 @@ export const ui = {
     'research.code': 'Code',
     'research.featured': 'Featured',
 
-    'blog.eyebrow': 'Blog',
     'blog.title': 'Blog',
     'blog.desc': 'Not frequent, but each piece tries to explain one thing well.',
     'blog.count': 'posts',
@@ -112,8 +102,6 @@ export const ui = {
     'site.lang': '切换语言',
     'site.rss': 'RSS',
 
-    'hero.greeting': '你好，我是',
-    'hero.role': '博士在读',
     'hero.bio':
       '湖南大学 InSAI Lab 博士在读。2019 年于哈尔滨工业大学获学士学位，2024 年于卡尔斯鲁厄理工学院获硕士学位。读博前曾在 KIT 的 CV:HCI、MRT 实验室及 InSAI Lab 担任研究助理。研究兴趣包括语义分割、视觉-语言导航与多模态大语言模型。',
     'hero.links': '联系方式',
@@ -133,19 +121,13 @@ export const ui = {
     'papers.project': '项目页',
     'papers.empty': '暂无。',
     'papers.all': '全部论文',
-    'papers.firstTag': '一作',
 
     'news.title': '近况',
     'news.subtitle': '最近更新。',
 
-    'edu.title': '教育与经历',
     'edu.education': '教育',
     'edu.experience': '经历',
 
-    'home.contact': '联系',
-    'home.contact.lead': '关于研究、合作或任何无障碍相关的话题，都欢迎联系我。',
-
-    'research.eyebrow': 'Publications',
     'research.title': '论文发表',
     'research.desc': '已发表和进行中的工作。',
     'research.empty': '论文正在整理中，稍后会发布在这里。',
@@ -155,7 +137,6 @@ export const ui = {
     'research.code': '代码',
     'research.featured': '代表作',
 
-    'blog.eyebrow': 'Blog',
     'blog.title': '博客',
     'blog.desc': '写得不频繁，但每篇都尽量讲清楚一件事。',
     'blog.count': '篇',
@@ -185,8 +166,6 @@ export const ui = {
     'site.lang': 'Sprache ändern',
     'site.rss': 'RSS',
 
-    'hero.greeting': 'Hallo, ich bin',
-    'hero.role': 'Doktorand',
     'hero.bio':
       'Promovend am InSAI Lab der Hunan University. 2019 schloss ich mein B.Eng. am Harbin Institute of Technology ab, 2024 mein M.Sc. am Karlsruhe Institute of Technology. Zuvor war ich wissenschaftliche Hilfskraft am CV:HCI und MRT des KIT sowie am InSAI Lab. Meine Schwerpunkte sind semantische Segmentierung, Vision-Language Navigation und multimodale große Sprachmodelle.',
     'hero.links': 'Links',
@@ -206,20 +185,13 @@ export const ui = {
     'papers.project': 'Projektseite',
     'papers.empty': 'Noch nichts vorhanden.',
     'papers.all': 'Alle Publikationen',
-    'papers.firstTag': 'Erstautor',
 
     'news.title': 'Neuigkeiten',
     'news.subtitle': 'Aktuelle Meldungen.',
 
-    'edu.title': 'Ausbildung & Werdegang',
     'edu.education': 'Ausbildung',
     'edu.experience': 'Werdegang',
 
-    'home.contact': 'Kontakt',
-    'home.contact.lead':
-      'Ich freue mich über Austausch zu Forschung, Kooperationen oder Barrierefreiheit.',
-
-    'research.eyebrow': 'Publications',
     'research.title': 'Publikationen',
     'research.desc': 'Veröffentlichte und laufende Arbeiten.',
     'research.empty': 'Die Arbeiten werden derzeit zusammengestellt.',
@@ -229,7 +201,6 @@ export const ui = {
     'research.code': 'Code',
     'research.featured': 'Ausgewählt',
 
-    'blog.eyebrow': 'Blog',
     'blog.title': 'Blog',
     'blog.desc': 'Nicht häufig, aber jeder Beitrag erklärt eine Sache.',
     'blog.count': 'Beiträge',

@@ -59,10 +59,7 @@ const firstPapers = papers.filter((p) => p.isFirstAuthor);
       </div>
 
       <div class="hero-text">
-        <div class="hero-name">
-          <h1>{site.name}</h1>
-          <span class="role">{t('hero.role')}</span>
-        </div>
+        <h1>{site.name}</h1>
         <p class="bio">{t('hero.bio')}</p>
       </div>
     </section>
@@ -109,6 +106,8 @@ const firstPapers = papers.filter((p) => p.isFirstAuthor);
         </ul>
       </section>
     </div>
+
+    <hr class="section-rule" />
 
     <!-- ============ News | Publications ============ -->
     <div class="two-col">
@@ -176,35 +175,10 @@ const firstPapers = papers.filter((p) => p.isFirstAuthor);
     gap: 0.85rem;
   }
 
-  /* 名字 + 学位同行，中间留出间距 */
-  .hero-name {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    gap: 0.55rem;
-  }
-
-  .hero-name h1 {
+  .hero-text h1 {
     font-size: clamp(1.6rem, 3.6vw, 2.05rem);
     letter-spacing: -0.025em;
     line-height: 1.15;
-  }
-
-  .role {
-    color: var(--fg-muted);
-    font-size: clamp(0.9rem, 1.8vw, 1rem);
-    font-weight: 400;
-  }
-
-  .role::before {
-    content: '';
-    display: inline-block;
-    width: 0.28rem;
-    height: 0.28rem;
-    margin-right: 0.55rem;
-    border-radius: 50%;
-    background: var(--border-strong);
-    vertical-align: middle;
   }
 
   .bio {
@@ -337,6 +311,14 @@ const firstPapers = papers.filter((p) => p.isFirstAuthor);
     color: var(--fg-faint);
     font-size: 0.81rem;
     line-height: 1.4;
+  }
+
+  /* 上下两组两栏之间的分隔线 */
+  .section-rule {
+    height: 1px;
+    margin: clamp(1.75rem, 4vw, 2.5rem) 0 0;
+    border: 0;
+    background: var(--border);
   }
 
   /* ---------- News | Publications ---------- */
