@@ -1,0 +1,229 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { site } from '../config';
+
+const timeline = [
+  {
+    period: '2023 — 至今',
+    title: '高级前端工程师',
+    org: '某科技公司',
+    desc: '负责开发者平台的前端架构，主导从 Webpack 迁移到 Vite，构建时间从 4 分钟降到 40 秒。带 3 人小组。',
+  },
+  {
+    period: '2021 — 2023',
+    title: '前端工程师',
+    org: '某互联网公司',
+    desc: '做数据可视化产品，封装了一套内部图表组件库，被 6 个业务线复用。',
+  },
+  {
+    period: '2017 — 2021',
+    title: '计算机科学与技术 · 本科',
+    org: '某大学',
+    desc: '主要方向是分布式系统，毕设做的是一个轻量级任务调度器。',
+  },
+];
+
+const skills = [
+  { group: '语言', items: ['TypeScript', 'JavaScript', 'Go', 'SQL'] },
+  { group: '前端', items: ['React', 'Astro', 'CSS / 设计系统', '性能优化'] },
+  { group: '工程', items: ['Vite', 'Node.js', 'Docker', 'CI/CD'] },
+  { group: '在学', items: ['Rust', '数据库内核'] },
+];
+---
+
+<Layout title="关于" description={`关于 ${site.name}：经历、技能，以及一些偏好。`}>
+  <div class="wrap">
+    <header class="page-head">
+      <span class="eyebrow">About</span>
+      <h1>关于我</h1>
+      <p>
+        工程师，主要做 Web 前端和工程化。喜欢把复杂的东西拆成能讲清楚的小块，
+        也喜欢在能删代码的时候删掉代码。
+      </p>
+    </header>
+
+    <section class="block">
+      <div class="block-aside">
+        <h2>现在</h2>
+      </div>
+      <div class="block-main prose">
+        <p>
+          在 {site.location} 工作，日常写 TypeScript 和一点 Go。业余时间维护几个开源小工具，
+          偶尔写点关于工程取舍的笔记。
+        </p>
+        <p>
+          相信「可维护」比「先进」重要，相信文档是代码的一部分，也相信一个能用五年的
+          简单方案胜过一个只能用一个月的聪明方案。
+        </p>
+      </div>
+    </section>
+
+    <section class="block">
+      <div class="block-aside">
+        <h2>经历</h2>
+      </div>
+      <div class="block-main">
+        <ol class="timeline">
+          {
+            timeline.map((t) => (
+              <li class="tl-item">
+                <span class="tl-period">{t.period}</span>
+                <div class="tl-body">
+                  <h3>{t.title}</h3>
+                  <p class="tl-org">{t.org}</p>
+                  <p class="tl-desc">{t.desc}</p>
+                </div>
+              </li>
+            ))
+          }
+        </ol>
+      </div>
+    </section>
+
+    <section class="block">
+      <div class="block-aside">
+        <h2>技能</h2>
+      </div>
+      <div class="block-main">
+        <dl class="skills">
+          {
+            skills.map((s) => (
+              <div class="skill-row">
+                <dt>{s.group}</dt>
+                <dd>
+                  <ul>
+                    {s.items.map((i) => (
+                      <li class="tag">{i}</li>
+                    ))}
+                  </ul>
+                </dd>
+              </div>
+            ))
+          }
+        </dl>
+      </div>
+    </section>
+
+    <section class="block">
+      <div class="block-aside">
+        <h2>联系</h2>
+      </div>
+      <div class="block-main prose">
+        <p>
+          最直接的方式是邮件：
+          <a href={`mailto:${site.email}`}>{site.email}</a>。也可以在
+          <a href="https://github.com/yourname" target="_blank" rel="noopener">GitHub</a>
+          或
+          <a href="https://x.com/yourname" target="_blank" rel="noopener">X</a>
+          找到我。
+        </p>
+      </div>
+    </section>
+  </div>
+</Layout>
+
+<style>
+  .block {
+    display: grid;
+    grid-template-columns: 9rem 1fr;
+    gap: 2rem;
+    padding-block: 2.5rem;
+    border-top: 1px solid var(--border);
+  }
+
+  .block:last-child {
+    border-bottom: 1px solid var(--border);
+  }
+
+  .block-aside h2 {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--fg);
+  }
+
+  .timeline {
+    padding: 0;
+    margin: 0;
+    list-style: none;
+  }
+
+  .tl-item {
+    display: grid;
+    grid-template-columns: 8rem 1fr;
+    gap: 1.25rem;
+    padding-block: 0.9rem;
+  }
+
+  .tl-item + .tl-item {
+    border-top: 1px dashed var(--border);
+  }
+
+  .tl-period {
+    color: var(--fg-faint);
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    padding-top: 0.28rem;
+  }
+
+  .tl-body h3 {
+    font-size: 1rem;
+    margin-bottom: 0.15rem;
+  }
+
+  .tl-org {
+    color: var(--fg-muted);
+    font-size: 0.88rem;
+  }
+
+  .tl-desc {
+    margin-top: 0.45rem;
+    color: var(--fg-muted);
+    font-size: 0.9rem;
+  }
+
+  .skills {
+    margin: 0;
+  }
+
+  .skill-row {
+    display: grid;
+    grid-template-columns: 5rem 1fr;
+    gap: 1rem;
+    padding-block: 0.6rem;
+  }
+
+  .skill-row dt {
+    color: var(--fg-faint);
+    font-size: 0.85rem;
+    padding-top: 0.1rem;
+  }
+
+  .skill-row dd {
+    margin: 0;
+  }
+
+  .skill-row ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    padding: 0;
+    margin: 0;
+    list-style: none;
+  }
+
+  @media (max-width: 720px) {
+    .block {
+      grid-template-columns: 1fr;
+      gap: 1rem;
+      padding-block: 2rem;
+    }
+    .tl-item {
+      grid-template-columns: 1fr;
+      gap: 0.35rem;
+    }
+    .skill-row {
+      grid-template-columns: 1fr;
+      gap: 0.35rem;
+    }
+  }
+</style>

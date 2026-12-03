@@ -1,0 +1,229 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { getCollection, render } from 'astro:content';
+import '../../styles/article.css';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('blog', ({ data }) => !data.draft);
+  return posts.map((post) => ({
+    params: { id: post.id },
+    props: { post },
+  }));
+}
+
+const { post } = Astro.props;
+const { Content, headings } = await render(post);
+
+const fmt = (d: Date) =>
+  `${d.getFullYear()} 年 ${d.getMonth() + 1} 月 ${d.getDate()} 日`;
+
+// 只取 h2（h3 太多会把目录撑爆）
+const toc = headings.filter((h) => h.depth === 2);
+
+// 上一篇 / 下一篇
+const all = (await getCollection('blog', ({ data }) => !data.draft)).sort(
+  (a, b) => b.data.date.valueOf() - a.data.date.valueOf(),
+);
+const idx = all.findIndex((p) => p.id === post.id);
+const newer = idx > 0 ? all[idx - 1] : undefined;
+const older = idx >= 0 && idx < all.length - 1 ? all[idx + 1] : undefined;
+---
+
+<Layout
+  title={post.data.title}
+  description={post.data.description}
+  type="article"
+>
+  <div class="wrap">
+    <article>
+      <header class="post-head">
+        <a class="back" href="/blog">← 返回笔记</a>
+        <h1>{post.data.title}</h1>
+        <p class="post-desc">{post.data.description}</p>
+        <div class="post-meta">
+          <time datetime={post.data.date.toISOString()}>{fmt(post.data.date)}</time>
+          <span aria-hidden="true">·</span>
+          <span>约 {Math.max(1, Math.round(post.body!.length / 400))} 分钟</span>
+          {
+            post.data.tags.length > 0 && (
+              <>
+                <span aria-hidden="true">·</span>
+                <ul class="tags">
+                  {post.data.tags.map((t) => (
+                    <li class="tag">{t}</li>
+                  ))}
+                </ul>
+              </>
+            )
+          }
+        </div>
+      </header>
+
+      {
+        toc.length > 1 && (
+          <nav class="toc" aria-label="目录">
+            <p class="toc-title">目录</p>
+            <ol>
+              {toc.map((h) => (
+                <li>
+                  <a href={`#${h.slug}`}>{h.text}</a>
+                </li>
+              ))}
+            </ol>
+          </nav>
+        )
+      }
+
+      <div class="article-body">
+        <Content />
+      </div>
+
+      <nav class="post-nav" aria-label="文章导航">
+        {
+          older && (
+            <a class="post-nav-item" href={`/blog/${older.id}`}>
+              <span class="faint small">上一篇</span>
+              <span>{older.data.title}</span>
+            </a>
+          )
+        }
+        {
+          newer && (
+            <a class="post-nav-item align-end" href={`/blog/${newer.id}`}>
+              <span class="faint small">下一篇</span>
+              <span>{newer.data.title}</span>
+            </a>
+          )
+        }
+      </nav>
+    </article>
+  </div>
+</Layout>
+
+<style>
+  .post-head {
+    max-width: var(--measure);
+    padding-bottom: 1.75rem;
+    margin-bottom: 2rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .back {
+    display: inline-block;
+    margin-bottom: 1.25rem;
+    color: var(--fg-muted);
+    font-size: 0.85rem;
+    text-decoration: none;
+  }
+
+  .back:hover {
+    color: var(--accent);
+  }
+
+  .post-head h1 {
+    font-size: clamp(1.7rem, 4.2vw, 2.3rem);
+  }
+
+  .post-desc {
+    margin-top: 0.7rem;
+    color: var(--fg-muted);
+    font-size: 1.02rem;
+  }
+
+  .post-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 1.1rem;
+    color: var(--fg-faint);
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+  }
+
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.3rem;
+    padding: 0;
+    margin: 0;
+    list-style: none;
+  }
+
+  .toc {
+    max-width: var(--measure);
+    margin-bottom: 2rem;
+    padding: 1rem 1.25rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--bg-subtle);
+    font-size: 0.88rem;
+  }
+
+  .toc-title {
+    margin-bottom: 0.5rem;
+    color: var(--fg-faint);
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .toc ol {
+    margin: 0;
+    padding-left: 1.1em;
+    line-height: 1.9;
+  }
+
+  .toc a {
+    color: var(--fg-muted);
+    text-decoration: none;
+  }
+
+  .toc a:hover {
+    color: var(--accent);
+    text-decoration: underline;
+  }
+
+  .post-nav {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    max-width: var(--measure);
+    margin-top: 3rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--border);
+  }
+
+  .post-nav-item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    color: var(--fg);
+    font-size: 0.9rem;
+    text-decoration: none;
+  }
+
+  .post-nav-item span:last-child {
+    font-weight: 550;
+  }
+
+  .post-nav-item:hover span:last-child {
+    color: var(--accent);
+  }
+
+  .align-end {
+    text-align: right;
+    align-items: flex-end;
+  }
+
+  @media (max-width: 560px) {
+    .post-nav {
+      grid-template-columns: 1fr;
+    }
+    .align-end {
+      text-align: left;
+      align-items: flex-start;
+    }
+  }
+</style>

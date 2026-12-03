@@ -1,0 +1,121 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Icon from '../../components/Icon.astro';
+import { getCollection, render } from 'astro:content';
+import '../../styles/article.css';
+
+export async function getStaticPaths() {
+  const projects = await getCollection('projects', ({ data }) => !data.draft);
+  return projects.map((project) => ({
+    params: { id: project.id },
+    props: { project },
+  }));
+}
+
+const { project } = Astro.props;
+const { Content } = await render(project);
+---
+
+<Layout title={project.data.title} description={project.data.summary} type="article">
+  <div class="wrap">
+    <article>
+      <header class="proj-head">
+        <a class="back" href="/projects">← 返回作品</a>
+        <h1>{project.data.title}</h1>
+        <p class="proj-summary">{project.data.summary}</p>
+
+        <div class="proj-meta">
+          {
+            project.data.year && (
+              <span>
+                <span class="faint">年份</span> {project.data.year}
+              </span>
+            )
+          }
+          {
+            project.data.stack.length > 0 && (
+              <span class="stack">
+                <span class="faint">技术栈</span>
+                {project.data.stack.join(' · ')}
+              </span>
+            )
+          }
+        </div>
+
+        {
+          (project.data.link || project.data.repo) && (
+            <div class="proj-links">
+              {project.data.link && (
+                <a class="btn btn-primary" href={project.data.link} target="_blank" rel="noopener">
+                  <Icon name="link" size={14} />
+                  线上地址
+                </a>
+              )}
+              {project.data.repo && (
+                <a class="btn" href={project.data.repo} target="_blank" rel="noopener">
+                  <Icon name="github" size={14} />
+                  查看源码
+                </a>
+              )}
+            </div>
+          )
+        }
+      </header>
+
+      <div class="article-body">
+        <Content />
+      </div>
+    </article>
+  </div>
+</Layout>
+
+<style>
+  .proj-head {
+    max-width: var(--measure);
+    padding-bottom: 1.75rem;
+    margin-bottom: 2rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .back {
+    display: inline-block;
+    margin-bottom: 1.25rem;
+    color: var(--fg-muted);
+    font-size: 0.85rem;
+    text-decoration: none;
+  }
+
+  .back:hover {
+    color: var(--accent);
+  }
+
+  .proj-head h1 {
+    font-size: clamp(1.7rem, 4.2vw, 2.3rem);
+  }
+
+  .proj-summary {
+    margin-top: 0.7rem;
+    color: var(--fg-muted);
+    font-size: 1.02rem;
+  }
+
+  .proj-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem 1.75rem;
+    margin-top: 1.25rem;
+    color: var(--fg-muted);
+    font-size: 0.85rem;
+  }
+
+  .proj-meta .faint {
+    margin-right: 0.35rem;
+  }
+
+  .proj-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin-top: 1.5rem;
+  }
+</style>

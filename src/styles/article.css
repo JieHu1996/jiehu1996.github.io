@@ -1,0 +1,166 @@
+/* ==========================================================================
+   渲染后的 Markdown 正文样式
+   在文章/项目详情页给容器加 .article-body
+   ========================================================================== */
+.article-body {
+  max-width: var(--measure);
+  color: var(--fg);
+  font-size: 1.0125rem;
+  line-height: 1.78;
+}
+
+.article-body > * + * {
+  margin-top: 1.15em;
+}
+
+.article-body h2 {
+  margin-top: 2.4em;
+  margin-bottom: 0.7em;
+  font-size: 1.35rem;
+  scroll-margin-top: 5rem;
+}
+
+.article-body h3 {
+  margin-top: 1.9em;
+  margin-bottom: 0.6em;
+  font-size: 1.1rem;
+  scroll-margin-top: 5rem;
+}
+
+.article-body h4 {
+  margin-top: 1.6em;
+  margin-bottom: 0.5em;
+  font-size: 1rem;
+  scroll-margin-top: 5rem;
+}
+
+.article-body p {
+  text-wrap: pretty;
+}
+
+.article-body ul,
+.article-body ol {
+  padding-left: 1.35em;
+}
+
+.article-body li + li {
+  margin-top: 0.4em;
+}
+
+.article-body li::marker {
+  color: var(--fg-faint);
+}
+
+.article-body a {
+  text-decoration-thickness: 1px;
+}
+
+.article-body blockquote {
+  margin-inline: 0;
+  padding: 0.1em 0 0.1em 1.1em;
+  border-left: 2px solid var(--border-strong);
+  color: var(--fg-muted);
+}
+
+.article-body blockquote p {
+  margin: 0;
+}
+
+.article-body code {
+  padding: 0.15em 0.4em;
+  border-radius: 5px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  font-family: var(--font-mono);
+  font-size: 0.86em;
+  overflow-wrap: anywhere;
+}
+
+.article-body pre {
+  padding: 1rem 1.15rem;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  overflow-x: auto;
+  font-size: 0.86rem;
+  line-height: 1.65;
+  tab-size: 2;
+}
+
+.article-body pre code {
+  padding: 0;
+  border: 0;
+  background: none;
+  font-size: inherit;
+}
+
+/* Shiki 双主题：跟随 data-theme */
+.article-body .astro-code,
+.article-body .astro-code span {
+  color: var(--shiki-light);
+  background-color: var(--shiki-light-bg) !important;
+}
+
+:root[data-theme='dark'] .article-body .astro-code,
+:root[data-theme='dark'] .article-body .astro-code span {
+  color: var(--shiki-dark);
+  background-color: var(--shiki-dark-bg) !important;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) .article-body .astro-code,
+  :root:not([data-theme='light']) .article-body .astro-code span {
+    color: var(--shiki-dark);
+    background-color: var(--shiki-dark-bg) !important;
+  }
+}
+
+.article-body .astro-code {
+  border: 1px solid var(--border);
+}
+
+.article-body img {
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+}
+
+.article-body hr {
+  margin-block: 2.5em;
+  border: 0;
+  height: 1px;
+  background: var(--border);
+}
+
+.article-body table {
+  display: block;
+  width: fit-content;
+  min-width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+.article-body th,
+.article-body td {
+  padding: 0.55em 0.8em;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+  vertical-align: top;
+}
+
+.article-body th {
+  color: var(--fg-muted);
+  font-weight: 600;
+  white-space: nowrap;
+  border-bottom-color: var(--border-strong);
+}
+
+.article-body strong {
+  font-weight: 620;
+}
+
+/* 首段稍微放大，作为引言 */
+.article-body > p:first-child {
+  color: var(--fg-muted);
+  font-size: 1.05rem;
+}

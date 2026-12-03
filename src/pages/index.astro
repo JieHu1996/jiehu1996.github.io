@@ -1,0 +1,227 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Icon from '../components/Icon.astro';
+import { getCollection } from 'astro:content';
+import { site, socials } from '../config';
+
+const projects = (await getCollection('projects', ({ data }) => !data.draft))
+  .sort((a, b) => b.data.order - a.data.order)
+  .slice(0, 3);
+
+const posts = (await getCollection('blog', ({ data }) => !data.draft))
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
+  .slice(0, 3);
+
+const fmt = (d: Date) =>
+  `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+---
+
+<Layout title={`${site.name} · 个人主页`} description={site.description} appendName={false}>
+  <div class="wrap">
+    <!-- Hero -->
+    <section class="hero">
+      {
+        site.openToWork && (
+          <p class="status">
+            <span class="dot" aria-hidden="true" />
+            开放合作机会
+          </p>
+        )
+      }
+
+      <h1>{site.name}</h1>
+      <p class="tagline">{site.tagline}</p>
+      <p class="intro prose">{site.intro}</p>
+
+      <div class="cta">
+        <a class="btn btn-primary" href="/projects">
+          看看我做过什么
+          <Icon name="arrow" size={15} />
+        </a>
+        <a class="btn" href={`mailto:${site.email}`}>
+          <Icon name="mail" size={15} />
+          {site.email}
+        </a>
+      </div>
+
+      <ul class="meta">
+        {
+          site.location && (
+            <li>
+              <span class="faint">位置</span> {site.location}
+            </li>
+          )
+        }
+        <li>
+          <span class="faint">状态</span> 在职 · 业余写开源
+        </li>
+      </ul>
+    </section>
+
+    <!-- 精选项目 -->
+    <section class="section">
+      <div class="section-head">
+        <h2>精选作品</h2>
+        <a href="/projects">全部作品 →</a>
+      </div>
+      <div class="grid">
+        {
+          projects.map((p) => (
+            <a class="card" href={`/projects/${p.id}`}>
+              <div class="card-top">
+                <h3 class="card-title">{p.data.title}</h3>
+                {p.data.year && <span class="entry-meta">{p.data.year}</span>}
+              </div>
+              <p class="card-desc">{p.data.summary}</p>
+              <ul class="stack-list">
+                {p.data.stack.map((s) => (
+                  <li class="tag">{s}</li>
+                ))}
+              </ul>
+            </a>
+          ))
+        }
+      </div>
+    </section>
+
+    <!-- 最近文章 -->
+    <section class="section">
+      <div class="section-head">
+        <h2>最近写的</h2>
+        <a href="/blog">全部笔记 →</a>
+      </div>
+      <div class="entry-list">
+        {
+          posts.map((post) => (
+            <div class="entry">
+              <time class="entry-meta" datetime={post.data.date.toISOString()}>
+                {fmt(post.data.date)}
+              </time>
+              <div>
+                <a href={`/blog/${post.id}`}>{post.data.title}</a>
+                <p>{post.data.description}</p>
+              </div>
+            </div>
+          ))
+        }
+      </div>
+    </section>
+
+    <!-- 联系 -->
+    <section class="section">
+      <div class="section-head">
+        <h2>聊聊？</h2>
+      </div>
+      <p class="prose muted" style="margin-bottom:1.25rem">
+        对项目、技术或者别的什么感兴趣，都欢迎直接发邮件。我通常两天内回复。
+      </p>
+      <div class="cta">
+        <a class="btn btn-primary" href={`mailto:${site.email}`}>
+          <Icon name="mail" size={15} />
+          发邮件
+        </a>
+        {
+          socials
+            .filter((s) => s.icon !== 'mail')
+            .map((s) => (
+              <a class="btn" href={s.href} target="_blank" rel="me noopener">
+                <Icon name={s.icon} size={15} />
+                {s.label}
+              </a>
+            ))
+        }
+      </div>
+    </section>
+  </div>
+</Layout>
+
+<style>
+  .hero {
+    padding-block: clamp(1rem, 4vw, 2.5rem);
+  }
+
+  .status {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 1.25rem;
+    padding: 0.25rem 0.75rem 0.25rem 0.6rem;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    background: var(--bg-subtle);
+    color: var(--fg-muted);
+    font-size: 0.8rem;
+  }
+
+  .dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #22c55e;
+    box-shadow: 0 0 0 3px color-mix(in srgb, #22c55e 22%, transparent);
+  }
+
+  .tagline {
+    margin-top: 0.6rem;
+    color: var(--fg-muted);
+    font-size: clamp(1.1rem, 2.5vw, 1.35rem);
+    letter-spacing: -0.01em;
+  }
+
+  .intro {
+    margin-top: 1.25rem;
+    color: var(--fg-muted);
+    font-size: 1.02rem;
+  }
+
+  .cta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+    margin-top: 1.75rem;
+  }
+
+  .meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 1.75rem;
+    margin-top: 2rem;
+    padding: 0;
+    list-style: none;
+    color: var(--fg-muted);
+    font-size: 0.85rem;
+  }
+
+  .meta .faint {
+    margin-right: 0.35rem;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+    gap: 1rem;
+  }
+
+  .card-top {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+
+  .card-desc {
+    margin-top: 0.5rem;
+    color: var(--fg-muted);
+    font-size: 0.9rem;
+    line-height: 1.65;
+  }
+
+  .stack-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    margin-top: 1rem;
+    padding: 0;
+    list-style: none;
+  }
+</style>

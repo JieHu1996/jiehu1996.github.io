@@ -1,0 +1,156 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Icon from '../../components/Icon.astro';
+import { getCollection } from 'astro:content';
+
+const projects = (await getCollection('projects', ({ data }) => !data.draft)).sort(
+  (a, b) => b.data.order - a.data.order,
+);
+---
+
+<Layout title="作品" description="我做过的一些项目：解决了什么问题、怎么做的、结果如何。">
+  <div class="wrap">
+    <header class="page-head">
+      <span class="eyebrow">Projects</span>
+      <h1>作品</h1>
+      <p>选了一些能讲清楚「问题—做法—结果」的项目。代码大多在 GitHub 上。</p>
+    </header>
+
+    <div class="list">
+      {
+        projects.map((p, i) => (
+          <article class="item">
+            <div class="item-aside">
+              <span class="idx">{String(i + 1).padStart(2, '0')}</span>
+              {p.data.year && <span class="entry-meta">{p.data.year}</span>}
+            </div>
+
+            <div class="item-main">
+              <h2>
+                <a href={`/projects/${p.id}`}>{p.data.title}</a>
+              </h2>
+              <p class="item-summary">{p.data.summary}</p>
+
+              <ul class="stack-list">
+                {p.data.stack.map((s) => (
+                  <li class="tag">{s}</li>
+                ))}
+              </ul>
+
+              <div class="links">
+                {p.data.link && (
+                  <a href={p.data.link} target="_blank" rel="noopener">
+                    <Icon name="link" size={14} />
+                    线上地址
+                  </a>
+                )}
+                {p.data.repo && (
+                  <a href={p.data.repo} target="_blank" rel="noopener">
+                    <Icon name="github" size={14} />
+                    源码
+                  </a>
+                )}
+                <a href={`/projects/${p.id}`}>
+                  详情
+                  <Icon name="arrow" size={13} />
+                </a>
+              </div>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</Layout>
+
+<style>
+  .list {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .item {
+    display: grid;
+    grid-template-columns: 4.5rem 1fr;
+    gap: 1.5rem;
+    padding-block: 2rem;
+    border-top: 1px solid var(--border);
+  }
+
+  .item:last-child {
+    border-bottom: 1px solid var(--border);
+  }
+
+  .item-aside {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    padding-top: 0.15rem;
+  }
+
+  .idx {
+    color: var(--fg-faint);
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+  }
+
+  .item-main h2 {
+    font-size: 1.2rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .item-main h2 a {
+    color: var(--fg);
+    text-decoration: none;
+  }
+
+  .item-main h2 a:hover {
+    color: var(--accent);
+  }
+
+  .item-summary {
+    color: var(--fg-muted);
+    max-width: 58ch;
+  }
+
+  .stack-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    margin-top: 1rem;
+    padding: 0;
+    list-style: none;
+  }
+
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.25rem;
+    margin-top: 1.15rem;
+    font-size: 0.85rem;
+  }
+
+  .links a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    color: var(--fg-muted);
+    text-decoration: none;
+  }
+
+  .links a:hover {
+    color: var(--accent);
+  }
+
+  @media (max-width: 560px) {
+    .item {
+      grid-template-columns: 1fr;
+      gap: 0.5rem;
+    }
+    .item-aside {
+      flex-direction: row;
+      align-items: center;
+      gap: 0.75rem;
+    }
+  }
+</style>

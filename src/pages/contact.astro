@@ -1,0 +1,210 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Icon from '../components/Icon.astro';
+import { site } from '../config';
+
+const channels = [
+  {
+    icon: 'mail' as const,
+    label: 'Email',
+    value: site.email,
+    href: `mailto:${site.email}`,
+    note: '最可靠，通常 1~2 天内回复',
+    primary: true,
+  },
+  {
+    icon: 'github' as const,
+    label: 'GitHub',
+    value: 'github.com/yourname',
+    href: 'https://github.com/yourname',
+    note: '代码、issue、PR',
+  },
+  {
+    icon: 'x' as const,
+    label: 'X',
+    value: '@yourname',
+    href: 'https://x.com/yourname',
+    note: '零散的想法和转发',
+  },
+];
+
+const faqs = [
+  {
+    q: '接受什么样的合作？',
+    a: '技术咨询、前端架构评审、开源项目维护。长期全职机会也欢迎聊，但希望是能和工程文化对得上的团队。',
+  },
+  {
+    q: '可以转载文章吗？',
+    a: '可以，注明出处和原文链接即可。如果用于商业用途，请先发邮件告诉我一声。',
+  },
+  {
+    q: '会接外包吗？',
+    a: '通常不接。时间有限，更愿意把精力放在自己的项目和开源上。',
+  },
+];
+---
+
+<Layout title="联系" description={`联系 ${site.name} 的方式。`}>
+  <div class="wrap">
+    <header class="page-head">
+      <span class="eyebrow">Contact</span>
+      <h1>联系</h1>
+      <p>有话直说就行，不用寒暄。邮件是最靠谱的方式。</p>
+    </header>
+
+    <div class="channels">
+      {
+        channels.map((c) => (
+          <a class:list={['channel', { primary: c.primary }]} href={c.href} target={c.primary ? undefined : '_blank'} rel="me noopener">
+            <span class="ch-icon">
+              <Icon name={c.icon} size={16} />
+            </span>
+            <span class="ch-body">
+              <span class="ch-label">{c.label}</span>
+              <span class="ch-value">{c.value}</span>
+              <span class="ch-note">{c.note}</span>
+            </span>
+            <Icon name="arrow" size={14} class="ch-arrow" />
+          </a>
+        ))
+      }
+    </div>
+
+    <section class="section">
+      <div class="section-head">
+        <h2>常见问题</h2>
+      </div>
+      <dl class="faq">
+        {
+          faqs.map((f) => (
+            <div class="faq-item">
+              <dt>{f.q}</dt>
+              <dd>{f.a}</dd>
+            </div>
+          ))
+        }
+      </dl>
+    </section>
+
+    <section class="section">
+      <p class="muted small">
+        如果是关于某个具体项目的 bug，直接在 GitHub 开 issue 会更快被处理。
+      </p>
+    </section>
+  </div>
+</Layout>
+
+<style>
+  .channels {
+    display: grid;
+    gap: 0.75rem;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+  }
+
+  .channel {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.9rem;
+    padding: 1.15rem 1.25rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    background: var(--bg-raised);
+    color: inherit;
+    text-decoration: none;
+    transition:
+      border-color 0.18s var(--ease),
+      box-shadow 0.18s var(--ease),
+      translate 0.18s var(--ease);
+  }
+
+  .channel:hover {
+    border-color: var(--border-strong);
+    box-shadow: var(--shadow-md);
+    translate: 0 -2px;
+  }
+
+  .channel.primary {
+    border-color: color-mix(in srgb, var(--accent) 40%, var(--border));
+    background: var(--accent-soft);
+  }
+
+  .ch-icon {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 2rem;
+    height: 2rem;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--bg);
+    color: var(--fg-muted);
+  }
+
+  .channel:hover .ch-icon {
+    color: var(--accent);
+  }
+
+  .ch-body {
+    display: flex;
+    flex-direction: column;
+    gap: 0.1rem;
+    min-width: 0;
+  }
+
+  .ch-label {
+    font-size: 0.75rem;
+    color: var(--fg-faint);
+    font-family: var(--font-mono);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  .ch-value {
+    font-weight: 560;
+    font-size: 0.95rem;
+    overflow-wrap: anywhere;
+  }
+
+  .ch-note {
+    color: var(--fg-muted);
+    font-size: 0.82rem;
+    margin-top: 0.2rem;
+  }
+
+  .ch-arrow {
+    margin-left: auto;
+    flex: none;
+    color: var(--fg-faint);
+    transition: translate 0.18s var(--ease), color 0.18s var(--ease);
+  }
+
+  .channel:hover .ch-arrow {
+    color: var(--accent);
+    translate: 4px 0;
+  }
+
+  .faq {
+    margin: 0;
+    max-width: var(--measure);
+  }
+
+  .faq-item {
+    padding-block: 1.1rem;
+    border-top: 1px solid var(--border);
+  }
+
+  .faq-item:last-child {
+    border-bottom: 1px solid var(--border);
+  }
+
+  .faq-item dt {
+    font-weight: 600;
+    margin-bottom: 0.35rem;
+  }
+
+  .faq-item dd {
+    margin: 0;
+    color: var(--fg-muted);
+    font-size: 0.92rem;
+  }
+</style>

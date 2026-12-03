@@ -1,0 +1,26 @@
+# 依赖与构建产物
+node_modules/
+dist/
+.astro/
+
+# 本地缓存（本机 npm 缓存指向了项目内）
+.npm-cache/
+.config/
+
+# 截图等临时产物
+shots/
+browser-screenshots/
+
+# 环境变量
+.env
+.env.*
+!.env.example
+
+# 系统文件
+.DS_Store
+Thumbs.db
+
+# 编辑器
+.vscode/*
+!.vscode/extensions.json
+.idea/

@@ -1,0 +1,181 @@
+---
+/**
+ * 全部页面共用的 HTML 外壳：head、页头、页脚。
+ * 页面里写 <Layout title="..."> 即可。
+ */
+import '../styles/global.css';
+import Icon from '../components/Icon.astro';
+import { site, nav, socials } from '../config';
+
+interface Props {
+  title: string;
+  description?: string;
+  /** 文章页可传入，生成 article 类型的 OG 标签 */
+  type?: 'website' | 'article';
+  /** 分享封面图，默认用 /og.png */
+  image?: string;
+  /** 是否在标题后自动追加站点名（首页可关） */
+  appendName?: boolean;
+}
+
+const {
+  title,
+  description = site.description,
+  type = 'website',
+  image = '/og.png',
+  appendName = true,
+} = Astro.props;
+
+const fullTitle = appendName ? `${title} — ${site.name}` : title;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const ogImage = new URL(image, Astro.site);
+const current = Astro.url.pathname;
+---
+
+<!doctype html>
+<html lang={site.lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta name="generator" content={Astro.generator} />
+
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="alternate" type="application/rss+xml" title={`${site.name} — 笔记`} href="/rss.xml" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content={type} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:locale" content={site.lang.replace('-', '_')} />
+
+    <!-- Twitter / X -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+
+    <!-- 主题：尽早设置，避免刷新时闪白 -->
+    <script is:inline>
+      (() => {
+        try {
+          const saved = localStorage.getItem('theme');
+          const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+          const theme = saved ?? (prefersDark ? 'dark' : 'light');
+          document.documentElement.dataset.theme = theme;
+        } catch {}
+      })();
+    </script>
+  </head>
+
+  <body>
+    <a class="skip-link" href="#main">跳到主要内容</a>
+
+    <header class="site-header" id="site-header">
+      <div class="wrap">
+        <a class="brand" href="/">{site.name}</a>
+
+        <nav class="site-nav" aria-label="主导航">
+          {
+            nav.map((item) => {
+              const active =
+                item.href === '/'
+                  ? current === '/'
+                  : current === item.href || current.startsWith(item.href + '/');
+              return (
+                <a href={item.href} aria-current={active ? 'page' : undefined}>
+                  {item.label}
+                </a>
+              );
+            })
+          }
+        </nav>
+
+        <div class="header-actions">
+          <button
+            class="icon-btn"
+            id="theme-toggle"
+            type="button"
+            aria-label="切换深色/浅色主题"
+            title="切换主题"
+          >
+            <span class="theme-icon-light"><Icon name="sun" /></span>
+            <span class="theme-icon-dark"><Icon name="moon" /></span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="main">
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap">
+        <p>
+          © {new Date().getFullYear()}{' '}
+          {site.name}{' '}
+          <span aria-hidden="true">·</span>{' '}
+          <span class="faint">用 Astro 构建，托管于 Vercel</span>
+        </p>
+        <div class="footer-links">
+          {
+            socials.map((s) => (
+              <a href={s.href} rel="me noopener" target="_blank">
+                {s.label}
+              </a>
+            ))
+          }
+          <a href="/rss.xml">RSS</a>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      // 主题切换 + 滚动时给页头加分隔线
+      const root = document.documentElement;
+      const toggle = document.getElementById('theme-toggle');
+
+      toggle?.addEventListener('click', () => {
+        const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+        root.dataset.theme = next;
+        try {
+          localStorage.setItem('theme', next);
+        } catch {}
+      });
+
+      const header = document.getElementById('site-header');
+      const onScroll = () => {
+        if (header) header.dataset.scrolled = String(window.scrollY > 8);
+      };
+      onScroll();
+      window.addEventListener('scroll', onScroll, { passive: true });
+    </script>
+
+    <style>
+      /* 图标随主题切换：默认显示"太阳"（表示可切到亮色） */
+      :global(.theme-icon-dark) {
+        display: none;
+      }
+      :global([data-theme='dark'] .theme-icon-light) {
+        display: none;
+      }
+      :global([data-theme='dark'] .theme-icon-dark) {
+        display: block;
+      }
+      .icon-btn {
+        display: grid;
+        place-items: center;
+      }
+      .icon-btn > span {
+        grid-area: 1 / 1;
+      }
+    </style>
+  </body>
+</html>
