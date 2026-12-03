@@ -40,7 +40,7 @@ export const ui = {
     'site.rss': 'RSS',
 
     'hero.greeting': 'Hi, I am',
-    'hero.role': 'PhD student at Hunan University',
+    'hero.role': 'PhD Student',
     'hero.bio':
       'I am a PhD student at InSAI Lab, Hunan University. I received my B.Eng. from the Harbin Institute of Technology in 2019 and my M.Sc. from the Karlsruhe Institute of Technology in 2024. Before my PhD, I was a research assistant at KIT\'s CV:HCI and MRT labs and at InSAI Lab. My research interests include semantic segmentation, vision-language navigation, and multimodal large language models.',
     'hero.links': 'Links',
@@ -132,7 +132,7 @@ export const ui = {
     'site.rss': 'RSS',
 
     'hero.greeting': '你好，我是',
-    'hero.role': '湖南大学博士在读',
+    'hero.role': '博士在读',
     'hero.bio':
       '湖南大学 InSAI Lab 博士在读。2019 年于哈尔滨工业大学获学士学位，2024 年于卡尔斯鲁厄理工学院获硕士学位。读博前曾在 KIT 的 CV:HCI、MRT 实验室及 InSAI Lab 担任研究助理。研究兴趣包括语义分割、视觉-语言导航与多模态大语言模型。',
     'hero.links': '联系方式',
@@ -222,7 +222,7 @@ export const ui = {
     'site.rss': 'RSS',
 
     'hero.greeting': 'Hallo, ich bin',
-    'hero.role': 'Doktorand an der Hunan University',
+    'hero.role': 'Doktorand',
     'hero.bio':
       'Promovend am InSAI Lab der Hunan University. 2019 schloss ich mein B.Eng. am Harbin Institute of Technology ab, 2024 mein M.Sc. am Karlsruhe Institute of Technology. Zuvor war ich wissenschaftliche Hilfskraft am CV:HCI und MRT des KIT sowie am InSAI Lab. Meine Schwerpunkte sind semantische Segmentierung, Vision-Language Navigation und multimodale große Sprachmodelle.',
     'hero.links': 'Links',

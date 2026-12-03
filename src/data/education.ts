@@ -60,7 +60,7 @@ export const education: TimelineEntry[] = [
  */
 export const experience: TimelineEntry[] = [
   {
-    period: '2025.09 – 2026.09',
+    period: '2025 – 2026',
     org: 'Hunan University',
     role: {
       en: 'Research Assistant · InSAI Lab',
@@ -74,7 +74,7 @@ export const experience: TimelineEntry[] = [
     },
   },
   {
-    period: '2025.06 – 2025.08',
+    period: '2025',
     org: 'Karlsruhe Institute of Technology',
     role: {
       en: 'Research Assistant · MRT Lab',
@@ -83,7 +83,7 @@ export const experience: TimelineEntry[] = [
     },
   },
   {
-    period: '2025.01 – 2025.08',
+    period: '2025',
     org: 'Karlsruhe Institute of Technology',
     role: {
       en: 'Research Assistant · cv:hci Lab',
@@ -92,7 +92,7 @@ export const experience: TimelineEntry[] = [
     },
   },
   {
-    period: '2016.03 – 2018.10',
+    period: '2016 – 2018',
     org: 'Harbin Institute of Technology',
     role: {
       en: 'HIT Racing Team (HRT)',

@@ -26,23 +26,19 @@ const firstPapers = papers.filter((p) => p.isFirstAuthor);
   <div class="wrap">
     <!-- ============ Hero：照片在左，介绍在右 ============ -->
     <section class="hero">
-      <div class="hero-photo">
-        <img
-          src="/portrait.jpg"
-          srcset="/portrait.jpg 640w, /portrait@2x.jpg 1280w"
-          sizes="(max-width: 720px) 38vw, 190px"
-          width="640"
-          height="640"
-          alt={`Portrait of ${site.name}`}
-          loading="eager"
-          decoding="async"
-        />
-      </div>
-
-      <div class="hero-text">
-        <h1>{site.name}</h1>
-        <p class="role">{t('hero.role')}</p>
-        <p class="bio">{t('hero.bio')}</p>
+      <div class="hero-left">
+        <div class="hero-photo">
+          <img
+            src="/portrait.jpg"
+            srcset="/portrait.jpg 640w, /portrait@2x.jpg 1280w"
+            sizes="(max-width: 720px) 38vw, 190px"
+            width="640"
+            height="640"
+            alt={`Portrait of ${site.name}`}
+            loading="eager"
+            decoding="async"
+          />
+        </div>
 
         <nav class="contact-row" aria-label={t('hero.links')}>
           {
@@ -55,11 +51,19 @@ const firstPapers = papers.filter((p) => p.isFirstAuthor);
                 target={s.icon === 'mail' ? undefined : '_blank'}
                 rel="me noopener"
               >
-                <Icon name={s.icon} size={16} />
+                <Icon name={s.icon} size={15} />
               </a>
             ))
           }
         </nav>
+      </div>
+
+      <div class="hero-text">
+        <div class="hero-name">
+          <h1>{site.name}</h1>
+          <span class="role">{t('hero.role')}</span>
+        </div>
+        <p class="bio">{t('hero.bio')}</p>
       </div>
     </section>
 
@@ -71,8 +75,7 @@ const firstPapers = papers.filter((p) => p.isFirstAuthor);
           {
             education.map((e) => (
               <li class:list={['tl-item', { current: e.current }]}>
-                <span class="tl-dot" aria-hidden="true" />
-                <div class="tl-head">
+                                <div class="tl-head">
                   <span class="tl-org">{e.org}</span>
                   <span class="tl-period">{e.period}</span>
                 </div>
@@ -92,8 +95,7 @@ const firstPapers = papers.filter((p) => p.isFirstAuthor);
           {
             experience.map((e) => (
               <li class:list={['tl-item', { current: e.current }]}>
-                <span class="tl-dot" aria-hidden="true" />
-                <div class="tl-head">
+                                <div class="tl-head">
                   <span class="tl-org">{e.org}</span>
                   <span class="tl-period">{e.period}</span>
                 </div>
@@ -137,19 +139,27 @@ const firstPapers = papers.filter((p) => p.isFirstAuthor);
   .hero {
     display: grid;
     grid-template-columns: auto minmax(0, 1fr);
-    gap: clamp(1.25rem, 3.5vw, 2.25rem);
-    align-items: start;
+    gap: clamp(1.5rem, 3.5vw, 2.5rem);
+    align-items: center;
     padding-block: clamp(0.75rem, 2.5vw, 1.75rem) 0;
   }
 
+  /* 左列：照片在上，图标在下，整体与右侧文字垂直居中 */
+  .hero-left {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.85rem;
+    flex: none;
+  }
+
   .hero-photo {
-    width: clamp(6.5rem, 15vw, 11rem);
+    width: clamp(6.5rem, 15vw, 10.5rem);
     aspect-ratio: 1;
     border-radius: 50%;
     overflow: hidden;
     border: 1px solid var(--border);
     box-shadow: var(--shadow-md);
-    flex: none;
   }
 
   .hero-photo img {
@@ -160,20 +170,44 @@ const firstPapers = papers.filter((p) => p.isFirstAuthor);
     display: block;
   }
 
-  .hero-text h1 {
-    font-size: clamp(1.6rem, 3.6vw, 2.1rem);
+  .hero-text {
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+  }
+
+  /* 名字 + 学位同行，中间留出间距 */
+  .hero-name {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.55rem;
+  }
+
+  .hero-name h1 {
+    font-size: clamp(1.6rem, 3.6vw, 2.05rem);
     letter-spacing: -0.025em;
     line-height: 1.15;
   }
 
   .role {
-    margin-top: 0.35rem;
     color: var(--fg-muted);
-    font-size: clamp(0.95rem, 1.9vw, 1.05rem);
+    font-size: clamp(0.9rem, 1.8vw, 1rem);
+    font-weight: 400;
+  }
+
+  .role::before {
+    content: '';
+    display: inline-block;
+    width: 0.28rem;
+    height: 0.28rem;
+    margin-right: 0.55rem;
+    border-radius: 50%;
+    background: var(--border-strong);
+    vertical-align: middle;
   }
 
   .bio {
-    margin-top: 0.85rem;
     color: var(--fg-muted);
     font-size: 0.92rem;
     line-height: 1.72;
@@ -182,15 +216,15 @@ const firstPapers = papers.filter((p) => p.isFirstAuthor);
   .contact-row {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.45rem;
-    margin-top: 1rem;
+    justify-content: center;
+    gap: 0.4rem;
   }
 
   .social-btn {
     display: grid;
     place-items: center;
-    width: 2.05rem;
-    height: 2.05rem;
+    width: 1.95rem;
+    height: 1.95rem;
     border: 1px solid var(--border);
     border-radius: 999px;
     color: var(--fg-muted);
@@ -240,17 +274,17 @@ const firstPapers = papers.filter((p) => p.isFirstAuthor);
   .tl {
     position: relative;
     margin: 0;
-    padding: 0 0 0 1.1rem;
+    padding: 0 0 0 0.9rem;
     list-style: none;
   }
 
   .tl::before {
     content: '';
     position: absolute;
-    left: -0.52rem;
-    top: 0.6rem;
-    bottom: 0.5rem;
-    width: 1px;
+    left: 1px;
+    top: 0.4rem;
+    bottom: 0.4rem;
+    width: 1.5px;
     background: var(--border-strong);
   }
 
@@ -303,17 +337,6 @@ const firstPapers = papers.filter((p) => p.isFirstAuthor);
     color: var(--fg-faint);
     font-size: 0.81rem;
     line-height: 1.4;
-  }
-
-  /* 所有条目统一使用实心主色圆点 */
-  .tl-dot {
-    position: absolute;
-    left: -0.9rem;
-    top: 0.44rem;
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background: var(--accent);
   }
 
   /* ---------- News | Publications ---------- */

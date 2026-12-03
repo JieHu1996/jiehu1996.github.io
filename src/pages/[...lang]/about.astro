@@ -71,7 +71,6 @@ const featured = papers.filter((p) => p.isFirstAuthor && p.status === 'published
             <ul class="tl">
               {education.map((e) => (
                 <li class:list={['tl-item', { current: e.current }]}>
-                  <span class="tl-dot" aria-hidden="true" />
                   <div class="tl-head">
                     <span class="tl-org">{e.org}</span>
                     <span class="tl-period">{e.period}</span>
@@ -98,7 +97,6 @@ const featured = papers.filter((p) => p.isFirstAuthor && p.status === 'published
             <ul class="tl">
               {experience.map((e) => (
                 <li class:list={['tl-item', { current: e.current }]}>
-                  <span class="tl-dot" aria-hidden="true" />
                   <div class="tl-head">
                     <span class="tl-org">{e.org}</span>
                     <span class="tl-period">{e.period}</span>
@@ -153,18 +151,18 @@ const featured = papers.filter((p) => p.isFirstAuthor && p.status === 'published
   .tl {
     position: relative;
     margin: 0;
-    padding: 0 0 0 1.1rem;
+    padding: 0 0 0 0.9rem;
     list-style: none;
   }
 
   .tl::before {
     content: '';
     position: absolute;
-    left: -0.52rem;
-    top: 0.6rem;
+    left: 1px;
+    top: 0.4rem;
     bottom: 0.5rem;
     width: 1px;
-    background: var(--border-strong);
+    background: var(--border);
   }
 
   .tl-item {
@@ -214,16 +212,6 @@ const featured = papers.filter((p) => p.isFirstAuthor && p.status === 'published
     color: var(--fg-faint);
     font-size: 0.81rem;
     line-height: 1.4;
-  }
-
-  .tl-dot {
-    position: absolute;
-    left: -0.9rem;
-    top: 0.44rem;
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background: var(--accent);
   }
 
   .block {
