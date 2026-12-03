@@ -31,4 +31,28 @@ const projects = defineCollection({
   }),
 });
 
-export const collections = { blog, projects };
+/**
+ * 论文 / 研究成果。
+ * 新增一篇就加一个 md 文件，slug 用有意义的英文短名。
+ */
+const papers = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/papers' }),
+  schema: z.object({
+    title: z.string(),
+    /** 作者列表，按论文顺序；把自己名字写全 */
+    authors: z.array(z.string()).default([]),
+    /** 发表会议 / 期刊；在投或预印本可填 'arXiv preprint' */
+    venue: z.string(),
+    year: z.number(),
+    /** 一句话讲清楚这篇做了什么 */
+    summary: z.string(),
+    /** arXiv / 会议 / PDF 链接 */
+    paperUrl: z.url().optional(),
+    codeUrl: z.url().optional(),
+    /** 高亮标记：代表作设为 true，会排在前面并加大显示 */
+    featured: z.boolean().default(false),
+    draft: z.boolean().default(false),
+  }),
+});
+
+export const collections = { blog, projects, papers };

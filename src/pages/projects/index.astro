@@ -8,13 +8,20 @@ const projects = (await getCollection('projects', ({ data }) => !data.draft)).so
 );
 ---
 
-<Layout title="作品" description="我做过的一些项目：解决了什么问题、怎么做的、结果如何。">
+<Layout title="项目" description="我做过的项目：解决了什么问题、怎么做的、结果如何。">
   <div class="wrap">
     <header class="page-head">
       <span class="eyebrow">Projects</span>
-      <h1>作品</h1>
+      <h1>项目</h1>
       <p>选了一些能讲清楚「问题—做法—结果」的项目。代码大多在 GitHub 上。</p>
     </header>
+
+    {projects.length === 0 && (
+      <p class="empty-hint">
+        项目还在整理中。代码可以先看
+        <a href="https://github.com/JieHu1996" target="_blank" rel="noopener">GitHub</a>。
+      </p>
+    )}
 
     <div class="list">
       {
@@ -64,6 +71,14 @@ const projects = (await getCollection('projects', ({ data }) => !data.draft)).so
 </Layout>
 
 <style>
+  .empty-hint {
+    padding-block: 1.75rem;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    color: var(--fg-muted);
+    font-size: 0.92rem;
+  }
+
   .list {
     display: flex;
     flex-direction: column;

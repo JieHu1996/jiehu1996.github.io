@@ -1,5 +1,5 @@
 User-agent: *
 Allow: /
 
-# 部署后把域名换成你自己的
-Sitemap: https://example.com/sitemap-index.xml
+# 站点地图地址；换自定义域名时记得同步修改
+Sitemap: https://jiehu1996.github.io/sitemap-index.xml

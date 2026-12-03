@@ -4,12 +4,19 @@ import Icon from '../components/Icon.astro';
 import { getCollection } from 'astro:content';
 import { site, socials } from '../config';
 
-const projects = (await getCollection('projects', ({ data }) => !data.draft))
-  .sort((a, b) => b.data.order - a.data.order)
+const papers = (await getCollection('papers', ({ data }) => !data.draft))
+  .sort((a, b) => {
+    if (a.data.featured !== b.data.featured) return a.data.featured ? -1 : 1;
+    return b.data.year - a.data.year;
+  })
   .slice(0, 3);
 
 const posts = (await getCollection('blog', ({ data }) => !data.draft))
   .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
+  .slice(0, 3);
+
+const projects = (await getCollection('projects', ({ data }) => !data.draft))
+  .sort((a, b) => b.data.order - a.data.order)
   .slice(0, 3);
 
 const fmt = (d: Date) =>
@@ -34,8 +41,8 @@ const fmt = (d: Date) =>
       <p class="intro prose">{site.intro}</p>
 
       <div class="cta">
-        <a class="btn btn-primary" href="/projects">
-          看看我做过什么
+        <a class="btn btn-primary" href="/research">
+          看看我的研究
           <Icon name="arrow" size={15} />
         </a>
         <a class="btn" href={`mailto:${site.email}`}>
@@ -44,76 +51,109 @@ const fmt = (d: Date) =>
         </a>
       </div>
 
-      <ul class="meta">
-        {
-          site.location && (
+      {
+        site.location && (
+          <ul class="meta">
             <li>
-              <span class="faint">位置</span> {site.location}
+              <span class="faint">身份</span> {site.location}
             </li>
-          )
-        }
-        <li>
-          <span class="faint">状态</span> 在职 · 业余写开源
-        </li>
-      </ul>
+          </ul>
+        )
+      }
     </section>
 
-    <!-- 精选项目 -->
+    <!-- 论文 -->
     <section class="section">
       <div class="section-head">
-        <h2>精选作品</h2>
-        <a href="/projects">全部作品 →</a>
+        <h2>研究</h2>
+        <a href="/research">全部 →</a>
       </div>
-      <div class="grid">
-        {
-          projects.map((p) => (
-            <a class="card" href={`/projects/${p.id}`}>
-              <div class="card-top">
-                <h3 class="card-title">{p.data.title}</h3>
-                {p.data.year && <span class="entry-meta">{p.data.year}</span>}
-              </div>
-              <p class="card-desc">{p.data.summary}</p>
-              <ul class="stack-list">
-                {p.data.stack.map((s) => (
-                  <li class="tag">{s}</li>
-                ))}
-              </ul>
-            </a>
-          ))
-        }
-      </div>
+
+      {
+        papers.length === 0 ? (
+          <p class="empty-hint">
+            论文正在准备中。想了解我在做什么，可以先看
+            <a href="/about">关于</a>页。
+          </p>
+        ) : (
+          <div class="paper-list">
+            {papers.map((p) => (
+              <article class="paper">
+                <span class="venue">
+                  {p.data.venue} · {p.data.year}
+                </span>
+                <h3 class="paper-title">{p.data.title}</h3>
+                <p class="paper-summary">{p.data.summary}</p>
+              </article>
+            ))}
+          </div>
+        )
+      }
     </section>
 
-    <!-- 最近文章 -->
+    <!-- 项目 -->
+    {
+      projects.length > 0 && (
+        <section class="section">
+          <div class="section-head">
+            <h2>项目</h2>
+            <a href="/projects">全部项目 →</a>
+          </div>
+          <div class="grid">
+            {projects.map((p) => (
+              <a class="card" href={`/projects/${p.id}`}>
+                <div class="card-top">
+                  <h3 class="card-title">{p.data.title}</h3>
+                  {p.data.year && <span class="entry-meta">{p.data.year}</span>}
+                </div>
+                <p class="card-desc">{p.data.summary}</p>
+                <ul class="stack-list">
+                  {p.data.stack.map((s) => (
+                    <li class="tag">{s}</li>
+                  ))}
+                </ul>
+              </a>
+            ))}
+          </div>
+        </section>
+      )
+    }
+
+    <!-- 笔记 -->
     <section class="section">
       <div class="section-head">
         <h2>最近写的</h2>
         <a href="/blog">全部笔记 →</a>
       </div>
-      <div class="entry-list">
-        {
-          posts.map((post) => (
-            <div class="entry">
-              <time class="entry-meta" datetime={post.data.date.toISOString()}>
-                {fmt(post.data.date)}
-              </time>
-              <div>
-                <a href={`/blog/${post.id}`}>{post.data.title}</a>
-                <p>{post.data.description}</p>
+
+      {
+        posts.length === 0 ? (
+          <p class="empty-hint">还没有发布笔记。</p>
+        ) : (
+          <div class="entry-list">
+            {posts.map((post) => (
+              <div class="entry">
+                <time class="entry-meta" datetime={post.data.date.toISOString()}>
+                  {fmt(post.data.date)}
+                </time>
+                <div>
+                  <a href={`/blog/${post.id}`}>{post.data.title}</a>
+                  <p>{post.data.description}</p>
+                </div>
               </div>
-            </div>
-          ))
-        }
-      </div>
+            ))}
+          </div>
+        )
+      }
     </section>
 
     <!-- 联系 -->
     <section class="section">
       <div class="section-head">
-        <h2>聊聊？</h2>
+        <h2>联系</h2>
       </div>
       <p class="prose muted" style="margin-bottom:1.25rem">
-        对项目、技术或者别的什么感兴趣，都欢迎直接发邮件。我通常两天内回复。
+        关于研究、代码或者任何学术上的讨论，都欢迎直接发邮件。
       </p>
       <div class="cta">
         <a class="btn btn-primary" href={`mailto:${site.email}`}>
@@ -194,6 +234,48 @@ const fmt = (d: Date) =>
 
   .meta .faint {
     margin-right: 0.35rem;
+  }
+
+  .paper-list {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .paper {
+    padding-block: 1rem;
+    border-top: 1px solid var(--border);
+  }
+
+  .paper:last-child {
+    border-bottom: 1px solid var(--border);
+  }
+
+  .venue {
+    color: var(--fg-faint);
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+  }
+
+  .paper-title {
+    margin-top: 0.3rem;
+    font-size: 1rem;
+    font-weight: 580;
+    line-height: 1.5;
+    max-width: 62ch;
+  }
+
+  .paper-summary {
+    margin-top: 0.35rem;
+    color: var(--fg-muted);
+    font-size: 0.9rem;
+    max-width: 62ch;
+  }
+
+  .empty-hint {
+    padding-block: 1.5rem;
+    border-top: 1px solid var(--border);
+    color: var(--fg-muted);
+    font-size: 0.92rem;
   }
 
   .grid {

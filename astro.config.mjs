@@ -4,7 +4,7 @@ import sitemap from '@astrojs/sitemap';
 
 // 部署前把这里改成你的真实域名（带 https://，结尾不要斜杠）
 // 这个值会用于：canonical、Open Graph、sitemap、RSS
-export const SITE_URL = 'https://example.com';
+export const SITE_URL = 'https://jiehu1996.github.io';
 
 export default defineConfig({
   site: SITE_URL,

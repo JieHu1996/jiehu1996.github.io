@@ -31,8 +31,9 @@ src/
 ├── config.ts              # 站点与个人信息，改这里
 ├── content.config.ts      # 内容集合的 schema 定义
 ├── content/
-│   ├── blog/*.md          # 文章，一个文件一篇
-│   └── projects/*.md      # 作品，一个文件一个
+│   ├── blog/*.md          # 笔记，一个文件一篇
+│   ├── projects/*.md      # 项目，一个文件一个
+│   └── papers/*.md        # 论文条目
 ├── layouts/Layout.astro   # 全站外壳：head / 页头 / 页脚 / 主题
 ├── components/Icon.astro  # 内联 SVG 图标
 ├── styles/
@@ -40,9 +41,9 @@ src/
 │   └── article.css        # Markdown 正文样式
 └── pages/
     ├── index.astro        # 首页
-    ├── about.astro        # 关于
-    ├── contact.astro      # 联系
-    ├── projects/          # 作品列表 + 详情
+    ├── about.astro        # 关于（含联系方式）
+    ├── research.astro     # 论文列表
+    ├── projects/          # 项目列表 + 详情
     ├── blog/              # 文章列表 + 详情
     ├── rss.xml.ts         # RSS 订阅
     └── 404.astro          # 404 页
@@ -66,7 +67,16 @@ tags: ['标签一', '标签二']
 字段缺失或类型不对会**直接构建失败**（schema 校验），不会静默上线一个坏页面。
 写 `draft: true` 可以暂时不发布。
 
-加作品同理，字段见 `src/content.config.ts`。
+加项目和论文同理，格式参考各自目录下的 `_template.md`（模板文件设了 `draft: true`，
+不会出现在线上；抄一份改名再把 draft 去掉即可）。所有字段定义见 `src/content.config.ts`。
+
+`src/content/` 下的三个集合：
+
+| 集合 | 目录 | 用途 |
+|---|---|---|
+| `blog` | `blog/` | 笔记 / 博客 |
+| `projects` | `projects/` | 代码项目 |
+| `papers` | `papers/` | 论文、预印本 |
 
 ## 换主题色
 
@@ -83,7 +93,15 @@ tags: ['标签一', '标签二']
 
 ## 部署
 
-### Vercel（推荐）
+### GitHub Pages（当前方案）
+
+站点已配置为部署到 `https://jiehu1996.github.io`：
+
+1. 新建仓库 `jiehu1996.github.io`（public，不要初始化 README）
+2. 仓库 Settings → Pages → Source 选 **GitHub Actions**
+3. 推送代码即可，`.github/workflows/deploy.yml` 会自动构建部署
+
+### Vercel（备选）
 
 ```bash
 npx vercel
@@ -95,12 +113,13 @@ npx vercel
 
 构建命令 `npm run build`，输出目录 `dist`。
 
-### GitHub Pages
+## 以后想换自定义域名
 
-启用 `.github/workflows/deploy.yml`，然后在仓库 Settings → Pages 选 "GitHub Actions"。
-项目页（`用户名.github.io/仓库名`）需要在 `astro.config.mjs` 里加 `base: '/仓库名'`。
+在 GitHub 仓库 Settings → Pages → Custom domain 填入域名，并在 DNS 添加
+`CNAME www → jiehu1996.github.io` 和 `A @ → 185.199.108.153`（共 4 条 A 记录）。
+同时把 `astro.config.mjs` 的 `SITE_URL` 和 `public/robots.txt` 改成新域名。
 
-## 绑定自己的域名（阿里云域名 + Vercel 为例）
+以下是以 Vercel 为例的说明，供备选参考：
 
 1. 阿里云域名控制台 → 云解析 DNS → 添加记录：
    - `A` `@` → Vercel 给的 IP（`76.76.21.21`），或按 Vercel 提示用 `A`/`ALIAS`

@@ -25,8 +25,16 @@ const years = [...byYear.keys()].sort((a, b) => b - a);
     <header class="page-head">
       <span class="eyebrow">Writing</span>
       <h1>笔记</h1>
-      <p>写得不频繁，但每篇都尽量讲清楚一件事。共 {posts.length} 篇。</p>
+      <p>
+        {posts.length > 0
+          ? `写得不频繁，但每篇都尽量讲清楚一件事。共 ${posts.length} 篇。`
+          : '写得不频繁，但每篇都尽量讲清楚一件事。'}
+      </p>
     </header>
+
+    {posts.length === 0 && (
+      <p class="empty-hint">还没有发布笔记，第一篇文章正在路上。</p>
+    )}
 
     {
       years.map((year) => (
@@ -66,6 +74,14 @@ const years = [...byYear.keys()].sort((a, b) => b - a);
 </Layout>
 
 <style>
+  .empty-hint {
+    padding-block: 1.75rem;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    color: var(--fg-muted);
+    font-size: 0.92rem;
+  }
+
   .year-block + .year-block {
     margin-top: 2.5rem;
   }
