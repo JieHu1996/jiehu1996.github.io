@@ -57,9 +57,9 @@ export const socials = [
     iconOnly: true,
   },
   {
-    icon: 'huggingface' as const,
-    label: 'Hugging Face',
-    href: 'https://huggingface.co/JieHu1996',
+    icon: 'alphaxiv' as const,
+    label: 'alphaXiv',
+    href: 'https://www.alphaxiv.org/@jie-hu-3',
     iconOnly: true,
   },
 ] as const;
