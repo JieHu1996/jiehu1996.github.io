@@ -70,7 +70,6 @@ const orgs = [...organizing].sort((a, b) => b.year - a.year);
             <li class="rev-item">
               <span class="rev-abbr">{r.abbr}</span>
               {r.full && <span class="rev-full">{r.full}</span>}
-              <span class="rev-role">{pickLang(r.role, lang)}</span>
             </li>
           ))
         }
@@ -190,11 +189,5 @@ const orgs = [...organizing].sort((a, b) => b.year - a.year);
     color: var(--fg-muted);
     font-size: 0.74rem;
     line-height: 1.4;
-  }
-
-  .rev-role {
-    margin-top: 0.15rem;
-    color: var(--fg-faint);
-    font-size: 0.74rem;
   }
 </style>

@@ -6,30 +6,24 @@ export interface ReviewVenue {
   abbr: string;
   /** 全称，可选 */
   full?: string;
-  /** 角色：审稿人 / 副主编等 */
-  role: Record<Lang, string>;
 }
 
 export const reviewing: ReviewVenue[] = [
   {
     abbr: 'RA-L',
     full: 'IEEE Robotics and Automation Letters',
-    role: { en: 'Reviewer', zh: '审稿人', de: 'Gutachter' },
   },
   {
     abbr: 'ACCV',
     full: 'Asian Conference on Computer Vision',
-    role: { en: 'Reviewer', zh: '审稿人', de: 'Gutachter' },
   },
   {
     abbr: 'ICLR',
     full: 'International Conference on Learning Representations',
-    role: { en: 'Reviewer', zh: '审稿人', de: 'Gutachter' },
   },
   {
     abbr: 'NeurIPS',
     full: 'Conference on Neural Information Processing Systems',
-    role: { en: 'Reviewer', zh: '审稿人', de: 'Gutachter' },
   },
 ];
 
