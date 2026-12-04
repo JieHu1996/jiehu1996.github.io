@@ -3,7 +3,7 @@ import type { Lang } from '../i18n/ui';
 /**
  * 一条时间线条目。
  * 第一行：机构名（加粗）+ 右侧时间
- * 第二行：角色 / 学位
+ * 第二行：角色 / 学位 · 所在地（带定位图标）
  * 第三行：补充说明（可选）
  */
 export interface TimelineEntry {
@@ -15,9 +15,24 @@ export interface TimelineEntry {
   role: Record<Lang, string>;
   /** 专业、方向等补充信息，可省略 */
   field?: Record<Lang, string>;
+  /** 所在地：城市 + 国家 */
+  location?: { city: Record<Lang, string>; country: Record<Lang, string> };
   /** 高亮当前阶段 */
   current?: boolean;
 }
+
+const CN = {
+  city: { en: 'Changsha', zh: '长沙', de: 'Changsha' },
+  country: { en: 'China', zh: '中国', de: 'China' },
+};
+const CN_HARBIN = {
+  city: { en: 'Harbin', zh: '哈尔滨', de: 'Harbin' },
+  country: { en: 'China', zh: '中国', de: 'China' },
+};
+const DE = {
+  city: { en: 'Karlsruhe', zh: '卡尔斯鲁厄', de: 'Karlsruhe' },
+  country: { en: 'Germany', zh: '德国', de: 'Deutschland' },
+};
 
 export const education: TimelineEntry[] = [
   {
@@ -29,6 +44,7 @@ export const education: TimelineEntry[] = [
       zh: 'InSAI Lab · 具身智能与无障碍技术',
       de: 'InSAI Lab · Embodied AI und Barrierefreiheit',
     },
+    location: CN,
     current: true,
   },
   {
@@ -40,6 +56,7 @@ export const education: TimelineEntry[] = [
       zh: '机电与信息技术',
       de: 'Mechatronik und Informationstechnik',
     },
+    location: DE,
   },
   {
     period: '2015 – 2019',
@@ -50,6 +67,7 @@ export const education: TimelineEntry[] = [
       zh: '机械电子工程',
       de: 'Mechatronik',
     },
+    location: CN_HARBIN,
   },
 ];
 
@@ -67,6 +85,7 @@ export const experience: TimelineEntry[] = [
       zh: '研究助理 · InSAI Lab',
       de: 'Wissenschaftliche Hilfskraft · InSAI Lab',
     },
+    location: CN,
   },
   {
     period: '2025',
@@ -76,6 +95,7 @@ export const experience: TimelineEntry[] = [
       zh: '研究助理 · MRT 实验室',
       de: 'Wissenschaftliche Hilfskraft · MRT',
     },
+    location: DE,
   },
   {
     period: '2024 – 2025',
@@ -85,6 +105,7 @@ export const experience: TimelineEntry[] = [
       zh: '研究助理 · cv:hci 实验室',
       de: 'Wissenschaftliche Hilfskraft · cv:hci',
     },
+    location: DE,
   },
   {
     period: '2016 – 2018',
@@ -99,5 +120,6 @@ export const experience: TimelineEntry[] = [
       zh: '中国大学生方程式大赛（FSC）',
       de: 'Formula Student China (FSC)',
     },
+    location: CN_HARBIN,
   },
 ];

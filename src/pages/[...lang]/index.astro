@@ -117,7 +117,15 @@ const firstPapers = papers.filter((p) => p.isFirstAuthor);
                   <span class="tl-org">{e.org}</span>
                   <span class="tl-period">{e.period}</span>
                 </div>
-                <span class="tl-role">{pickLang(e.role, lang)}</span>
+                <span class="tl-meta">
+                  <span class="tl-role">{pickLang(e.role, lang)}</span>
+                  {e.location && (
+                    <span class="tl-loc">
+                      <Icon name="pin" size={11} />
+                      {pickLang(e.location.city, lang)}, {pickLang(e.location.country, lang)}
+                    </span>
+                  )}
+                </span>
                 {pickLang(e.field, lang) && (
                   <span class="tl-field">{pickLang(e.field, lang)}</span>
                 )}
@@ -137,7 +145,15 @@ const firstPapers = papers.filter((p) => p.isFirstAuthor);
                   <span class="tl-org">{e.org}</span>
                   <span class="tl-period">{e.period}</span>
                 </div>
-                <span class="tl-role">{pickLang(e.role, lang)}</span>
+                <span class="tl-meta">
+                  <span class="tl-role">{pickLang(e.role, lang)}</span>
+                  {e.location && (
+                    <span class="tl-loc">
+                      <Icon name="pin" size={11} />
+                      {pickLang(e.location.city, lang)}, {pickLang(e.location.country, lang)}
+                    </span>
+                  )}
+                </span>
                 {pickLang(e.field, lang) && (
                   <span class="tl-field">{pickLang(e.field, lang)}</span>
                 )}
@@ -387,10 +403,42 @@ const firstPapers = papers.filter((p) => p.isFirstAuthor);
     letter-spacing: -0.02em;
   }
 
+  /* 角色 + 地点同一行 */
+  .tl-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.3rem 0.55rem;
+    margin-top: 0.05rem;
+  }
+
   .tl-role {
     color: var(--fg-muted);
     font-size: 0.85rem;
     line-height: 1.4;
+  }
+
+  .tl-loc {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.2rem;
+    color: var(--fg-faint);
+    font-size: 0.78rem;
+    line-height: 1.4;
+    white-space: nowrap;
+  }
+
+  .tl-loc svg {
+    flex: none;
+    opacity: 0.75;
+    translate: 0 0.5px;
+  }
+
+  /* 地点前加一个细分隔点 */
+  .tl-loc::before {
+    content: '·';
+    margin-right: 0.15rem;
+    color: var(--border-strong);
   }
 
   .tl-field {
