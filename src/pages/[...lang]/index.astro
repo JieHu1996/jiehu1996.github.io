@@ -134,7 +134,7 @@ const firstPapers = papers.filter((p) => p.isFirstAuthor);
                   {e.location && (
                     <span class="tl-loc">
                       <Icon name="pin" size={11} />
-                      {pickLang(e.location.city, lang)}, {pickLang(e.location.country, lang)}
+                      {pickLang(e.location, lang)}
                     </span>
                   )}
                 </span>
@@ -167,7 +167,7 @@ const firstPapers = papers.filter((p) => p.isFirstAuthor);
                   {e.location && (
                     <span class="tl-loc">
                       <Icon name="pin" size={11} />
-                      {pickLang(e.location.city, lang)}, {pickLang(e.location.country, lang)}
+                      {pickLang(e.location, lang)}
                     </span>
                   )}
                 </span>

@@ -15,26 +15,16 @@ export interface TimelineEntry {
   role: Record<Lang, string>;
   /** 专业、方向等补充信息，可省略 */
   field?: Record<Lang, string>;
-  /** 所在地：城市 + 国家 */
-  location?: { city: Record<Lang, string>; country: Record<Lang, string> };
+  /** 所在地：仅国家 */
+  location?: Record<Lang, string>;
   /** 关联实验室，用于在角色后附官网链接 */
   lab?: { name: string; href: string };
   /** 高亮当前阶段 */
   current?: boolean;
 }
 
-const CN = {
-  city: { en: 'Changsha', zh: '长沙', de: 'Changsha' },
-  country: { en: 'China', zh: '中国', de: 'China' },
-};
-const CN_HARBIN = {
-  city: { en: 'Harbin', zh: '哈尔滨', de: 'Harbin' },
-  country: { en: 'China', zh: '中国', de: 'China' },
-};
-const DE = {
-  city: { en: 'Karlsruhe', zh: '卡尔斯鲁厄', de: 'Karlsruhe' },
-  country: { en: 'Germany', zh: '德国', de: 'Deutschland' },
-};
+const CN: Record<Lang, string> = { en: 'China', zh: '中国', de: 'China' };
+const DE: Record<Lang, string> = { en: 'Germany', zh: '德国', de: 'Deutschland' };
 
 export const education: TimelineEntry[] = [
   {
@@ -82,7 +72,7 @@ export const education: TimelineEntry[] = [
       zh: '机械电子工程',
       de: 'Mechatronik',
     },
-    location: CN_HARBIN,
+    location: CN,
   },
 ];
 
@@ -154,6 +144,6 @@ export const experience: TimelineEntry[] = [
       zh: '中国大学生方程式大赛（FSC）',
       de: 'Formula Student China (FSC)',
     },
-    location: CN_HARBIN,
+    location: CN,
   },
 ];
