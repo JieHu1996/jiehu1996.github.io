@@ -36,7 +36,7 @@
 
   --measure: 100%;
   --gutter: clamp(1.15rem, 3.2vw, 2rem);
-  --page: 60rem;
+  --page: 66rem;
 
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -127,8 +127,9 @@ body {
   background: var(--bg);
   color: var(--fg);
   font-family: var(--font-sans);
-  font-size: 1rem;
-  line-height: 1.7;
+  /* 略大于 1rem，正文更易读；用 rem 保证随系统字号缩放 */
+  font-size: 1.03rem;
+  line-height: 1.72;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
   transition: background-color 0.2s var(--ease), color 0.2s var(--ease);
