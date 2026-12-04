@@ -161,7 +161,8 @@ const orgs = [...organizing].sort((a, b) => b.year - a.year);
   /* ---------- 审稿 ---------- */
   .rev-list {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
+    /* 五项等宽单行排列；窄屏自动减少列数 */
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr));
     gap: 0.55rem;
     margin: 1rem 0 0;
     padding: 0;

@@ -14,6 +14,10 @@ export const reviewing: ReviewVenue[] = [
     full: 'IEEE Robotics and Automation Letters',
   },
   {
+    abbr: 'ICRA',
+    full: 'IEEE International Conference on Robotics and Automation',
+  },
+  {
     abbr: 'ACCV',
     full: 'Asian Conference on Computer Vision',
   },
