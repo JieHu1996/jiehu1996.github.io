@@ -248,6 +248,9 @@ const firstPapers = papers.filter((p) => p.isFirstAuthor);
     color: var(--fg-muted);
     font-size: 0.92rem;
     line-height: 1.72;
+    text-align: justify;
+    text-justify: inter-word;
+    hyphens: auto;
   }
 
   .contact-row {
@@ -285,26 +288,22 @@ const firstPapers = papers.filter((p) => p.isFirstAuthor);
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     align-items: center;
-    gap: 1rem;
-    margin: 0;
+    justify-items: center;
+    gap: clamp(1.25rem, 3vw, 2.5rem);
+    /* 整体宽度收到 88%，视觉上向内集中，不与简介首尾死齐 */
+    width: 88%;
+    margin-inline: auto;
+    margin-block: 0;
     padding: 0;
     list-style: none;
   }
 
-  /* 首列贴左、末列贴右，中间列居中 —— 首尾与简介左右边界严格对齐 */
+  /* 三列居中排列，整体略向内收，避免首尾紧贴简介边界 */
   .affil-item {
     display: flex;
     align-items: center;
     justify-content: center;
     min-width: 0;
-  }
-
-  .affil-item:first-child {
-    justify-content: flex-start;
-  }
-
-  .affil-item:last-child {
-    justify-content: flex-end;
   }
 
   /* logo 自带文字，按高度统一以保证视觉平衡 */
