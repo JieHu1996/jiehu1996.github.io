@@ -1,9 +1,10 @@
 name: Deploy to GitHub Pages
 
-# 如果你想用 GitHub Pages 而不是 Vercel，启用这个 workflow：
-# 1. 在仓库 Settings → Pages → Source 选 "GitHub Actions"
-# 2. 把 astro.config.mjs 里的 site 改成 https://<用户名>.github.io
-#    如果是 <用户名>.github.io/<仓库名> 这种项目页，还要加 base: '/<仓库名>'
+# 部署到 GitHub Pages（https://jiehu1996.github.io）
+# 前置条件：
+#   1. 仓库名必须是 jiehu1996.github.io（与用户名同名，站点才能在根路径）
+#   2. 仓库 Settings → Pages → Source 选择 "GitHub Actions"
+# SITE_URL 已在 astro.config.mjs 中设置为 https://jiehu1996.github.io
 on:
   push:
     branches: [main]
@@ -32,7 +33,7 @@ jobs:
       - run: npm ci
       - run: npm run build
 
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v4
         with:
           path: dist
 
