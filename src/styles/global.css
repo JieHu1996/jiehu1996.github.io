@@ -30,8 +30,8 @@
   --radius-lg: 16px;
 
   --measure: 100%;
-  --gutter: clamp(1.25rem, 5vw, 2.5rem);
-  --page: 52rem;
+  --gutter: clamp(1.15rem, 3.2vw, 2rem);
+  --page: 60rem;
 
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
 }
