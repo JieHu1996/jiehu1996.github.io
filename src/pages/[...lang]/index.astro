@@ -78,37 +78,32 @@ const firstPapers = papers.filter((p) => p.isFirstAuthor);
       <li class="affil-item">
         <img
           class="affil-logo"
-          src="/logos/hnu-96.png"
-          srcset="/logos/hnu-96.png 1x, /logos/hnu-192.png 2x"
-          width="96"
-          height="96"
+          src="/logos/hnu.png"
+          srcset="/logos/hnu.png 1x, /logos/hnu@2x.png 2x"
           alt="Hunan University"
           loading="lazy"
           decoding="async"
         />
-        <span class="affil-name">{pickLang({ en: 'Hunan University', zh: '湖南大学', de: 'Hunan-Universität' }, lang)}</span>
-      </li>
-      <li class="affil-item">
-        <svg class="affil-logo affil-logo--kit" viewBox="0 0 299.4 295.7" aria-hidden="true">
-            <path fill="#009682" d="M67.9,108.1c-15.6,18.9-28.8,39.6-39.3,61.7l270.6,125.9L67.9,108.1z"/>
-            <path fill="#009682" d="M299.2,295.6L173,27.2c-22.2,10.2-43,23.1-62,38.4l188.3,230.1L299.2,295.6z"/>
-            <path fill="#46617F" d="M9.3,223.2c-6.1,23.7-9.2,48-9.3,72.5h299.2L9.3,223.2z"/>
-            <path fill="#46617F" d="M299.3,295.6l0.1-295.6c-0.8,0-1.5-0.1-2.2-0.1c-23.6,0-47,2.8-69.9,8.4L299.3,295.6L299.3,295.6z"/>
-          </svg>
-        <span class="affil-name">{pickLang({ en: 'Karlsruhe Institute of Technology', zh: '卡尔斯鲁厄理工学院', de: 'Karlsruher Institut für Technologie' }, lang)}</span>
       </li>
       <li class="affil-item">
         <img
           class="affil-logo"
-          src="/logos/hit-96.png"
-          srcset="/logos/hit-96.png 1x, /logos/hit-192.png 2x"
-          width="96"
-          height="96"
+          src="/logos/kit.png"
+          srcset="/logos/kit.png 1x, /logos/kit@2x.png 2x"
+          alt="Karlsruhe Institute of Technology"
+          loading="lazy"
+          decoding="async"
+        />
+      </li>
+      <li class="affil-item">
+        <img
+          class="affil-logo"
+          src="/logos/hit.png"
+          srcset="/logos/hit.png 1x, /logos/hit@2x.png 2x"
           alt="Harbin Institute of Technology"
           loading="lazy"
           decoding="async"
         />
-        <span class="affil-name">{pickLang({ en: 'Harbin Institute of Technology', zh: '哈尔滨工业大学', de: 'Polytechnische Universität Harbin' }, lang)}</span>
       </li>
     </ul>
 
@@ -126,11 +121,7 @@ const firstPapers = papers.filter((p) => p.isFirstAuthor);
                 </div>
                 <span class="tl-meta">
                   <span class="tl-role">{pickLang(e.role, lang)}</span>
-                  {e.lab && (
-                    <a class="tl-lab" href={e.lab.href} target="_blank" rel="noopener">
-                      {e.lab.name}
-                    </a>
-                  )}
+                  {e.lab && <span class="tl-lab-name">{e.lab.name}</span>}
                   {e.location && (
                     <span class="tl-loc">
                       <Icon name="pin" size={11} />
@@ -159,11 +150,7 @@ const firstPapers = papers.filter((p) => p.isFirstAuthor);
                 </div>
                 <span class="tl-meta">
                   <span class="tl-role">{pickLang(e.role, lang)}</span>
-                  {e.lab && (
-                    <a class="tl-lab" href={e.lab.href} target="_blank" rel="noopener">
-                      {e.lab.name}
-                    </a>
-                  )}
+                  {e.lab && <span class="tl-lab-name">{e.lab.name}</span>}
                   {e.location && (
                     <span class="tl-loc">
                       <Icon name="pin" size={11} />
@@ -308,33 +295,19 @@ const firstPapers = papers.filter((p) => p.isFirstAuthor);
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 0.6rem;
     min-width: 0;
   }
 
+  /* logo 自带文字，按高度统一以保证视觉平衡 */
   .affil-logo {
-    flex: none;
-    width: 2.1rem;
-    height: 2.1rem;
+    display: block;
+    height: 1.75rem;
+    width: auto;
+    max-width: 100%;
     object-fit: contain;
-    transition: filter 0.2s var(--ease);
   }
 
 
-
-  /* KIT 使用官方彩色，几何比重略小，微调尺寸 */
-  .affil-logo--kit {
-    width: 1.9rem;
-    height: 1.9rem;
-  }
-
-  .affil-name {
-    min-width: 0;
-    color: var(--fg-muted);
-    font-size: 0.8rem;
-    line-height: 1.35;
-    letter-spacing: -0.005em;
-  }
 
   /* ---------- Education | Experience 两栏 ---------- */
   .cv-cols {
@@ -415,7 +388,7 @@ const firstPapers = papers.filter((p) => p.isFirstAuthor);
     /* 11 个等宽字符宽，保证各行的起止两端对齐 */
     min-width: 11ch;
     text-align: right;
-    color: var(--time);
+    color: var(--accent);
     font-family: var(--font-mono);
     font-size: 0.7rem;
     font-variant-numeric: tabular-nums;
@@ -432,13 +405,15 @@ const firstPapers = papers.filter((p) => p.isFirstAuthor);
     margin-top: 0.05rem;
   }
 
-  /* 角色与实验室之间用细点分隔 */
-  .tl-lab {
+  /* 角色与实验室之间用细点分隔；无链接 */
+  .tl-lab-name {
     position: relative;
     padding-left: 0.75rem;
+    color: var(--fg-muted);
+    font-size: 0.82rem;
   }
 
-  .tl-lab::before {
+  .tl-lab-name::before {
     content: '';
     position: absolute;
     left: 0;
@@ -454,20 +429,6 @@ const firstPapers = papers.filter((p) => p.isFirstAuthor);
     color: var(--fg-muted);
     font-size: 0.85rem;
     line-height: 1.4;
-  }
-
-  /* 实验室官网链接 */
-  .tl-lab {
-    color: var(--fg-muted);
-    font-size: 0.82rem;
-    text-decoration: none;
-    border-bottom: 1px solid color-mix(in srgb, currentColor 35%, transparent);
-    transition: color 0.15s var(--ease), border-color 0.15s var(--ease);
-  }
-
-  .tl-lab:hover {
-    color: var(--accent);
-    border-bottom-color: currentColor;
   }
 
   .tl-loc {

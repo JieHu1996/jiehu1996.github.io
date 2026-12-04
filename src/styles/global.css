@@ -22,8 +22,6 @@
   --accent: #2d5bff;
   --accent-fg: #ffffff;
   --accent-soft: #eef2ff;
-  /* 时间轴日期：红 */
-  --time: #b42318;
   /* Spotlight 标签：比 accent 更暗的蓝 */
   --spotlight: #1e40af;
   --spotlight-soft: #eaf0ff;
@@ -56,8 +54,6 @@
   --accent: #7c96ff;
   --accent-fg: #0b0b10;
   --accent-soft: #1a1e33;
-  /* 深色下红色需提亮才可读 */
-  --time: #f0736a;
   --spotlight: #8fb0ff;
   --spotlight-soft: #16203a;
 
@@ -80,7 +76,6 @@
     --accent: #7c96ff;
     --accent-fg: #0b0b10;
     --accent-soft: #1a1e33;
-    --time: #f0736a;
     --spotlight: #8fb0ff;
     --spotlight-soft: #16203a;
 
