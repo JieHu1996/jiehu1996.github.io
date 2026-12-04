@@ -654,3 +654,17 @@ main {
   color: var(--fg-muted);
   font-size: 0.9rem;
 }
+
+/* ==========================================================================
+   院校标识：深色模式下位图校徽需要提亮
+   ========================================================================== */
+/* 仅位图校徽需要提亮；KIT 是内联 SVG，用 currentColor 自适应 */
+[data-theme='dark'] img.affil-logo {
+  filter: brightness(1.4) saturate(0.85);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) img.affil-logo {
+    filter: brightness(1.4) saturate(0.85);
+  }
+}

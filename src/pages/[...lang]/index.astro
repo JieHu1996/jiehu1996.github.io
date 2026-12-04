@@ -64,6 +64,47 @@ const firstPapers = papers.filter((p) => p.isFirstAuthor);
       </div>
     </section>
 
+    <!-- ============ 院校标识 ============ -->
+    <ul class="affils" aria-label="Affiliations">
+      <li class="affil-item">
+        <img
+          class="affil-logo"
+          src="/logos/hnu-96.png"
+          srcset="/logos/hnu-96.png 1x, /logos/hnu-192.png 2x"
+          width="96"
+          height="96"
+          alt="Hunan University"
+          loading="lazy"
+          decoding="async"
+        />
+        <span class="affil-name">Hunan University</span>
+      </li>
+      <li class="affil-item">
+        <svg class="affil-logo affil-logo--kit" viewBox="0 0 299.4 295.7" aria-hidden="true">
+          <g fill="currentColor">
+            <path d="M67.9,108.1c-15.6,18.9-28.8,39.6-39.3,61.7l270.6,125.9L67.9,108.1z"/>
+            <path d="M299.2,295.6L173,27.2c-22.2,10.2-43,23.1-62,38.4l188.3,230.1L299.2,295.6z"/>
+            <path d="M9.3,223.2c-6.1,23.7-9.2,48-9.3,72.5h299.2L9.3,223.2z"/>
+            <path d="M299.3,295.6l0.1-295.6c-0.8,0-1.5-0.1-2.2-0.1c-23.6,0-47,2.8-69.9,8.4L299.3,295.6L299.3,295.6z"/>
+          </g>
+        </svg>
+        <span class="affil-name">Karlsruhe Institute of Technology</span>
+      </li>
+      <li class="affil-item">
+        <img
+          class="affil-logo"
+          src="/logos/hit-96.png"
+          srcset="/logos/hit-96.png 1x, /logos/hit-192.png 2x"
+          width="96"
+          height="96"
+          alt="Harbin Institute of Technology"
+          loading="lazy"
+          decoding="async"
+        />
+        <span class="affil-name">Harbin Institute of Technology</span>
+      </li>
+    </ul>
+
     <!-- ============ Education | Experience ============ -->
     <div class="cv-cols">
       <section class="cv-col" id="education">
@@ -215,6 +256,51 @@ const firstPapers = papers.filter((p) => p.isFirstAuthor);
     border-color: color-mix(in srgb, var(--accent) 45%, var(--border));
     background: var(--accent-soft);
     translate: 0 -1px;
+  }
+
+  /* ---------- 院校标识 ---------- */
+  .affils {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1.25rem clamp(1rem, 3vw, 2.25rem);
+    margin: clamp(1.5rem, 3.5vw, 2.25rem) 0 0;
+    padding: 0 0 clamp(1.25rem, 3vw, 1.75rem);
+    list-style: none;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .affil-item {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    min-width: 0;
+  }
+
+  .affil-logo {
+    flex: none;
+    width: 1.6rem;
+    height: 1.6rem;
+    object-fit: contain;
+    /* 深色模式下位图校徽偏暗，轻微提亮以保持可见 */
+    transition: filter 0.2s var(--ease);
+  }
+
+
+
+  /* KIT 的几何标志视觉重量不同，单独微调 */
+  .affil-logo--kit {
+    width: 1.35rem;
+    height: 1.35rem;
+    color: var(--fg-muted);
+    margin-inline: 0.12rem;
+  }
+
+  .affil-name {
+    color: var(--fg-muted);
+    font-size: 0.82rem;
+    letter-spacing: -0.005em;
+    white-space: nowrap;
   }
 
   /* ---------- Education | Experience 两栏 ---------- */
