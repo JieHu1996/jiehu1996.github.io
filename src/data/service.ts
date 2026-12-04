@@ -64,7 +64,7 @@ export const organizing: OrganizingRole[] = [
   {
     year: 2025,
     role: { en: 'Co-Organizer', zh: '联合组织者', de: 'Mitorganisator' },
-    event: '1st Workshop on iCARE',
+    event: 'Intelligent Cobodied Assistance and Robotic Empowerment (iCARE) Workshop',
     venue: '@ CoRL 2025',
     href: 'https://insailab.org/icare/',
   },
