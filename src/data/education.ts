@@ -7,8 +7,8 @@ import type { Lang } from '../i18n/ui';
  * 第三行：补充说明（可选）
  */
 export interface TimelineEntry {
-  /** 起止时间，如 'Since 2026'、'2021 – 2024' */
-  period: string;
+  /** 起止时间，按语言区分（'Since 2026' / '2026 至今'） */
+  period: Record<Lang, string>;
   /** 机构名（加粗显示），按语言区分 */
   org: Record<Lang, string>;
   /** 学位 / 职位 / 角色 */
@@ -28,7 +28,7 @@ const DE: Record<Lang, string> = { en: 'Germany', zh: '德国', de: 'Deutschland
 
 export const education: TimelineEntry[] = [
   {
-    period: 'Since 2026',
+    period: { en: 'Since 2026', zh: '2026 至今', de: 'Seit 2026' },
     org: {
       en: 'Hunan University',
       zh: '湖南大学',
@@ -45,7 +45,7 @@ export const education: TimelineEntry[] = [
     current: true,
   },
   {
-    period: '2021 – 2024',
+    period: { en: '2021 – 2024', zh: '2021 – 2024', de: '2021 – 2024' },
     org: {
       en: 'Karlsruhe Institute of Technology',
       zh: '卡尔斯鲁厄理工学院',
@@ -60,7 +60,7 @@ export const education: TimelineEntry[] = [
     location: DE,
   },
   {
-    period: '2015 – 2019',
+    period: { en: '2015 – 2019', zh: '2015 – 2019', de: '2015 – 2019' },
     org: {
       en: 'Harbin Institute of Technology',
       zh: '哈尔滨工业大学',
@@ -83,7 +83,7 @@ export const education: TimelineEntry[] = [
  */
 export const experience: TimelineEntry[] = [
   {
-    period: '2025 – 2026',
+    period: { en: '2025 – 2026', zh: '2025 – 2026', de: '2025 – 2026' },
     org: {
       en: 'Hunan University',
       zh: '湖南大学',
@@ -98,7 +98,7 @@ export const experience: TimelineEntry[] = [
     location: CN,
   },
   {
-    period: '2025',
+    period: { en: '2025 – 2025', zh: '2025 – 2025', de: '2025 – 2025' },
     org: {
       en: 'Karlsruhe Institute of Technology',
       zh: '卡尔斯鲁厄理工学院',
@@ -113,7 +113,7 @@ export const experience: TimelineEntry[] = [
     location: DE,
   },
   {
-    period: '2024 – 2025',
+    period: { en: '2024 – 2025', zh: '2024 – 2025', de: '2024 – 2025' },
     org: {
       en: 'Karlsruhe Institute of Technology',
       zh: '卡尔斯鲁厄理工学院',
@@ -128,7 +128,7 @@ export const experience: TimelineEntry[] = [
     location: DE,
   },
   {
-    period: '2016 – 2018',
+    period: { en: '2016 – 2018', zh: '2016 – 2018', de: '2016 – 2018' },
     org: {
       en: 'Harbin Institute of Technology',
       zh: '哈尔滨工业大学',

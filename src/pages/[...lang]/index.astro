@@ -122,7 +122,7 @@ const firstPapers = papers.filter((p) => p.isFirstAuthor);
               <li class:list={['tl-item', { current: e.current }]}>
                                 <div class="tl-head">
                   <span class="tl-org">{pickLang(e.org, lang)}</span>
-                  <span class="tl-period">{e.period}</span>
+                  <span class="tl-period">{pickLang(e.period, lang)}</span>
                 </div>
                 <span class="tl-meta">
                   <span class="tl-role">{pickLang(e.role, lang)}</span>
@@ -155,7 +155,7 @@ const firstPapers = papers.filter((p) => p.isFirstAuthor);
               <li class:list={['tl-item', { current: e.current }]}>
                                 <div class="tl-head">
                   <span class="tl-org">{pickLang(e.org, lang)}</span>
-                  <span class="tl-period">{e.period}</span>
+                  <span class="tl-period">{pickLang(e.period, lang)}</span>
                 </div>
                 <span class="tl-meta">
                   <span class="tl-role">{pickLang(e.role, lang)}</span>
@@ -393,11 +393,11 @@ const firstPapers = papers.filter((p) => p.isFirstAuthor);
     padding-bottom: 0;
   }
 
-  /* 第一行：机构名 + 右对齐时间 */
+  /* 第一行：机构名 + 固定宽度的时间列（左右两端都对齐） */
   .tl-head {
-    display: flex;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
     align-items: baseline;
-    justify-content: space-between;
     gap: 0.75rem;
   }
 
@@ -411,7 +411,10 @@ const firstPapers = papers.filter((p) => p.isFirstAuthor);
   }
 
   .tl-period {
-    flex: 0 1 auto;
+    justify-self: end;
+    /* 11 个等宽字符宽，保证各行的起止两端对齐 */
+    min-width: 11ch;
+    text-align: right;
     color: var(--time);
     font-family: var(--font-mono);
     font-size: 0.7rem;
