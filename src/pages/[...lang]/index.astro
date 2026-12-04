@@ -514,14 +514,16 @@ const firstPapers = papers.filter((p) => p.isFirstAuthor);
     .hero-photo {
       width: clamp(5.5rem, 24vw, 7.5rem);
     }
-    /* 窄屏三列可能挤，改为竖排 */
+    /* 窄屏仍保持三列并排，只在高度上压缩 logo */
     .affils {
-      grid-template-columns: 1fr;
-      gap: 0.7rem;
-      justify-items: start;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.4rem;
     }
-    .affil-item {
-      justify-content: flex-start;
+    .affil-logo {
+      height: 2rem;
+    }
+    .affil-logo--square {
+      height: 2.6rem;
     }
   }
 </style>

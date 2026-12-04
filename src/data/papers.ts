@@ -136,14 +136,4 @@ export const papers: Paper[] = [
     isFirstAuthor: false,
     arxiv: 'https://arxiv.org/abs/2409.13912',
   },
-  {
-    id: 'biharmonic',
-    title: 'Learning-Based Biharmonic Augmentation for Point Cloud Classification',
-    authors: ['Jiacheng Wei', 'Guosheng Lin', 'Henghui Ding', 'Jie Hu', 'Kim-Hui Yap'],
-    venue: 'arXiv',
-    year: 2023,
-    status: 'preprint',
-    isFirstAuthor: false,
-    arxiv: 'https://arxiv.org/abs/2311.06070',
-  },
 ];
