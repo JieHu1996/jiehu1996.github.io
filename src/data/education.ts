@@ -17,6 +17,8 @@ export interface TimelineEntry {
   field?: Record<Lang, string>;
   /** 所在地：城市 + 国家 */
   location?: { city: Record<Lang, string>; country: Record<Lang, string> };
+  /** 关联实验室，用于在角色后附官网链接 */
+  lab?: { name: string; href: string };
   /** 高亮当前阶段 */
   current?: boolean;
 }
@@ -44,10 +46,11 @@ export const education: TimelineEntry[] = [
     },
     role: { en: 'Ph.D. Student', zh: '博士在读', de: 'Doktorand' },
     field: {
-      en: 'InSAI Lab · Embodied AI and Accessibility',
-      zh: 'InSAI Lab · 具身智能与无障碍技术',
-      de: 'InSAI Lab · Embodied AI und Barrierefreiheit',
+      en: 'Embodied AI and Accessibility',
+      zh: '具身智能与无障碍技术',
+      de: 'Embodied AI und Barrierefreiheit',
     },
+    lab: { name: 'InSAI Lab', href: 'https://insailab.org/' },
     location: CN,
     current: true,
   },
@@ -97,10 +100,11 @@ export const experience: TimelineEntry[] = [
       de: 'Hunan-Universität',
     },
     role: {
-      en: 'Research Assistant · InSAI Lab',
-      zh: '研究助理 · InSAI Lab',
-      de: 'Wissenschaftliche Hilfskraft · InSAI Lab',
+      en: 'Research Assistant',
+      zh: '研究助理',
+      de: 'Wissenschaftliche Hilfskraft',
     },
+    lab: { name: 'InSAI Lab', href: 'https://insailab.org/' },
     location: CN,
   },
   {
@@ -111,10 +115,11 @@ export const experience: TimelineEntry[] = [
       de: 'Karlsruher Institut für Technologie',
     },
     role: {
-      en: 'Research Assistant · MRT Lab',
-      zh: '研究助理 · MRT 实验室',
-      de: 'Wissenschaftliche Hilfskraft · MRT',
+      en: 'Research Assistant',
+      zh: '研究助理',
+      de: 'Wissenschaftliche Hilfskraft',
     },
+    lab: { name: 'MRT', href: 'https://www.mrt.kit.edu/english/index.php' },
     location: DE,
   },
   {
@@ -125,10 +130,11 @@ export const experience: TimelineEntry[] = [
       de: 'Karlsruher Institut für Technologie',
     },
     role: {
-      en: 'Research Assistant · cv:hci Lab',
-      zh: '研究助理 · cv:hci 实验室',
-      de: 'Wissenschaftliche Hilfskraft · cv:hci',
+      en: 'Research Assistant',
+      zh: '研究助理',
+      de: 'Wissenschaftliche Hilfskraft',
     },
+    lab: { name: 'cv:hci', href: 'https://cvhci.iar.kit.edu/' },
     location: DE,
   },
   {

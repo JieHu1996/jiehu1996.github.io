@@ -4,6 +4,7 @@ import Icon from '../../components/Icon.astro';
 import PaperCard from '../../components/PaperCard.astro';
 import News from '../../components/News.astro';
 import { content, site, socials } from '../../config';
+import { labs } from '../../data/labs';
 import { papers } from '../../data/papers';
 import { education, experience } from '../../data/education';
 import { type Lang } from '../../i18n/ui';
@@ -60,7 +61,15 @@ const firstPapers = papers.filter((p) => p.isFirstAuthor);
 
       <div class="hero-text">
         <h1>{site.name}</h1>
-        <p class="bio">{t('hero.bio')}</p>
+        <p class="bio">
+          {t('hero.bio.1')}<a href={labs.insai.href} target="_blank" rel="noopener">{labs.insai.name}</a
+          >{t('hero.bio.2')}<a href={labs.cvhci.href} target="_blank" rel="noopener"
+            >{labs.cvhci.name}</a
+          >{t('hero.bio.3')}<a href={labs.mrt.href} target="_blank" rel="noopener">{labs.mrt.name}</a
+          >{t('hero.bio.4')}<a href={labs.insai.href} target="_blank" rel="noopener"
+            >{labs.insai.name}</a
+          >{t('hero.bio.5')}
+        </p>
       </div>
     </section>
 
@@ -117,6 +126,11 @@ const firstPapers = papers.filter((p) => p.isFirstAuthor);
                 </div>
                 <span class="tl-meta">
                   <span class="tl-role">{pickLang(e.role, lang)}</span>
+                  {e.lab && (
+                    <a class="tl-lab" href={e.lab.href} target="_blank" rel="noopener">
+                      {e.lab.name}
+                    </a>
+                  )}
                   {e.location && (
                     <span class="tl-loc">
                       <Icon name="pin" size={11} />
@@ -145,6 +159,11 @@ const firstPapers = papers.filter((p) => p.isFirstAuthor);
                 </div>
                 <span class="tl-meta">
                   <span class="tl-role">{pickLang(e.role, lang)}</span>
+                  {e.lab && (
+                    <a class="tl-lab" href={e.lab.href} target="_blank" rel="noopener">
+                      {e.lab.name}
+                    </a>
+                  )}
                   {e.location && (
                     <span class="tl-loc">
                       <Icon name="pin" size={11} />
@@ -410,10 +429,42 @@ const firstPapers = papers.filter((p) => p.isFirstAuthor);
     margin-top: 0.05rem;
   }
 
+  /* 角色与实验室之间用细点分隔 */
+  .tl-lab {
+    position: relative;
+    padding-left: 0.75rem;
+  }
+
+  .tl-lab::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 50%;
+    width: 2px;
+    height: 2px;
+    border-radius: 50%;
+    background: var(--border-strong);
+    transform: translateY(-50%);
+  }
+
   .tl-role {
     color: var(--fg-muted);
     font-size: 0.85rem;
     line-height: 1.4;
+  }
+
+  /* 实验室官网链接 */
+  .tl-lab {
+    color: var(--fg-muted);
+    font-size: 0.82rem;
+    text-decoration: none;
+    border-bottom: 1px solid color-mix(in srgb, currentColor 35%, transparent);
+    transition: color 0.15s var(--ease), border-color 0.15s var(--ease);
+  }
+
+  .tl-lab:hover {
+    color: var(--accent);
+    border-bottom-color: currentColor;
   }
 
   .tl-loc {

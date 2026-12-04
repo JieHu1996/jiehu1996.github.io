@@ -39,8 +39,15 @@ export const ui = {
     'site.lang': 'Change language',
     'site.rss': 'RSS',
 
-    'hero.bio':
-      'I am a PhD student at InSAI Lab, Hunan University. I received my B.Eng. from the Harbin Institute of Technology in 2019 and my M.Sc. from the Karlsruhe Institute of Technology in 2024. Before my PhD, I was a research assistant at KIT\'s CV:HCI and MRT labs and at InSAI Lab. My research interests include semantic segmentation, vision-language navigation, and multimodal large language models.',
+    'hero.bio.1':
+      'I am a PhD student at ',
+    'hero.bio.2':
+      ', Hunan University. I received my B.Eng. from the Harbin Institute of Technology in 2019 and my M.Sc. from the Karlsruhe Institute of Technology in 2024. Before my PhD, I was a research assistant at KIT\'s ',
+    'hero.bio.3': ' and ',
+    'hero.bio.4':
+      ' labs and at ',
+    'hero.bio.5':
+      '. My research interests include semantic segmentation, vision-language navigation, and multimodal large language models.',
     'hero.links': 'Links',
 
     'papers.title': 'Publications',
@@ -118,8 +125,13 @@ export const ui = {
     'site.lang': '切换语言',
     'site.rss': 'RSS',
 
-    'hero.bio':
-      '湖南大学 InSAI Lab 博士在读。2019 年于哈尔滨工业大学获学士学位，2024 年于卡尔斯鲁厄理工学院获硕士学位。读博前曾在 KIT 的 CV:HCI、MRT 实验室及 InSAI Lab 担任研究助理。研究兴趣包括语义分割、视觉-语言导航与多模态大语言模型。',
+    'hero.bio.1': '湖南大学 ',
+    'hero.bio.2':
+      ' 博士在读。2019 年于哈尔滨工业大学获学士学位，2024 年于卡尔斯鲁厄理工学院获硕士学位。读博前曾在 KIT 的 ',
+    'hero.bio.3': '、',
+    'hero.bio.4': ' 实验室及 ',
+    'hero.bio.5':
+      ' 担任研究助理。研究兴趣包括语义分割、视觉-语言导航与多模态大语言模型。',
     'hero.links': '联系方式',
 
     'papers.title': '论文发表',
@@ -197,8 +209,13 @@ export const ui = {
     'site.lang': 'Sprache ändern',
     'site.rss': 'RSS',
 
-    'hero.bio':
-      'Promovend am InSAI Lab der Hunan University. 2019 schloss ich mein B.Eng. am Harbin Institute of Technology ab, 2024 mein M.Sc. am Karlsruhe Institute of Technology. Zuvor war ich wissenschaftliche Hilfskraft am CV:HCI und MRT des KIT sowie am InSAI Lab. Meine Schwerpunkte sind semantische Segmentierung, Vision-Language Navigation und multimodale große Sprachmodelle.',
+    'hero.bio.1': 'Promovend am ',
+    'hero.bio.2':
+      ' der Hunan University. 2019 schloss ich mein B.Eng. am Harbin Institute of Technology ab, 2024 mein M.Sc. am Karlsruhe Institute of Technology. Zuvor war ich wissenschaftliche Hilfskraft am ',
+    'hero.bio.3': ' und ',
+    'hero.bio.4': ' des KIT sowie am ',
+    'hero.bio.5':
+      '. Meine Schwerpunkte sind semantische Segmentierung, Vision-Language Navigation und multimodale große Sprachmodelle.',
     'hero.links': 'Links',
 
     'papers.title': 'Publikationen',
