@@ -67,7 +67,7 @@ export const ui = {
     'acad.organizing': 'Organizing',
     'acad.organizing.desc': 'Workshops and conferences I help organize.',
 
-    'news.title': 'News',
+    'news.title': 'Spotlights',
     'news.subtitle': 'Recent updates.',
 
     'edu.education': 'Education',
@@ -140,7 +140,7 @@ export const ui = {
     'acad.organizing': '组织工作',
     'acad.organizing.desc': '参与组织的 workshop 与会议。',
 
-    'news.title': '近况',
+    'news.title': '亮点',
     'news.subtitle': '最近更新。',
 
     'edu.education': '教育',
@@ -213,7 +213,7 @@ export const ui = {
     'acad.organizing': 'Organisation',
     'acad.organizing.desc': 'Workshops und Konferenzen, die ich mitorganisiere.',
 
-    'news.title': 'Neuigkeiten',
+    'news.title': 'Spotlights',
     'news.subtitle': 'Aktuelle Meldungen.',
 
     'edu.education': 'Ausbildung',

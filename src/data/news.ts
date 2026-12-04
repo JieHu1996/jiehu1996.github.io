@@ -49,9 +49,9 @@ export const news: NewsItem[] = [
   {
     date: '2026-05',
     text: {
-      en: ' has been accepted to ICML 2026.',
-      zh: ' 已被 ICML 2026 接收。',
-      de: ' wurde bei ICML 2026 angenommen.',
+      en: ' has been accepted to ICML 2026 as a Spotlight paper.',
+      zh: ' 被 ICML 2026 接收，并获评 Spotlight 论文。',
+      de: ' wurde als Spotlight-Beitrag bei der ICML 2026 angenommen.',
     },
     primaryLink: {
       label: 'Position: Assistive Agents Need Accessibility Alignment',
