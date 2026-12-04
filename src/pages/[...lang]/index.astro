@@ -25,14 +25,14 @@ const firstPapers = papers.filter((p) => p.isFirstAuthor);
 
 <Layout title={site.name} description={c.description} lang={lang} appendName={false}>
   <div class="wrap">
-    <!-- ============ Hero：照片在左，介绍在右 ============ -->
+    <!-- ============ Hero：左侧头像+联系方式，右侧简介+院校 ============ -->
     <section class="hero">
       <div class="hero-left">
         <div class="hero-photo">
           <img
             src="/portrait.jpg"
             srcset="/portrait.jpg 640w, /portrait@2x.jpg 1280w"
-            sizes="(max-width: 720px) 38vw, 190px"
+            sizes="(max-width: 720px) 45vw, 240px"
             width="640"
             height="640"
             alt={`Portrait of ${site.name}`}
@@ -70,42 +70,41 @@ const firstPapers = papers.filter((p) => p.isFirstAuthor);
             >{labs.insai.name}</a
           >{t('hero.bio.5')}
         </p>
+
+        <ul class="affils" aria-label="Affiliations">
+          <li class="affil-item">
+            <img
+              class="affil-logo"
+              src="/logos/hnu.png"
+              srcset="/logos/hnu.png 1x, /logos/hnu@2x.png 2x"
+              alt="Hunan University"
+              loading="lazy"
+              decoding="async"
+            />
+          </li>
+          <li class="affil-item">
+            <img
+              class="affil-logo"
+              src="/logos/kit.png"
+              srcset="/logos/kit.png 1x, /logos/kit@2x.png 2x"
+              alt="Karlsruhe Institute of Technology"
+              loading="lazy"
+              decoding="async"
+            />
+          </li>
+          <li class="affil-item">
+            <img
+              class="affil-logo affil-logo--square"
+              src="/logos/hit.png"
+              srcset="/logos/hit.png 1x, /logos/hit@2x.png 2x"
+              alt="Harbin Institute of Technology"
+              loading="lazy"
+              decoding="async"
+            />
+          </li>
+        </ul>
       </div>
     </section>
-
-    <!-- ============ 院校标识 ============ -->
-    <ul class="affils" aria-label="Affiliations">
-      <li class="affil-item">
-        <img
-          class="affil-logo"
-          src="/logos/hnu.png"
-          srcset="/logos/hnu.png 1x, /logos/hnu@2x.png 2x"
-          alt="Hunan University"
-          loading="lazy"
-          decoding="async"
-        />
-      </li>
-      <li class="affil-item">
-        <img
-          class="affil-logo"
-          src="/logos/kit.png"
-          srcset="/logos/kit.png 1x, /logos/kit@2x.png 2x"
-          alt="Karlsruhe Institute of Technology"
-          loading="lazy"
-          decoding="async"
-        />
-      </li>
-      <li class="affil-item">
-        <img
-          class="affil-logo affil-logo--square"
-          src="/logos/hit.png"
-          srcset="/logos/hit.png 1x, /logos/hit@2x.png 2x"
-          alt="Harbin Institute of Technology"
-          loading="lazy"
-          decoding="async"
-        />
-      </li>
-    </ul>
 
     <!-- ============ Education | Experience ============ -->
     <div class="cv-cols">
@@ -204,22 +203,25 @@ const firstPapers = papers.filter((p) => p.isFirstAuthor);
     padding-block: clamp(0.75rem, 2.5vw, 1.75rem) 0;
   }
 
-  /* 左列：照片在上，图标在下，整体与右侧文字垂直居中 */
+  /* 左列：头像在上、联系方式在下，整体与右列等高 */
   .hero-left {
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 0.85rem;
+    justify-content: center;
+    gap: 1.1rem;
     flex: none;
+    align-self: stretch;
   }
 
   .hero-photo {
-    width: clamp(6.5rem, 15vw, 10.5rem);
+    width: clamp(7.5rem, 16vw, 11.8rem);
     aspect-ratio: 1;
     border-radius: 50%;
     overflow: hidden;
     border: 1px solid var(--border);
     box-shadow: var(--shadow-md);
+    flex: none;
   }
 
   .hero-photo img {
@@ -278,24 +280,27 @@ const firstPapers = papers.filter((p) => p.isFirstAuthor);
     translate: 0 -1px;
   }
 
-  /* ---------- 院校标识 ---------- */
-  /* 三列等宽分布，整体居中 */
+  /* ---------- 院校标识（位于个人简介下方） ---------- */
   .affils {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     align-items: center;
     gap: 1rem;
-    margin: clamp(1.5rem, 3.5vw, 2.25rem) 0 0;
-    padding: 0 0 clamp(1.25rem, 3vw, 1.75rem);
+    margin: 0;
+    padding: 0;
     list-style: none;
-    border-bottom: 1px solid var(--border);
   }
 
   .affil-item {
     display: flex;
     align-items: center;
-    justify-content: center;
+    justify-content: flex-start;
     min-width: 0;
+  }
+
+  /* 三列左对齐，与简介文字左边界一致 */
+  .affil-item:first-child {
+    justify-content: flex-start;
   }
 
   /* logo 自带文字，按高度统一以保证视觉平衡 */
