@@ -84,6 +84,12 @@ export const ui = {
 
     'blog.title': 'Blog',
     'blog.desc': 'Not frequent, but each piece tries to explain one thing well.',
+    'blog.intro':
+      'Notes on deep learning, computer vision, large language models, and papers I am reading — mostly what I understood, and what I am still confused about.',
+    'blog.series': 'Series',
+    'blog.standalone': 'Standalone notes',
+    'blog.seriesNav': 'In this series',
+    'blog.readOverview': 'Read the overview',
     'blog.count': 'posts',
     'blog.empty': 'Nothing published yet — the first piece is on its way.',
     'blog.subscribe': 'Subscribe via RSS',
@@ -157,6 +163,12 @@ export const ui = {
 
     'blog.title': '博客',
     'blog.desc': '写得不频繁，但每篇都尽量讲清楚一件事。',
+    'blog.intro':
+      '这里放一些深度学习和计算机视觉的学习笔记，以及大语言模型和相关前沿论文的阅读报告与个人思考。写下来的多半是已经想明白的部分，也保留没想通的地方。',
+    'blog.series': '系列笔记',
+    'blog.standalone': '独立笔记',
+    'blog.seriesNav': '本系列',
+    'blog.readOverview': '读系列总览',
     'blog.count': '篇',
     'blog.empty': '还没有发布笔记，第一篇文章正在路上。',
     'blog.subscribe': '订阅 RSS',
@@ -230,6 +242,12 @@ export const ui = {
 
     'blog.title': 'Blog',
     'blog.desc': 'Nicht häufig, aber jeder Beitrag erklärt eine Sache.',
+    'blog.intro':
+      'Notizen zu Deep Learning, Computer Vision, großen Sprachmodellen und aktuellen Papern — vor allem das, was ich verstanden habe, und das, was noch offen ist.',
+    'blog.series': 'Serien',
+    'blog.standalone': 'Einzelne Notizen',
+    'blog.seriesNav': 'In dieser Serie',
+    'blog.readOverview': 'Zur Übersicht',
     'blog.count': 'Beiträge',
     'blog.empty': 'Noch nichts veröffentlicht.',
     'blog.subscribe': 'Per RSS abonnieren',

@@ -57,6 +57,12 @@ export const socials = [
     iconOnly: true,
   },
   {
+    icon: 'orcid' as const,
+    label: 'ORCID',
+    href: 'https://orcid.org/0009-0002-8917-4703',
+    iconOnly: true,
+  },
+  {
     icon: 'alphaxiv' as const,
     label: 'alphaXiv',
     href: 'https://www.alphaxiv.org/@jie-hu-3',

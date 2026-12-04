@@ -9,8 +9,8 @@ import type { Lang } from '../i18n/ui';
 export interface TimelineEntry {
   /** 起止时间，如 'Since 2026'、'2021 – 2024' */
   period: string;
-  /** 机构名（加粗显示） */
-  org: string;
+  /** 机构名（加粗显示），按语言区分 */
+  org: Record<Lang, string>;
   /** 学位 / 职位 / 角色 */
   role: Record<Lang, string>;
   /** 专业、方向等补充信息，可省略 */
@@ -37,7 +37,11 @@ const DE = {
 export const education: TimelineEntry[] = [
   {
     period: 'Since 2026',
-    org: 'Hunan University',
+    org: {
+      en: 'Hunan University',
+      zh: '湖南大学',
+      de: 'Hunan-Universität',
+    },
     role: { en: 'Ph.D. Student', zh: '博士在读', de: 'Doktorand' },
     field: {
       en: 'InSAI Lab · Embodied AI and Accessibility',
@@ -49,7 +53,11 @@ export const education: TimelineEntry[] = [
   },
   {
     period: '2021 – 2024',
-    org: 'Karlsruhe Institute of Technology',
+    org: {
+      en: 'Karlsruhe Institute of Technology',
+      zh: '卡尔斯鲁厄理工学院',
+      de: 'Karlsruher Institut für Technologie',
+    },
     role: { en: 'M.Sc.', zh: '硕士', de: 'M.Sc.' },
     field: {
       en: 'Mechatronics and Information Technology',
@@ -60,7 +68,11 @@ export const education: TimelineEntry[] = [
   },
   {
     period: '2015 – 2019',
-    org: 'Harbin Institute of Technology',
+    org: {
+      en: 'Harbin Institute of Technology',
+      zh: '哈尔滨工业大学',
+      de: 'Polytechnische Universität Harbin',
+    },
     role: { en: 'B.Eng.', zh: '本科', de: 'B.Eng.' },
     field: {
       en: 'Mechatronics Engineering',
@@ -79,7 +91,11 @@ export const education: TimelineEntry[] = [
 export const experience: TimelineEntry[] = [
   {
     period: '2025 – 2026',
-    org: 'Hunan University',
+    org: {
+      en: 'Hunan University',
+      zh: '湖南大学',
+      de: 'Hunan-Universität',
+    },
     role: {
       en: 'Research Assistant · InSAI Lab',
       zh: '研究助理 · InSAI Lab',
@@ -89,7 +105,11 @@ export const experience: TimelineEntry[] = [
   },
   {
     period: '2025',
-    org: 'Karlsruhe Institute of Technology',
+    org: {
+      en: 'Karlsruhe Institute of Technology',
+      zh: '卡尔斯鲁厄理工学院',
+      de: 'Karlsruher Institut für Technologie',
+    },
     role: {
       en: 'Research Assistant · MRT Lab',
       zh: '研究助理 · MRT 实验室',
@@ -99,7 +119,11 @@ export const experience: TimelineEntry[] = [
   },
   {
     period: '2024 – 2025',
-    org: 'Karlsruhe Institute of Technology',
+    org: {
+      en: 'Karlsruhe Institute of Technology',
+      zh: '卡尔斯鲁厄理工学院',
+      de: 'Karlsruher Institut für Technologie',
+    },
     role: {
       en: 'Research Assistant · cv:hci Lab',
       zh: '研究助理 · cv:hci 实验室',
@@ -109,7 +133,11 @@ export const experience: TimelineEntry[] = [
   },
   {
     period: '2016 – 2018',
-    org: 'Harbin Institute of Technology',
+    org: {
+      en: 'Harbin Institute of Technology',
+      zh: '哈尔滨工业大学',
+      de: 'Polytechnische Universität Harbin',
+    },
     role: {
       en: 'HIT Racing Team (HRT)',
       zh: 'HIT Racing Team (HRT)',

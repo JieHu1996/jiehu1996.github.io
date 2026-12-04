@@ -670,13 +670,13 @@ main {
 /* ==========================================================================
    院校标识：深色模式下位图校徽需要提亮
    ========================================================================== */
-/* 仅位图校徽需要提亮；KIT 是内联 SVG，用 currentColor 自适应 */
+/* 深色下位图校徽（深色线条）需要提亮才可见；彩色 SVG 保持原色 */
 [data-theme='dark'] img.affil-logo {
-  filter: brightness(1.4) saturate(0.85);
+  filter: brightness(1.45) saturate(1.05);
 }
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme='light']) img.affil-logo {
-    filter: brightness(1.4) saturate(0.85);
+    filter: brightness(1.45) saturate(1.05);
   }
 }

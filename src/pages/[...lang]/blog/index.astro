@@ -3,9 +3,8 @@ import Layout from '../../../layouts/Layout.astro';
 import Icon from '../../../components/Icon.astro';
 import { getCollection } from 'astro:content';
 import { type Lang } from '../../../i18n/ui';
-import { localizePath, useTranslations } from '../../../i18n/utils';
+import { blogSlug, localizePath, useTranslations } from '../../../i18n/utils';
 
-// 英文是默认语言，部署在根路径；其余语言在 /<lang> 下
 export function getStaticPaths() {
   return [
     { params: { lang: undefined } },
@@ -17,70 +16,102 @@ export function getStaticPaths() {
 const lang: Lang = (Astro.params.lang as Lang) ?? 'en';
 const t = useTranslations(lang);
 
-const posts = (await getCollection('blog', ({ data }) => !data.draft && data.lang === lang)).sort(
+const all = (await getCollection('blog', ({ data }) => !data.draft && data.lang === lang)).sort(
   (a, b) => b.data.date.valueOf() - a.data.date.valueOf(),
 );
 
+// 系列概览：id 等于 "<lang>/<series>"
+const isOverview = (post: (typeof all)[number]) =>
+  post.data.series && blogSlug(post.id, lang) === post.data.series;
+
+// 按系列分组
+const seriesMap = new Map<
+  string,
+  { title: string; desc: string; posts: (typeof all)[number][] }
+>();
+for (const post of all) {
+  const s = post.data.series;
+  if (!s) continue;
+  if (!seriesMap.has(s)) {
+    const ov = all.find((p) => isOverview(p) && p.data.series === s);
+    seriesMap.set(s, {
+      title: ov?.data.title ?? s,
+      desc: ov?.data.description ?? '',
+      posts: [],
+    });
+  }
+  if (!isOverview(post)) seriesMap.get(s)!.posts.push(post);
+}
+for (const v of seriesMap.values()) {
+  v.posts.sort((a, b) => a.data.order - b.data.order);
+}
+
+const standalone = all.filter((p) => !p.data.series);
+
 const fmt = (d: Date) =>
   `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
-
-// 按年份分组
-const byYear = new Map<number, typeof posts>();
-for (const p of posts) {
-  const y = p.data.date.getFullYear();
-  if (!byYear.has(y)) byYear.set(y, []);
-  byYear.get(y)!.push(p);
-}
-const years = [...byYear.keys()].sort((a, b) => b - a);
-
-// 语言感知的日期格式
-const dateFmt = new Intl.DateTimeFormat(lang === 'zh' ? 'zh-CN' : 'en-GB', {
-  month: 'short',
-  day: 'numeric',
-});
 ---
 
 <Layout title={t('blog.title')} description={t('blog.desc')} lang={lang}>
   <div class="wrap">
     <header class="page-head">
       <h1>{t('blog.title')}</h1>
-      <p>
-        {
-          posts.length > 0
-            ? `${t('blog.desc')} ${posts.length} ${t('blog.count')}.`
-            : t('blog.desc')
-        }
-      </p>
+      <p>{t('blog.intro')}</p>
     </header>
 
-    {posts.length === 0 && <p class="empty-hint">{t('blog.empty')}</p>}
-
+    <!-- 系列 -->
     {
-      years.map((year) => (
-        <section class="year-block">
-          <h2 class="year">{year}</h2>
+      seriesMap.size > 0 && (
+        <section class="block">
+          <h2 class="block-title">{t('blog.series')}</h2>
+          <div class="series-grid">
+            {[...seriesMap.entries()].map(([slug, s]) => (
+              <a class="series-card" href={localizePath(`/blog/${slug}`, lang)}>
+                <span class="sc-head">
+                  <span class="sc-title">{s.title}</span>
+                  <span class="sc-count">
+                    {s.posts.length} {t('blog.count')}
+                  </span>
+                </span>
+                <span class="sc-desc">{s.desc}</span>
+                <span class="sc-list">
+                  {s.posts.slice(0, 4).map((p) => (
+                    <span class="sc-item">{p.data.title}</span>
+                  ))}
+                </span>
+              </a>
+            ))}
+          </div>
+        </section>
+      )
+    }
+
+    <!-- 独立文章 -->
+    {
+      standalone.length > 0 && (
+        <section class="block">
+          <h2 class="block-title">{t('blog.standalone')}</h2>
           <div class="entry-list">
-            {byYear.get(year)!.map((post) => (
+            {standalone.map((post) => (
               <div class="entry">
                 <time class="entry-meta" datetime={post.data.date.toISOString()}>
-                  {lang === 'zh' ? fmt(post.data.date).slice(5) : dateFmt.format(post.data.date)}
+                  {fmt(post.data.date)}
                 </time>
                 <div>
-                  <a href={localizePath(`/blog/${post.id}`, lang)}>{post.data.title}</a>
+                  <a href={localizePath(`/blog/${blogSlug(post.id, lang)}`, lang)}>
+                    {post.data.title}
+                  </a>
                   <p>{post.data.description}</p>
-                  {post.data.tags.length > 0 && (
-                    <ul class="tags">
-                      {post.data.tags.map((tag) => (
-                        <li class="tag">{tag}</li>
-                      ))}
-                    </ul>
-                  )}
                 </div>
               </div>
             ))}
           </div>
         </section>
-      ))
+      )
+    }
+
+    {
+      all.length === 0 && <p class="empty-hint">{t('blog.empty')}</p>
     }
 
     <p class="rss-hint">
@@ -93,34 +124,105 @@ const dateFmt = new Intl.DateTimeFormat(lang === 'zh' ? 'zh-CN' : 'en-GB', {
 </Layout>
 
 <style>
+  .block + .block {
+    margin-top: 2.5rem;
+  }
+
+  .block-title {
+    margin-bottom: 0.9rem;
+    font-size: 0.82rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--fg-faint);
+  }
+
+  /* ---------- 系列卡片 ---------- */
+  .series-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+    gap: 0.85rem;
+  }
+
+  .series-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    padding: 1.15rem 1.25rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    background: var(--bg-raised);
+    color: inherit;
+    text-decoration: none;
+    transition:
+      border-color 0.18s var(--ease),
+      box-shadow 0.18s var(--ease),
+      translate 0.18s var(--ease);
+  }
+
+  .series-card:hover {
+    border-color: var(--border-strong);
+    box-shadow: var(--shadow-md);
+    translate: 0 -2px;
+  }
+
+  .sc-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+
+  .sc-title {
+    font-size: 1rem;
+    font-weight: 620;
+    letter-spacing: -0.01em;
+  }
+
+  .series-card:hover .sc-title {
+    color: var(--accent);
+  }
+
+  .sc-count {
+    flex: none;
+    color: var(--fg-faint);
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+  }
+
+  .sc-desc {
+    color: var(--fg-muted);
+    font-size: 0.85rem;
+    line-height: 1.6;
+  }
+
+  .sc-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    margin-top: 0.25rem;
+    padding-top: 0.65rem;
+    border-top: 1px dashed var(--border);
+  }
+
+  .sc-item {
+    color: var(--fg-faint);
+    font-size: 0.79rem;
+    line-height: 1.5;
+  }
+
+  .sc-item::before {
+    content: '·';
+    margin-right: 0.45rem;
+    color: var(--border-strong);
+  }
+
   .empty-hint {
     padding-block: 1.75rem;
     border-top: 1px solid var(--border);
     border-bottom: 1px solid var(--border);
     color: var(--fg-muted);
     font-size: 0.92rem;
-  }
-
-  .year-block + .year-block {
-    margin-top: 2.5rem;
-  }
-
-  .year {
-    margin-bottom: 0.5rem;
-    color: var(--fg-faint);
-    font-family: var(--font-mono);
-    font-size: 0.8rem;
-    font-weight: 500;
-    letter-spacing: 0.08em;
-  }
-
-  .tags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.3rem;
-    margin-top: 0.55rem;
-    padding: 0;
-    list-style: none;
   }
 
   .rss-hint {

@@ -60,3 +60,12 @@ export function pickLang(
   if (typeof value === 'string') return value;
   return value[lang] ?? value[defaultLang] ?? Object.values(value)[0] ?? '';
 }
+
+/**
+ * 内容集合的 id 形如 "zh/deepseek/v2"（glob loader 含语言目录），
+ * 生成 URL 时要去掉开头的语言段。
+ */
+export function blogSlug(id: string, lang: Lang): string {
+  const prefix = `${lang}/`;
+  return id.startsWith(prefix) ? id.slice(prefix.length) : id;
+}

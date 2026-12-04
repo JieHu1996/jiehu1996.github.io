@@ -2,123 +2,316 @@
 import Layout from '../../../layouts/Layout.astro';
 import { getCollection, render } from 'astro:content';
 import { type Lang } from '../../../i18n/ui';
-import { localizePath, useTranslations } from '../../../i18n/utils';
+import { blogSlug, localizePath, useTranslations } from '../../../i18n/utils';
 import '../../../styles/article.css';
 
 export async function getStaticPaths() {
-  const all = await getCollection('blog', ({ data }) => !data.draft);
+  // 系列概览（xxx/index.md）由 [series] 页承载，这里跳过，避免路由冲突
+  const raw = await getCollection('blog', ({ data }) => !data.draft);
+  // 系列概览的 id 是 "<lang>/<series>"（index.md 会被 glob 归到目录名），
+  // 这类条目由 [series] 页渲染，这里排除以免路由冲突
+  const all = raw.filter(
+    (post) => !(post.data.series && blogSlug(post.id, post.data.lang as Lang) === post.data.series),
+  );
   return all.map((post) => ({
     // 英文不带前缀，其余语言在 /<lang> 下
-    params: { lang: post.data.lang === 'en' ? undefined : post.data.lang, id: post.id },
-    props: { post },
+    // id 形如 "zh/deepseek/v2"，去掉语言段后作为 slug
+    params: {
+      lang: post.data.lang === 'en' ? undefined : post.data.lang,
+      id: blogSlug(post.id, post.data.lang as Lang),
+    },
+    props: { post, slug: blogSlug(post.id, post.data.lang as Lang) },
   }));
 }
 
 const lang: Lang = (Astro.params.lang as Lang) ?? 'en';
 const t = useTranslations(lang);
 
-const { post } = Astro.props;
+const { post, slug } = Astro.props;
 const { Content, headings } = await render(post);
 
-const dateFmt = new Intl.DateTimeFormat(lang === 'zh' ? 'zh-CN' : 'en-GB', {
+const dateFmt = new Intl.DateTimeFormat(lang === 'zh' ? 'zh-CN' : lang === 'de' ? 'de-DE' : 'en-GB', {
   year: 'numeric',
   month: 'short',
   day: 'numeric',
 });
 
-// 只取 h2（h3 太多会把目录撑爆）
-const toc = headings.filter((h) => h.depth === 2);
+// 目录取 h2 和 h3
+const toc = headings.filter((h) => h.depth === 2 || h.depth === 3);
 
-// 上一篇 / 下一篇：只在同语言内导航
+// 系列内其他文章，用于左侧导航
+const series = post.data.series;
+const seriesPosts = series
+  ? (
+      await getCollection(
+        'blog',
+        ({ data }) => !data.draft && data.lang === lang && data.series === series,
+      )
+    ).sort((a, b) => a.data.order - b.data.order)
+  : [];
+
+const currentIndex = seriesPosts.findIndex((p) => blogSlug(p.id, lang) === slug);
+
+// 上一篇 / 下一篇（同系列优先，否则按时间）
 const all = (await getCollection('blog', ({ data }) => !data.draft && data.lang === lang)).sort(
   (a, b) => b.data.date.valueOf() - a.data.date.valueOf(),
 );
-const idx = all.findIndex((p) => p.id === post.id);
-const newer = idx > 0 ? all[idx - 1] : undefined;
-const older = idx >= 0 && idx < all.length - 1 ? all[idx + 1] : undefined;
+let newer: (typeof all)[number] | undefined;
+let older: (typeof all)[number] | undefined;
 
-// 字数估算：中文按字符，英文按单词
+if (seriesPosts.length > 0) {
+  newer = currentIndex > 0 ? seriesPosts[currentIndex - 1] : undefined;
+  older = currentIndex >= 0 && currentIndex < seriesPosts.length - 1 ? seriesPosts[currentIndex + 1] : undefined;
+} else {
+  const idx = all.findIndex((p) => p.id === post.id);
+  newer = idx > 0 ? all[idx - 1] : undefined;
+  older = idx >= 0 && idx < all.length - 1 ? all[idx + 1] : undefined;
+}
+
 const text = post.body ?? '';
 const units = lang === 'zh' ? text.replace(/\s/g, '').length / 400 : text.split(/\s+/).length / 200;
-const minutes = Math.max(1, Math.round(units));
+const minutes = post.data.minutes ?? Math.max(1, Math.round(units));
+
+const hasAside = toc.length >= 2 || seriesPosts.length > 1;
 ---
 
 <Layout title={post.data.title} description={post.data.description} lang={lang} type="article">
   <div class="wrap">
-    <article>
-      <header class="post-head">
-        <a class="back" href={localizePath('/blog', lang)}>← {t('blog.back')}</a>
-        <h1>{post.data.title}</h1>
-        <p class="post-desc">{post.data.description}</p>
-        <div class="post-meta">
-          <time datetime={post.data.date.toISOString()}>
-            {lang === 'zh'
-              ? `${post.data.date.getFullYear()} 年 ${post.data.date.getMonth() + 1} 月 ${post.data.date.getDate()} 日`
-              : dateFmt.format(post.data.date)}
-          </time>
-          <span aria-hidden="true">·</span>
-          <span>{minutes} {t('blog.minutes')}</span>
-          {
-            post.data.tags.length > 0 && (
-              <>
-                <span aria-hidden="true">·</span>
-                <ul class="tags">
-                  {post.data.tags.map((tag) => (
-                    <li class="tag">{tag}</li>
+    <div class:list={['article-layout', { 'with-aside': hasAside }]}>
+      <!-- ============ 左侧目录 ============ -->
+      {
+        hasAside && (
+          <aside class="toc-rail">
+            <details class="toc-box" open>
+              <summary class="toc-summary">{t('blog.toc')}</summary>
+
+              {toc.length >= 2 && (
+                <ul class="toc-list">
+                  {toc.map((h) => (
+                    <li class:list={['toc-item', `depth-${h.depth}`]}>
+                      <a href={`#${h.slug}`}>{h.text}</a>
+                    </li>
                   ))}
                 </ul>
-              </>
-            )
-          }
-        </div>
-      </header>
+              )}
+            </details>
 
-      {
-        toc.length > 1 && (
-          <nav class="toc" aria-label={t('blog.toc')}>
-            <p class="toc-title">{t('blog.toc')}</p>
-            <ol>
-              {toc.map((h) => (
-                <li>
-                  <a href={`#${h.slug}`}>{h.text}</a>
-                </li>
-              ))}
-            </ol>
-          </nav>
+            {seriesPosts.length > 1 && (
+              <div class="series-nav">
+                <p class="series-nav-title">{t('blog.seriesNav')}</p>
+                <ol class="series-nav-list">
+                  {seriesPosts.map((p) => (
+                    <li class:list={[{ current: blogSlug(p.id, lang) === slug }]}>
+                      <a href={localizePath(`/blog/${blogSlug(p.id, lang)}`, lang)}>{p.data.title}</a>
+                    </li>
+                  ))}
+                </ol>
+              </div>
+            )}
+          </aside>
         )
       }
 
-      <div class="article-body">
-        <Content />
-      </div>
+      <!-- ============ 正文 ============ -->
+      <article class="article-main">
+        <header class="post-head">
+          <a class="back" href={localizePath('/blog', lang)}>← {t('blog.back')}</a>
+          <h1>{post.data.title}</h1>
+          <p class="post-desc">{post.data.description}</p>
 
-      <nav class="post-nav" aria-label="Post navigation">
-        {
-          older && (
-            <a class="post-nav-item" href={localizePath(`/blog/${older.id}`, lang)}>
-              <span class="faint small">{t('blog.prev')}</span>
-              <span>{older.data.title}</span>
-            </a>
-          )
-        }
-        {
-          newer && (
-            <a class="post-nav-item align-end" href={localizePath(`/blog/${newer.id}`, lang)}>
-              <span class="faint small">{t('blog.next')}</span>
-              <span>{newer.data.title}</span>
-            </a>
-          )
-        }
-      </nav>
-    </article>
+          <div class="post-meta">
+            <time datetime={post.data.date.toISOString()}>{dateFmt.format(post.data.date)}</time>
+            <span aria-hidden="true">·</span>
+            <span>{minutes} {t('blog.minutes')}</span>
+            {
+              post.data.tags.length > 0 && (
+                <>
+                  <span aria-hidden="true">·</span>
+                  <ul class="tags">
+                    {post.data.tags.map((tag) => (
+                      <li class="tag">{tag}</li>
+                    ))}
+                  </ul>
+                </>
+              )
+            }
+          </div>
+
+          {
+            post.data.links.length > 0 && (
+              <div class="paper-links">
+                {post.data.links.map((l) => (
+                  <a href={l.href} target="_blank" rel="noopener">
+                    {l.label}
+                  </a>
+                ))}
+              </div>
+            )
+          }
+        </header>
+
+        <div class="article-body">
+          <Content />
+        </div>
+
+        <nav class="post-nav" aria-label="Post navigation">
+          {
+            older && (
+              <a class="post-nav-item" href={localizePath(`/blog/${blogSlug(older.id, lang)}`, lang)}>
+                <span class="faint small">{t('blog.prev')}</span>
+                <span>{older.data.title}</span>
+              </a>
+            )
+          }
+          {
+            newer && (
+              <a class="post-nav-item align-end" href={localizePath(`/blog/${blogSlug(newer.id, lang)}`, lang)}>
+                <span class="faint small">{t('blog.next')}</span>
+                <span>{newer.data.title}</span>
+              </a>
+            )
+          }
+        </nav>
+      </article>
+    </div>
   </div>
 </Layout>
 
 <style>
+  /* ---------- 布局：左侧目录 + 正文 ---------- */
+  .article-layout {
+    display: block;
+  }
+
+  .article-layout.with-aside {
+    display: grid;
+    grid-template-columns: 13.5rem minmax(0, 1fr);
+    gap: clamp(1.75rem, 4vw, 3rem);
+    align-items: start;
+  }
+
+  /* ---------- 左栏 ---------- */
+  .toc-rail {
+    position: sticky;
+    top: 5rem;
+    max-height: calc(100vh - 6.5rem);
+    overflow-y: auto;
+    padding-right: 0.35rem;
+    order: -1;
+  }
+
+  .toc-box {
+    margin-bottom: 1.25rem;
+  }
+
+  .toc-summary {
+    margin-bottom: 0.55rem;
+    color: var(--fg-faint);
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    cursor: default;
+    list-style: none;
+  }
+
+  .toc-summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .toc-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-left: 1px solid var(--border);
+  }
+
+  .toc-item a {
+    display: block;
+    padding: 0.22rem 0 0.22rem 0.75rem;
+    margin-left: -1px;
+    border-left: 2px solid transparent;
+    color: var(--fg-muted);
+    font-size: 0.8rem;
+    line-height: 1.45;
+    text-decoration: none;
+  }
+
+  .toc-item.depth-3 a {
+    padding-left: 1.4rem;
+    font-size: 0.76rem;
+    color: var(--fg-faint);
+  }
+
+  .toc-item a:hover {
+    color: var(--fg);
+    border-left-color: var(--border-strong);
+  }
+
+  /* 系列导航 */
+  .series-nav {
+    padding-top: 1rem;
+    border-top: 1px solid var(--border);
+  }
+
+  .series-nav-title {
+    margin-bottom: 0.5rem;
+    color: var(--fg-faint);
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .series-nav-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    counter-reset: sn;
+  }
+
+  .series-nav-list li {
+    counter-increment: sn;
+  }
+
+  .series-nav-list a {
+    display: block;
+    padding: 0.3rem 0 0.3rem 1.5rem;
+    position: relative;
+    color: var(--fg-muted);
+    font-size: 0.79rem;
+    line-height: 1.45;
+    text-decoration: none;
+  }
+
+  .series-nav-list a::before {
+    content: counter(sn, decimal-leading-zero);
+    position: absolute;
+    left: 0;
+    color: var(--fg-faint);
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+  }
+
+  .series-nav-list a:hover {
+    color: var(--fg);
+  }
+
+  .series-nav-list li.current a {
+    color: var(--accent);
+    font-weight: 580;
+  }
+
+  .series-nav-list li.current a::before {
+    color: var(--accent);
+  }
+
+  /* ---------- 正文头 ---------- */
   .post-head {
     max-width: var(--measure);
     padding-bottom: 1.75rem;
     margin-bottom: 2rem;
+    border-bottom: 1px solid var(--border);
     border-bottom: 1px solid var(--border);
   }
 
@@ -135,13 +328,15 @@ const minutes = Math.max(1, Math.round(units));
   }
 
   .post-head h1 {
-    font-size: clamp(1.7rem, 4.2vw, 2.3rem);
+    font-size: clamp(1.6rem, 3.6vw, 2.1rem);
+    letter-spacing: -0.02em;
+    line-height: 1.25;
   }
 
   .post-desc {
     margin-top: 0.7rem;
     color: var(--fg-muted);
-    font-size: 1.02rem;
+    font-size: 1rem;
   }
 
   .post-meta {
@@ -149,10 +344,10 @@ const minutes = Math.max(1, Math.round(units));
     flex-wrap: wrap;
     align-items: center;
     gap: 0.5rem;
-    margin-top: 1.1rem;
+    margin-top: 1rem;
     color: var(--fg-faint);
     font-family: var(--font-mono);
-    font-size: 0.78rem;
+    font-size: 0.76rem;
   }
 
   .tags {
@@ -164,41 +359,31 @@ const minutes = Math.max(1, Math.round(units));
     list-style: none;
   }
 
-  .toc {
-    max-width: var(--measure);
-    margin-bottom: 2rem;
-    padding: 1rem 1.25rem;
+  .paper-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 1.1rem;
+  }
+
+  .paper-links a {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.25rem 0.7rem;
     border: 1px solid var(--border);
-    border-radius: var(--radius);
+    border-radius: 999px;
     background: var(--bg-subtle);
-    font-size: 0.88rem;
-  }
-
-  .toc-title {
-    margin-bottom: 0.5rem;
-    color: var(--fg-faint);
-    font-family: var(--font-mono);
-    font-size: 0.72rem;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-  }
-
-  .toc ol {
-    margin: 0;
-    padding-left: 1.1em;
-    line-height: 1.9;
-  }
-
-  .toc a {
     color: var(--fg-muted);
+    font-size: 0.78rem;
     text-decoration: none;
   }
 
-  .toc a:hover {
+  .paper-links a:hover {
     color: var(--accent);
-    text-decoration: underline;
+    border-color: color-mix(in srgb, var(--accent) 40%, var(--border));
   }
 
+  /* ---------- 上下篇 ---------- */
   .post-nav {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -229,6 +414,36 @@ const minutes = Math.max(1, Math.round(units));
   .align-end {
     text-align: right;
     align-items: flex-end;
+  }
+
+  /* ---------- 响应式 ---------- */
+  @media (max-width: 900px) {
+    .article-layout.with-aside {
+      grid-template-columns: 1fr;
+    }
+
+    .toc-rail {
+      position: static;
+      max-height: none;
+      margin-bottom: 1.5rem;
+      padding: 0.85rem 1rem;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--bg-subtle);
+    }
+
+    .toc-summary {
+      cursor: pointer;
+      margin-bottom: 0;
+    }
+
+    .toc-box[open] .toc-summary {
+      margin-bottom: 0.6rem;
+    }
+
+    .series-nav {
+      margin-top: 1rem;
+    }
   }
 
   @media (max-width: 560px) {

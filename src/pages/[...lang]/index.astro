@@ -77,18 +77,16 @@ const firstPapers = papers.filter((p) => p.isFirstAuthor);
           loading="lazy"
           decoding="async"
         />
-        <span class="affil-name">Hunan University</span>
+        <span class="affil-name">{pickLang({ en: 'Hunan University', zh: '湖南大学', de: 'Hunan-Universität' }, lang)}</span>
       </li>
       <li class="affil-item">
         <svg class="affil-logo affil-logo--kit" viewBox="0 0 299.4 295.7" aria-hidden="true">
-          <g fill="currentColor">
-            <path d="M67.9,108.1c-15.6,18.9-28.8,39.6-39.3,61.7l270.6,125.9L67.9,108.1z"/>
-            <path d="M299.2,295.6L173,27.2c-22.2,10.2-43,23.1-62,38.4l188.3,230.1L299.2,295.6z"/>
-            <path d="M9.3,223.2c-6.1,23.7-9.2,48-9.3,72.5h299.2L9.3,223.2z"/>
-            <path d="M299.3,295.6l0.1-295.6c-0.8,0-1.5-0.1-2.2-0.1c-23.6,0-47,2.8-69.9,8.4L299.3,295.6L299.3,295.6z"/>
-          </g>
-        </svg>
-        <span class="affil-name">Karlsruhe Institute of Technology</span>
+            <path fill="#009682" d="M67.9,108.1c-15.6,18.9-28.8,39.6-39.3,61.7l270.6,125.9L67.9,108.1z"/>
+            <path fill="#009682" d="M299.2,295.6L173,27.2c-22.2,10.2-43,23.1-62,38.4l188.3,230.1L299.2,295.6z"/>
+            <path fill="#46617F" d="M9.3,223.2c-6.1,23.7-9.2,48-9.3,72.5h299.2L9.3,223.2z"/>
+            <path fill="#46617F" d="M299.3,295.6l0.1-295.6c-0.8,0-1.5-0.1-2.2-0.1c-23.6,0-47,2.8-69.9,8.4L299.3,295.6L299.3,295.6z"/>
+          </svg>
+        <span class="affil-name">{pickLang({ en: 'Karlsruhe Institute of Technology', zh: '卡尔斯鲁厄理工学院', de: 'Karlsruher Institut für Technologie' }, lang)}</span>
       </li>
       <li class="affil-item">
         <img
@@ -101,7 +99,7 @@ const firstPapers = papers.filter((p) => p.isFirstAuthor);
           loading="lazy"
           decoding="async"
         />
-        <span class="affil-name">Harbin Institute of Technology</span>
+        <span class="affil-name">{pickLang({ en: 'Harbin Institute of Technology', zh: '哈尔滨工业大学', de: 'Polytechnische Universität Harbin' }, lang)}</span>
       </li>
     </ul>
 
@@ -114,7 +112,7 @@ const firstPapers = papers.filter((p) => p.isFirstAuthor);
             education.map((e) => (
               <li class:list={['tl-item', { current: e.current }]}>
                                 <div class="tl-head">
-                  <span class="tl-org">{e.org}</span>
+                  <span class="tl-org">{pickLang(e.org, lang)}</span>
                   <span class="tl-period">{e.period}</span>
                 </div>
                 <span class="tl-meta">
@@ -142,7 +140,7 @@ const firstPapers = papers.filter((p) => p.isFirstAuthor);
             experience.map((e) => (
               <li class:list={['tl-item', { current: e.current }]}>
                                 <div class="tl-head">
-                  <span class="tl-org">{e.org}</span>
+                  <span class="tl-org">{pickLang(e.org, lang)}</span>
                   <span class="tl-period">{e.period}</span>
                 </div>
                 <span class="tl-meta">
@@ -275,11 +273,12 @@ const firstPapers = papers.filter((p) => p.isFirstAuthor);
   }
 
   /* ---------- 院校标识 ---------- */
+  /* 三列等宽分布，整体居中 */
   .affils {
-    display: flex;
-    flex-wrap: wrap;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     align-items: center;
-    gap: 1.25rem clamp(1rem, 3vw, 2.25rem);
+    gap: 1rem;
     margin: clamp(1.5rem, 3.5vw, 2.25rem) 0 0;
     padding: 0 0 clamp(1.25rem, 3vw, 1.75rem);
     list-style: none;
@@ -289,34 +288,33 @@ const firstPapers = papers.filter((p) => p.isFirstAuthor);
   .affil-item {
     display: flex;
     align-items: center;
-    gap: 0.55rem;
+    justify-content: center;
+    gap: 0.6rem;
     min-width: 0;
   }
 
   .affil-logo {
     flex: none;
-    width: 1.6rem;
-    height: 1.6rem;
+    width: 2.1rem;
+    height: 2.1rem;
     object-fit: contain;
-    /* 深色模式下位图校徽偏暗，轻微提亮以保持可见 */
     transition: filter 0.2s var(--ease);
   }
 
 
 
-  /* KIT 的几何标志视觉重量不同，单独微调 */
+  /* KIT 使用官方彩色，几何比重略小，微调尺寸 */
   .affil-logo--kit {
-    width: 1.35rem;
-    height: 1.35rem;
-    color: var(--fg-muted);
-    margin-inline: 0.12rem;
+    width: 1.9rem;
+    height: 1.9rem;
   }
 
   .affil-name {
+    min-width: 0;
     color: var(--fg-muted);
-    font-size: 0.82rem;
+    font-size: 0.8rem;
+    line-height: 1.35;
     letter-spacing: -0.005em;
-    white-space: nowrap;
   }
 
   /* ---------- Education | Experience 两栏 ---------- */
@@ -486,6 +484,15 @@ const firstPapers = papers.filter((p) => p.isFirstAuthor);
     }
     .hero-photo {
       width: clamp(5.5rem, 24vw, 7.5rem);
+    }
+    /* 窄屏三列可能挤，改为竖排 */
+    .affils {
+      grid-template-columns: 1fr;
+      gap: 0.7rem;
+      justify-items: start;
+    }
+    .affil-item {
+      justify-content: flex-start;
     }
   }
 </style>
