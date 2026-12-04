@@ -121,7 +121,7 @@ const firstPapers = papers.filter((p) => p.isFirstAuthor);
       <section class="col col-pubs" id="papers">
         <div class="section-head">
           <h2>{t('papers.title')}</h2>
-          <a href={localizePath('/publications', lang)}>{t('papers.all')} →</a>
+          <a href={localizePath('/publications', lang)}>{t('papers.viewAll')} →</a>
         </div>
         {
           firstPapers.map((p) => (

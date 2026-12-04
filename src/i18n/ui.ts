@@ -32,6 +32,7 @@ export const ui = {
     'nav.home': 'Home',
     'nav.research': 'Publications',
     'nav.blog': 'Blog',
+    'nav.academic': 'Academic',
 
     'site.skip': 'Skip to content',
     'site.theme': 'Toggle theme',
@@ -57,6 +58,14 @@ export const ui = {
     'papers.project': 'Project',
     'papers.empty': 'Nothing here yet.',
     'papers.all': 'All publications',
+    'papers.viewAll': 'View all',
+
+    'acad.title': 'Academic Service',
+    'acad.intro': 'Reviewing and organizing work for the research community.',
+    'acad.reviewing': 'Reviewer',
+    'acad.reviewing.desc': 'Journals and conferences I review for.',
+    'acad.organizing': 'Organizing',
+    'acad.organizing.desc': 'Workshops and conferences I help organize.',
 
     'news.title': 'News',
     'news.subtitle': 'Recent updates.',
@@ -96,6 +105,7 @@ export const ui = {
     'nav.home': '首页',
     'nav.research': '论文发表',
     'nav.blog': '博客',
+    'nav.academic': '学术服务',
 
     'site.skip': '跳到主要内容',
     'site.theme': '切换深浅色',
@@ -121,6 +131,14 @@ export const ui = {
     'papers.project': '项目页',
     'papers.empty': '暂无。',
     'papers.all': '全部论文',
+    'papers.viewAll': '查看全部',
+
+    'acad.title': '学术服务',
+    'acad.intro': '为研究社区提供审稿与组织工作。',
+    'acad.reviewing': '审稿',
+    'acad.reviewing.desc': '担任审稿人的期刊与会议。',
+    'acad.organizing': '组织工作',
+    'acad.organizing.desc': '参与组织的 workshop 与会议。',
 
     'news.title': '近况',
     'news.subtitle': '最近更新。',
@@ -160,6 +178,7 @@ export const ui = {
     'nav.home': 'Start',
     'nav.research': 'Publikationen',
     'nav.blog': 'Blog',
+    'nav.academic': 'Engagement',
 
     'site.skip': 'Zum Inhalt springen',
     'site.theme': 'Design umschalten',
@@ -185,6 +204,14 @@ export const ui = {
     'papers.project': 'Projektseite',
     'papers.empty': 'Noch nichts vorhanden.',
     'papers.all': 'Alle Publikationen',
+    'papers.viewAll': 'Alle ansehen',
+
+    'acad.title': 'Engagement in der Forschung',
+    'acad.intro': 'Gutachten und Organisation für die Forschungsgemeinschaft.',
+    'acad.reviewing': 'Gutachtertätigkeit',
+    'acad.reviewing.desc': 'Zeitschriften und Konferenzen, für die ich begutachte.',
+    'acad.organizing': 'Organisation',
+    'acad.organizing.desc': 'Workshops und Konferenzen, die ich mitorganisiere.',
 
     'news.title': 'Neuigkeiten',
     'news.subtitle': 'Aktuelle Meldungen.',

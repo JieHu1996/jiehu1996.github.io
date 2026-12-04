@@ -1,0 +1,200 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { organizing, reviewing } from '../../data/service';
+import { type Lang } from '../../i18n/ui';
+import { pickLang, useTranslations } from '../../i18n/utils';
+
+// 英文是默认语言，部署在根路径；其余语言在 /<lang> 下
+export function getStaticPaths() {
+  return [
+    { params: { lang: undefined } },
+    { params: { lang: 'zh' } },
+    { params: { lang: 'de' } },
+  ];
+}
+
+const lang: Lang = (Astro.params.lang as Lang) ?? 'en';
+const t = useTranslations(lang);
+
+const orgs = [...organizing].sort((a, b) => b.year - a.year);
+---
+
+<Layout title={t('acad.title')} description={t('acad.intro')} lang={lang}>
+  <div class="wrap">
+    <header class="page-head">
+      <h1>{t('acad.title')}</h1>
+      <p>{t('acad.intro')}</p>
+    </header>
+
+    <!-- 组织工作 -->
+    <section class="block">
+      <div class="block-head">
+        <h2>{t('acad.organizing')}</h2>
+        <span class="block-desc">{t('acad.organizing.desc')}</span>
+      </div>
+
+      <ul class="org-list">
+        {
+          orgs.map((o) => (
+            <li class="org-item">
+              <div class="org-head">
+                <span class="org-role">{pickLang(o.role, lang)}</span>
+                <span class="org-year">{o.year}</span>
+              </div>
+
+              {o.href ? (
+                <a class="org-event" href={o.href} target="_blank" rel="noopener">
+                  {o.event}
+                </a>
+              ) : (
+                <span class="org-event">{o.event}</span>
+              )}
+
+              <span class="org-venue">{o.venue}</span>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+
+    <!-- 审稿 -->
+    <section class="block">
+      <div class="block-head">
+        <h2>{t('acad.reviewing')}</h2>
+        <span class="block-desc">{t('acad.reviewing.desc')}</span>
+      </div>
+
+      <ul class="rev-list">
+        {
+          reviewing.map((r) => (
+            <li class="rev-item">
+              <span class="rev-abbr">{r.abbr}</span>
+              {r.full && <span class="rev-full">{r.full}</span>}
+              <span class="rev-role">{pickLang(r.role, lang)}</span>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+  </div>
+</Layout>
+
+<style>
+  .block + .block {
+    margin-top: 2.75rem;
+  }
+
+  .block-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.6rem;
+    padding-bottom: 0.7rem;
+    border-bottom: 1px solid var(--border-strong);
+  }
+
+  .block-head h2 {
+    font-size: 1.02rem;
+    letter-spacing: -0.01em;
+  }
+
+  .block-desc {
+    color: var(--fg-faint);
+    font-size: 0.82rem;
+  }
+
+  /* ---------- 组织工作 ---------- */
+  .org-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .org-item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.1rem;
+    padding-block: 0.85rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .org-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+
+  .org-role {
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+
+  .org-year {
+    flex: none;
+    color: var(--fg-faint);
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .org-event {
+    font-size: 0.94rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    color: var(--fg);
+    text-decoration: none;
+  }
+
+  a.org-event:hover {
+    color: var(--accent);
+    text-decoration: underline;
+  }
+
+  .org-venue {
+    color: var(--fg-muted);
+    font-size: 0.83rem;
+  }
+
+  /* ---------- 审稿 ---------- */
+  .rev-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
+    gap: 0.55rem;
+    margin: 1rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .rev-item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.08rem;
+    padding: 0.6rem 0.8rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--bg-subtle);
+  }
+
+  .rev-abbr {
+    font-size: 0.9rem;
+    font-weight: 650;
+    letter-spacing: -0.01em;
+    color: var(--fg);
+  }
+
+  .rev-full {
+    color: var(--fg-muted);
+    font-size: 0.74rem;
+    line-height: 1.4;
+  }
+
+  .rev-role {
+    margin-top: 0.15rem;
+    color: var(--fg-faint);
+    font-size: 0.74rem;
+  }
+</style>
