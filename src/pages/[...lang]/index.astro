@@ -97,7 +97,7 @@ const firstPapers = papers.filter((p) => p.isFirstAuthor);
       </li>
       <li class="affil-item">
         <img
-          class="affil-logo"
+          class="affil-logo affil-logo--square"
           src="/logos/hit.png"
           srcset="/logos/hit.png 1x, /logos/hit@2x.png 2x"
           alt="Harbin Institute of Technology"
@@ -301,10 +301,15 @@ const firstPapers = papers.filter((p) => p.isFirstAuthor);
   /* logo 自带文字，按高度统一以保证视觉平衡 */
   .affil-logo {
     display: block;
-    height: 1.75rem;
+    height: clamp(2rem, 5vw, 2.9rem);
     width: auto;
     max-width: 100%;
     object-fit: contain;
+  }
+
+  /* 纯徽标（无横向文字）视觉重量偏小，单独放大补偿 */
+  .affil-logo--square {
+    height: clamp(3rem, 7.5vw, 4.4rem);
   }
 
 
